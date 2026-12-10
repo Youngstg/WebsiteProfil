@@ -9,8 +9,10 @@
     "start": "next start",
     "lint": "eslint .",
     "prebuild": "npm run check:projects",
-    "check:projects": "tsx scripts/check-projects.tsx",
+    "check:projects": "tsx --tsconfig scripts/tsconfig.json scripts/check-projects.tsx",
     "thumbs": "tsx scripts/thumbs.ts",
+    "qa": "node scripts/qa.mjs",
+    "smoke": "node scripts/smoke.mjs",
     "assets": "node scripts/make-assets.mjs"
   },
   "dependencies": {
@@ -21,7 +23,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/postcss": "4.2.1",
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
@@ -29,7 +31,7 @@
     "eslint-config-next": "^16.5.1",
     "playwright": "^1.65.2",
     "sharp": "^0.35.6",
-    "tailwindcss": "^4.3.5",
+    "tailwindcss": "4.2.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0"
   }
