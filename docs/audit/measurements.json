@@ -1,0 +1,412 @@
+{
+  "desktop": {
+    "viewport": "1440x900",
+    "maxScroll": 15552,
+    "rows": [
+      {
+        "id": "intro",
+        "level": "intro",
+        "scroll": 0,
+        "char": {
+          "l": 274,
+          "t": 540,
+          "r": 490,
+          "b": 756
+        },
+        "header": {
+          "l": 22,
+          "t": 10,
+          "r": 1418,
+          "b": 71
+        },
+        "rail": {
+          "l": 1385,
+          "t": 207,
+          "r": 1420,
+          "b": 531
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 25,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "skills",
+        "level": "skills",
+        "scroll": 2102,
+        "char": {
+          "l": 173,
+          "t": 476,
+          "r": 389,
+          "b": 692
+        },
+        "header": {
+          "l": 22,
+          "t": 10,
+          "r": 1418,
+          "b": 71
+        },
+        "rail": {
+          "l": 1383,
+          "t": 207,
+          "r": 1420,
+          "b": 531
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "experience",
+        "level": "experience",
+        "scroll": 4982,
+        "char": {
+          "l": 132,
+          "t": 499,
+          "r": 348,
+          "b": 715
+        },
+        "header": {
+          "l": 22,
+          "t": 10,
+          "r": 1418,
+          "b": 71
+        },
+        "rail": {
+          "l": 1385,
+          "t": 207,
+          "r": 1420,
+          "b": 531
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "projects",
+        "level": "projects",
+        "scroll": 8582,
+        "char": {
+          "l": 269,
+          "t": 540,
+          "r": 485,
+          "b": 756
+        },
+        "header": {
+          "l": 22,
+          "t": 10,
+          "r": 1418,
+          "b": 71
+        },
+        "rail": {
+          "l": 1385,
+          "t": 207,
+          "r": 1420,
+          "b": 531
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 24,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "achievements",
+        "level": "achievements",
+        "scroll": 12182,
+        "char": {
+          "l": 254,
+          "t": 540,
+          "r": 470,
+          "b": 756
+        },
+        "header": {
+          "l": 22,
+          "t": 10,
+          "r": 1418,
+          "b": 71
+        },
+        "rail": {
+          "l": 1385,
+          "t": 207,
+          "r": 1420,
+          "b": 531
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "finish",
+        "level": "finish",
+        "scroll": 14774,
+        "char": {
+          "l": 231,
+          "t": 540,
+          "r": 447,
+          "b": 756
+        },
+        "header": {
+          "l": 22,
+          "t": 10,
+          "r": 1418,
+          "b": 71
+        },
+        "rail": {
+          "l": 1385,
+          "t": 207,
+          "r": 1420,
+          "b": 531
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 24,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  "mobile": {
+    "viewport": "390x844",
+    "maxScroll": 5109,
+    "rows": [
+      {
+        "id": "intro",
+        "level": "intro",
+        "scroll": 0,
+        "char": {
+          "l": 74,
+          "t": 577,
+          "r": 206,
+          "b": 709
+        },
+        "header": {
+          "l": 8,
+          "t": 7,
+          "r": 382,
+          "b": 60
+        },
+        "rail": {
+          "l": 0,
+          "t": 0,
+          "r": 0,
+          "b": 0
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 24,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "skills",
+        "level": "skills",
+        "scroll": 647,
+        "char": {
+          "l": 47,
+          "t": 539,
+          "r": 179,
+          "b": 671
+        },
+        "header": {
+          "l": 8,
+          "t": 7,
+          "r": 382,
+          "b": 60
+        },
+        "rail": {
+          "l": 0,
+          "t": 0,
+          "r": 0,
+          "b": 0
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "experience",
+        "level": "experience",
+        "scroll": 1622,
+        "char": {
+          "l": 35,
+          "t": 567,
+          "r": 167,
+          "b": 699
+        },
+        "header": {
+          "l": 8,
+          "t": 7,
+          "r": 382,
+          "b": 60
+        },
+        "rail": {
+          "l": 0,
+          "t": 0,
+          "r": 0,
+          "b": 0
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "projects",
+        "level": "projects",
+        "scroll": 3104,
+        "char": {
+          "l": 70,
+          "t": 577,
+          "r": 202,
+          "b": 709
+        },
+        "header": {
+          "l": 8,
+          "t": 7,
+          "r": 382,
+          "b": 60
+        },
+        "rail": {
+          "l": 0,
+          "t": 0,
+          "r": 0,
+          "b": 0
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "achievements",
+        "level": "achievements",
+        "scroll": 3767,
+        "char": {
+          "l": 67,
+          "t": 577,
+          "r": 199,
+          "b": 709
+        },
+        "header": {
+          "l": 8,
+          "t": 7,
+          "r": 382,
+          "b": 60
+        },
+        "rail": {
+          "l": 0,
+          "t": 0,
+          "r": 0,
+          "b": 0
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 24,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      },
+      {
+        "id": "finish",
+        "level": "finish",
+        "scroll": 4664,
+        "char": {
+          "l": 62,
+          "t": 577,
+          "r": 194,
+          "b": 709
+        },
+        "header": {
+          "l": 8,
+          "t": 7,
+          "r": 382,
+          "b": 60
+        },
+        "rail": {
+          "l": 0,
+          "t": 0,
+          "r": 0,
+          "b": 0
+        },
+        "boards": 24,
+        "charOverlapsBoards": 0,
+        "railOverlapsBoards": 0,
+        "headerOverlapsBoards": 0,
+        "horizontalOverflow": 0,
+        "cutOff": 23,
+        "fonts": [
+          "Inter",
+          "Fraunces"
+        ]
+      }
+    ],
+    "errors": []
+  }
+}

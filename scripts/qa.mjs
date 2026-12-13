@@ -44,22 +44,28 @@ async function game(page, name) {
   await shot(page, `${name}-intro`);
   for (const [levelId, slug] of [
     ["skills", "skills"],
-    ["experience", "work"],
+    ["work", "work"],
     ["projects", "projects"],
-    ["achievements", "trophies"],
-    ["finish", "contact"],
+    ["honors", "honors"],
+    ["contact", "contact"],
   ]) {
-    const tab = page.locator(
-      `.quest-hud-levels [data-level-id="${levelId}"]`,
-    );
+    const tab = page
+      .locator(
+        `.ij-rail__item[data-ij-level="${levelId}"], .ij-mobile-bar__item[data-ij-level="${levelId}"]`,
+      )
+      .filter({ visible: true });
     if (await tab.count()) {
       await tab.first().click();
-      await page.waitForTimeout(1300);
+      await page.waitForTimeout(1500);
       await shot(page, `${name}-${slug}`);
     } else {
-      errors.push(`missing HUD tab ${levelId} at ${name}`);
+      errors.push(`missing HUD item ${levelId} at ${name}`);
     }
   }
+  await page.evaluate(() =>
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }),
+  );
+  await shot(page, `${name}-end`);
 }
 
 {
