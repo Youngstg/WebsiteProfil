@@ -26,13 +26,12 @@ const GameWorld = dynamic(
 
 function GameLoading() {
   return (
-    <div id="game-root">
-      <div className="boot-overlay">
-        <div className="boot-screen">
-          <p className="boot-logo">
-            Lucky<span>.</span>
+    <div id="ij-top" className="ij-root">
+      <div className="ij-boot">
+        <div className="ij-boot__card">
+          <p className="ij-boot__status" role="status" aria-live="polite">
+            Menyiapkan dunia…
           </p>
-          <p className="boot-sub">Preparing the studio…</p>
         </div>
       </div>
     </div>
@@ -51,7 +50,16 @@ export function GameLoader({
     getModeSnapshot,
     getServerSnapshot,
   );
-  const [started, setStarted] = useState(false);
+  const [started, setStarted] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("return") === "1") return true;
+      return Boolean(sessionStorage.getItem("ij-return-progress"));
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     if (!enabled) return;
@@ -73,10 +81,8 @@ export function GameLoader({
 
   if (!started) {
     return (
-      <div id="game-root">
-        <div id="quest-main" tabIndex={-1}>
-          <BootScreen onStart={() => setStarted(true)} />
-        </div>
+      <div id="ij-top">
+        <BootScreen onStart={() => setStarted(true)} />
       </div>
     );
   }

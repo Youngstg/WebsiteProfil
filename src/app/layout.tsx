@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Fraunces, Inter } from "next/font/google";
+import { Baloo_2, Caveat, Fraunces, Inter } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
+import "./interactive.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,6 +20,13 @@ const caveat = Caveat({
   subsets: ["latin"],
   weight: ["500", "600"],
   variable: "--font-caveat",
+  display: "swap",
+});
+
+const baloo = Baloo_2({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -125,7 +133,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${fraunces.variable} ${caveat.variable}`}>
+      <body
+        className={`${inter.variable} ${fraunces.variable} ${caveat.variable} ${baloo.variable}`}
+      >
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
         {children}
       </body>

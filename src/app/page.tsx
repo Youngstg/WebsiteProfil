@@ -44,7 +44,7 @@ const personJsonLd = {
 export default function HomePage() {
   return (
     <>
-      <a href="#quest-main" className="skip-link skip-game">
+      <a href="#ij-top" className="skip-link skip-game">
         Skip to the interactive resume
       </a>
       <a href="#classic-main" className="skip-link skip-classic">

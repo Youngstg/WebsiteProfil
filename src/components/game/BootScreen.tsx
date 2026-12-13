@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PixelIcon } from "@/components/ui/PixelIcon";
+import { Lucky } from "@/components/game/Lucky";
 
-const BLOCKS = 16;
+const STEPS = 16;
 
 export function BootScreen({ onStart }: { onStart: () => void }) {
   const [filled, setFilled] = useState(0);
@@ -15,12 +15,11 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
     const timer = window.setInterval(() => {
       count += 1;
       setFilled(count);
-      if (count >= BLOCKS) {
+      if (count >= STEPS) {
         window.clearInterval(timer);
         setReady(true);
       }
-    }, 70);
-
+    }, 55);
     return () => window.clearInterval(timer);
   }, []);
 
@@ -28,11 +27,11 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
     if (ready) startRef.current?.focus();
   }, [ready]);
 
-  function skipToClassic() {
+  function openClassic() {
     try {
       window.localStorage.setItem("pq-mode", "classic");
     } catch {
-      // The query parameter still forces classic mode without storage.
+      // A query parameter still forces classic mode without storage.
     }
     const url = new URL(window.location.href);
     url.searchParams.set("mode", "classic");
@@ -41,72 +40,77 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
 
   return (
     <div
-      className="boot-overlay"
+      className="ij-boot"
       role="dialog"
       aria-modal="true"
       aria-labelledby="boot-title"
       aria-describedby="boot-desc"
     >
-      <div className="boot-screen">
-        <p className="boot-logo" id="boot-title">
+      <span className="ij-boot__sun" aria-hidden="true" />
+      <span className="ij-boot__hill ij-boot__hill--back" aria-hidden="true" />
+      <span className="ij-boot__hill" aria-hidden="true" />
+      <span className="ij-boot__cloud ij-boot__cloud--a" aria-hidden="true" />
+      <span className="ij-boot__cloud ij-boot__cloud--b" aria-hidden="true" />
+      <span className="ij-boot__bird ij-boot__bird--a" aria-hidden="true" />
+
+      <div className="ij-boot__card">
+        <div className="ij-boot__lucky" aria-hidden="true">
+          <Lucky pose="wave" facing="right" />
+        </div>
+        <h1 id="boot-title">
           Lucky<span>.</span>
-        </p>
-        <p className="boot-sub" id="boot-desc">
-          Lucky Immanuel Sitanggang
-          <br />
-          An illustrated interactive résumé · 6 chapters · 28 projects
+        </h1>
+        <p id="boot-desc">
+          Sebuah resume interaktif bergambar: enam level, satu perjalanan dari
+          Jam Gadang sampai langit malam.
         </p>
 
-        <div className="boot-bar" aria-hidden="true">
-          {Array.from({ length: BLOCKS }, (_, index) => (
+        <div className="ij-boot__bar" aria-hidden="true">
+          {Array.from({ length: STEPS }, (_, index) => (
             <span
               key={index}
-              className={`boot-block ${index < filled ? "is-on" : ""}`}
+              className={index < filled ? "is-on" : undefined}
             />
           ))}
         </div>
 
-        <p
-          className="text-[10px] font-bold uppercase leading-6 tracking-[0.16em] text-ink/55"
-          role="status"
-          aria-live="polite"
-        >
+        <p className="ij-boot__status" role="status" aria-live="polite">
           {ready
-            ? "The studio is ready"
-            : `Preparing the walk… ${filled}/${BLOCKS}`}
+            ? "Siap berjalan."
+            : `Menyiapkan dunia… ${filled}/${STEPS}`}
         </p>
 
-        {ready ? (
-          <button
-            ref={startRef}
-            type="button"
-            className="pixel-btn boot-start"
-            onClick={onStart}
-          >
-            Enter the studio
-            <PixelIcon name="arrow-right" className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            className="pixel-btn boot-start"
-            disabled
-            aria-label="Preparing the interactive resume"
-          >
-            Enter the studio
-            <PixelIcon name="arrow-right" className="h-4 w-4" />
-          </button>
-        )}
-
-        <p className="mt-4 text-[12px] leading-6 text-ink/60">
-          Use the arrow keys or scroll to walk through six chapters. Click a
-          chapter in the top bar to jump anywhere. Every link works with a
-          keyboard.
-        </p>
-
-        <button type="button" className="boot-skip" onClick={skipToClassic}>
-          Skip the walk — open Classic Mode
+        <button
+          ref={startRef}
+          type="button"
+          className="ij-button ij-button--ink"
+          onClick={onStart}
+          disabled={!ready}
+        >
+          Enter the studio
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M5 12h14m0 0-6-6m6 6-6 6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
         </button>
+
+        <button type="button" className="ij-boot__skip" onClick={openClassic}>
+          Lewati animasi — buka Classic Mode
+        </button>
+
+        <p className="ij-boot__meta">
+          <span>6 chapters</span>
+          <span aria-hidden="true">·</span>
+          <span>28 projects</span>
+          <span aria-hidden="true">·</span>
+          <span>Keyboard ready</span>
+        </p>
       </div>
     </div>
   );

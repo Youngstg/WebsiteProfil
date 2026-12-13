@@ -1,502 +1,588 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Profile, Project } from "@/data/schema";
 import {
-  levelJourneys,
-  questLevels,
-  sampleJourney,
-  type QuestLevelId,
+  chapters,
+  chapterById,
+  chapterMeter,
+  chapterStart,
+  chapterWeights,
+  characterPaths,
+  cameraPaths,
+  locateJourney,
+  samplePath,
+  totalJourneyWeight,
+  type CharacterPose,
 } from "@/lib/levels";
-import { QuestHUD } from "@/components/game/QuestHUD";
-import {
-  AchievementsLevel,
-  ExperienceLevel,
-  FinishLevel,
-  IntroLevel,
-  ProjectsLevel,
-  SkillsLevel,
-} from "@/components/game/levels";
+import { buildProjectFloors } from "@/lib/world";
+import { MOTION_CSS_VARS } from "@/motion/tokens";
+import { Lucky } from "@/components/game/Lucky";
+import { Scene } from "@/components/game/Scene";
+import { InteractiveHUD } from "@/components/game/InteractiveHUD";
+import { ChapterContent } from "@/components/game/chapters";
 
 type GameWorldProps = {
   profile: Profile;
   projects: Project[];
 };
 
-type RGB = [number, number, number];
+type UiState = {
+  baseIndex: number;
+  displayIndex: number;
+  progress: number;
+  meter: string;
+  transition: boolean;
+};
 
-const DAY: RGB[] = [
-  [191, 227, 242],
-  [226, 241, 234],
-  [255, 247, 234],
-];
-const DUSK: RGB[] = [
-  [142, 127, 168],
-  [246, 179, 154],
-  [255, 227, 189],
-];
-const NIGHT: RGB[] = [
-  [42, 44, 77],
-  [56, 58, 99],
-  [81, 71, 110],
-];
+type CharState = {
+  pose: CharacterPose;
+  facing: "left" | "right";
+  moving: boolean;
+};
+
+const REST_POSE: Record<(typeof chapters)[number]["id"], CharacterPose> = {
+  hello: "idle",
+  skills: "swim",
+  work: "idle",
+  projects: "idle",
+  honors: "balloon",
+  contact: "idle",
+};
+
+const MOBILE_X: Record<(typeof chapters)[number]["id"], number> = {
+  hello: 16,
+  skills: 16,
+  work: 16,
+  projects: 16,
+  honors: 16,
+  contact: 16,
+};
+
+const MOBILE_Y: Record<(typeof chapters)[number]["id"], number> = {
+  hello: 17,
+  skills: 18,
+  work: 17,
+  projects: 17,
+  honors: 15,
+  contact: 16,
+};
+
+const SPOT_COPY: Record<string, string> = {
+  sun: "Matahari pagi menghangatkan alun-alun.",
+  cloud: "Awan bergeser pelan di atas Jam Gadang.",
+  birds: "Burung-burung terbang dari menara.",
+  clock: "Jam Gadang berdentang.",
+  fountain: "Air mancur memercik.",
+  flag: "Bendera berkibar.",
+  bubbles: "Gelembung-gelembung pecah.",
+  school: "Sekolah ikan berpencar.",
+  lantern: "Ikan lentera menyala.",
+  camera: "Ikan kamera memotret.",
+  wreck: "Kemudi kapal berputar.",
+  chest: "Peti harta terbuka.",
+  tent: "Tenda base camp terbuka.",
+  cabin: "Lampu kabin menyala.",
+  radio: "Menara radio mengirim sinyal.",
+  hand: "Tangan bionik melambai.",
+  mast: "Mast jaringan berdenyut.",
+  summit: "Bendera puncak berkibar.",
+  gate: "Gerbang arsip terbuka.",
+  lift: "Lift bergerak.",
+  crane: "Derek atap berputar.",
+  meteor: "Bintang jatuh melintas.",
+  balloon: "Balon bergoyang.",
+  telescope: "Teleskop menemukan bintang.",
+  mailbox: "Tutup kotak surat terbuka.",
+  lamp: "Lampu menyala hangat.",
+  cat: "Kucing meregang.",
+};
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
 }
 
-function smoothstep(edge0: number, edge1: number, value: number) {
-  const x = clamp((value - edge0) / (edge1 - edge0));
-  return x * x * (3 - 2 * x);
+function nearestStop(local: number, stops: number[]) {
+  let best = 0;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  stops.forEach((stop, index) => {
+    const distance = Math.abs(local - stop);
+    if (distance < bestDistance) {
+      bestDistance = distance;
+      best = index;
+    }
+  });
+  return best;
 }
 
-function mixColor(from: RGB, to: RGB, amount: number) {
-  const value = clamp(amount);
-  const channels = from.map((channel, index) =>
-    Math.round(channel + (to[index] - channel) * value)
-      .toString(16)
-      .padStart(2, "0"),
-  );
-  return `#${channels.join("")}`;
+function bucketFor(index: number, local: number) {
+  const chapter = chapters[index];
+  if (chapter.id === "skills") return nearestStop(local, chapter.dwells);
+  if (chapter.id === "work") return nearestStop(local, chapter.dwells);
+  if (chapter.id === "projects") return nearestStop(local, chapter.dwells);
+  if (chapter.id === "honors") return nearestStop(local, chapter.dwells);
+  return 0;
 }
-
-function skyPalette(progress: number) {
-  if (progress < 0.5) {
-    const t = smoothstep(0, 0.5, progress);
-    return DAY.map((color, index) => mixColor(color, DUSK[index], t));
-  }
-  const t = smoothstep(0.5, 0.88, progress);
-  return DUSK.map((color, index) => mixColor(color, NIGHT[index], t));
-}
-
-const levelComponents = {
-  intro: IntroLevel,
-  skills: SkillsLevel,
-  experience: ExperienceLevel,
-  projects: ProjectsLevel,
-  achievements: AchievementsLevel,
-  finish: FinishLevel,
-};
 
 export function GameWorld({ profile, projects }: GameWorldProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [maxSeen, setMaxSeen] = useState(0);
+  const [ui, setUi] = useState<UiState>({
+    baseIndex: 0,
+    displayIndex: 0,
+    progress: 0,
+    meter: chapterMeter(chapters[0], 0),
+    transition: false,
+  });
+  const [content, setContent] = useState({ index: 0, bucket: 0 });
+  const [char, setChar] = useState<CharState>({
+    pose: "walk",
+    facing: "right",
+    moving: true,
+  });
+  const [toast, setToast] = useState("");
+  const [debug] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("debug") === "1",
+  );
 
-  const stageRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
-  const worldRef = useRef<HTMLDivElement>(null);
-  const cloudsRef = useRef<HTMLDivElement>(null);
-  const farRef = useRef<HTMLDivElement>(null);
-  const nearRef = useRef<HTMLDivElement>(null);
-  const groundRef = useRef<HTMLDivElement>(null);
-  const sunRef = useRef<HTMLImageElement>(null);
-  const moonRef = useRef<HTMLImageElement>(null);
-  const starsRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const characterRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<ScrollTrigger | null>(null);
-  const activeIndexRef = useRef(0);
-  const lastJourneyXRef = useRef(18);
-  const altimeterRef = useRef<HTMLDivElement>(null);
-  const altimeterValueRef = useRef<HTMLSpanElement>(null);
+  const progressRef = useRef(0);
+  const contentRef = useRef(content);
+  const charRef = useRef(char);
+  const idleTimer = useRef(0);
+  const toastTimer = useRef(0);
+  const frame = useRef(0);
+  const lastUiUpdate = useRef(0);
+  const restored = useRef(false);
+
+  const floors = useMemo(() => buildProjectFloors(projects), [projects]);
 
   useEffect(() => {
-    activeIndexRef.current = activeIndex;
-  }, [activeIndex]);
+    contentRef.current = content;
+  }, [content]);
+
+  useEffect(() => {
+    charRef.current = char;
+  }, [char]);
 
   useEffect(() => {
     const classic = document.getElementById("classic-root");
     classic?.setAttribute("inert", "");
+    document.documentElement.dataset.mode = "game";
     return () => classic?.removeAttribute("inert");
   }, []);
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-    const frame = requestAnimationFrame(() => {
-      stageRef.current?.focus({ preventScroll: true });
-      ScrollTrigger.refresh();
-    });
-    return () => cancelAnimationFrame(frame);
+  const scrollRange = useCallback(() => {
+    return Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   }, []);
 
-  const jumpTo = useCallback((id: QuestLevelId) => {
-    const trigger = triggerRef.current;
-    const world = worldRef.current;
-    if (!trigger || !world) return;
+  const jumpTo = useCallback(
+    (index: number, local = 0) => {
+      const chapter = chapters[clamp(index, 0, chapters.length - 1)];
+      if (!chapter) return;
+      const raw = chapterStart(chapters.indexOf(chapter));
+      const weight = chapterWeights[chapter.id] / totalJourneyWeight;
+      const target = (raw + weight * clamp(local)) * scrollRange();
+      window.scrollTo({ top: target, behavior: "smooth" });
+    },
+    [scrollRange],
+  );
 
-    const levelElement = world.querySelector<HTMLElement>(
-      `[data-level="${id}"]`,
-    );
-    if (!levelElement) return;
+  const savePosition = useCallback(() => {
+    try {
+      sessionStorage.setItem("ij-return-progress", progressRef.current.toFixed(6));
+      sessionStorage.setItem("ij-started", "1");
+    } catch {
+      // Private modes can block storage; navigation still works.
+    }
+  }, []);
 
-    const viewport = window.innerWidth;
-    const distance = Math.max(1, world.scrollWidth - viewport);
-    const targetX = clamp(levelElement.offsetLeft - viewport * 0.04, 0, distance);
-    const scrollRange = trigger.end - trigger.start;
-    const target = trigger.start + (targetX / distance) * scrollRange;
-
-    window.scrollTo({ top: target, behavior: "smooth" });
+  const showSpot = useCallback((spot: string) => {
+    setToast(SPOT_COPY[spot] ?? "Dunia bereaksi.");
+    window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(""), 2200);
   }, []);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    const pin = pinRef.current;
-    const world = worldRef.current;
-    if (!stage || !pin || !world) return;
+    const stage = rootRef.current;
+    if (!stage) return;
+    const stageEl = stage as HTMLDivElement;
 
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const params = new URLSearchParams(window.location.search);
+    const returning = params.get("return") === "1";
+    let saved: number | null = null;
+    try {
+      const value = sessionStorage.getItem("ij-return-progress");
+      if (value) saved = Number(value);
+    } catch {
+      saved = null;
+    }
 
-    const stageEl: HTMLDivElement = stage;
-    const pinEl: HTMLDivElement = pin;
-    const worldEl: HTMLDivElement = world;
+    const restore = () => {
+      if (restored.current) return;
+      restored.current = true;
+      const max = scrollRange();
+      if (saved !== null && Number.isFinite(saved)) {
+        window.scrollTo({ top: clamp(saved) * max, behavior: "instant" });
+        try {
+          sessionStorage.removeItem("ij-return-progress");
+        } catch {
+          // Ignore storage failures.
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.delete("return");
+        window.history.replaceState(null, "", url);
+      } else if (!returning) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
+      update();
+    };
 
-    const trigger = ScrollTrigger.create({
-      trigger: stage,
-      start: "top top",
-      end: () => `+=${Math.max(1, world.scrollWidth - window.innerWidth)}`,
-      pin: true,
-      scrub: 0.55,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-      animation: gsap.to(world, {
-        x: () => -Math.max(1, world.scrollWidth - window.innerWidth),
-        ease: "none",
-      }),
-      onUpdate: (self) => applyProgress(self.progress),
-    });
+    function update() {
+      frame.current = 0;
+      const max = scrollRange();
+      const progress = clamp(window.scrollY / max);
+      progressRef.current = progress;
+      const location = locateJourney(progress);
+      const inTransition = location.transition !== null;
+      const displayIndex =
+        inTransition && location.transition! >= 0.5
+          ? Math.min(chapters.length - 1, location.index + 1)
+          : location.index;
+      const displayChapter = chapters[displayIndex];
+      const displayLocal = inTransition
+        ? location.transition! >= 0.5
+          ? 0
+          : 1
+        : location.local;
+      const blend = inTransition ? clamp(location.transition!) : 0;
+      const nextChapter = inTransition
+        ? chapters[Math.min(chapters.length - 1, location.index + 1)]
+        : null;
 
-    function applyProgress(progress: number) {
-      const viewport = window.innerWidth;
-      const distance = Math.max(1, worldEl.scrollWidth - viewport);
-      const x = progress * distance;
-      const palette = skyPalette(progress);
-
-      pinEl.style.setProperty("--sky-a", palette[0]);
-      pinEl.style.setProperty("--sky-b", palette[1]);
-      pinEl.style.setProperty("--sky-c", palette[2]);
-      stageEl.style.setProperty("--quest-progress", progress.toFixed(4));
-
-      const night = smoothstep(0.48, 0.82, progress);
-      if (starsRef.current) {
-        starsRef.current.style.opacity = (night * 0.92).toFixed(3);
-      }
-      if (sunRef.current) {
-        sunRef.current.style.opacity = (
-          1 - smoothstep(0.2, 0.62, progress)
-        ).toFixed(3);
-        sunRef.current.style.transform = `translate(-${(progress * 42).toFixed(
-          2,
-        )}vw, ${(progress * 16).toFixed(2)}vh)`;
-      }
-      if (moonRef.current) {
-        moonRef.current.style.opacity = smoothstep(0.42, 0.7, progress).toFixed(
-          3,
-        );
-        moonRef.current.style.transform = `translateY(${(
-          (1 - progress) * 24
-        ).toFixed(2)}vh)`;
-      }
-      if (cloudsRef.current) {
-        cloudsRef.current.style.backgroundPositionX = `${-x * 0.07}px`;
-        cloudsRef.current.style.opacity = (0.88 - night * 0.5).toFixed(3);
-      }
-      if (farRef.current) {
-        farRef.current.style.backgroundPositionX = `${-x * 0.16}px`;
-      }
-      if (nearRef.current) {
-        nearRef.current.style.backgroundPositionX = `${-x * 0.34}px`;
-      }
-      if (groundRef.current) {
-        groundRef.current.style.backgroundPositionX = `${-x}px`;
-      }
-
-      const levels = Array.from(
-        worldEl.querySelectorAll<HTMLElement>(".quest-level"),
+      stageEl.dataset.chapter = displayChapter.id;
+      stageEl.dataset.transitionKind = inTransition
+        ? chapterById[nextChapter!.id].id
+        : "";
+      stageEl.style.setProperty("--scene-blend", blend.toFixed(4));
+      stageEl.style.setProperty(
+        "--transition-mix",
+        (Math.sin(blend * Math.PI) * 0.94).toFixed(4),
       );
-      const anchor = x + viewport * 0.18;
-      let index = 0;
-      levels.forEach((level, levelIndex) => {
-        if (level.offsetLeft <= anchor) index = levelIndex;
-      });
-      const level = levels[index];
-      if (level) {
-        const nextLevel = levels[index + 1];
-        const startX =
-          index === 0 ? 0 : level.offsetLeft - viewport * 0.18;
-        const endX = nextLevel
-          ? nextLevel.offsetLeft - viewport * 0.18
-          : distance;
-        const local = clamp((x - startX) / Math.max(1, endX - startX));
-        const id = level.dataset.level as QuestLevelId;
-        const journey = sampleJourney(levelJourneys[id], local);
 
-        if (characterRef.current) {
-          characterRef.current.style.left = `${(
-            x +
-            (journey.x / 100) * viewport
-          ).toFixed(2)}px`;
-          characterRef.current.style.bottom = `${journey.y}vh`;
-          characterRef.current.dataset.pose = journey.pose;
+      const cameraKey = samplePath(characterPaths[displayChapter.id], displayLocal);
+      const cameraTrack = cameraPaths[displayChapter.id];
+      const cameraTravel = samplePath(cameraTrack, displayLocal);
+      const travelOrigin = cameraTrack[0];
+      const viewportWidth = window.innerWidth;
+      const mobile = viewportWidth < 768;
+      const x = mobile
+        ? MOBILE_X[displayChapter.id]
+        : viewportWidth < 900
+          ? Math.max(cameraKey.x, 88)
+          : cameraKey.x;
+      const y = mobile ? MOBILE_Y[displayChapter.id] : cameraKey.y;
+      if (characterRef.current) {
+        characterRef.current.style.left = `${x}vw`;
+        characterRef.current.style.top = `${y}vh`;
+        characterRef.current.dataset.facing = cameraKey.facing;
+      }
+      const travelScale = mobile ? 0.45 : 1;
+      stageEl.style.setProperty(
+        "--cam-x",
+        ((cameraTravel.x - travelOrigin.x) * travelScale).toFixed(2),
+      );
+      stageEl.style.setProperty(
+        "--cam-y",
+        ((cameraTravel.y - travelOrigin.y) * travelScale).toFixed(2),
+      );
 
-          const delta = journey.x - lastJourneyXRef.current;
-          if (journey.pose === "climb" || journey.pose === "fly") {
-            characterRef.current.dataset.facing = "right";
-          } else if (delta > 0.03) {
-            characterRef.current.dataset.facing = "right";
-          } else if (delta < -0.03) {
-            characterRef.current.dataset.facing = "left";
-          }
-          lastJourneyXRef.current = journey.x;
-        }
-
-        pinEl.dataset.pose = journey.pose;
-        if (altimeterRef.current) {
-          altimeterRef.current.style.setProperty(
-            "--altitude",
-            `${(clamp(journey.y / 64) * 100).toFixed(2)}%`,
-          );
-        }
-        if (altimeterValueRef.current) {
-          altimeterValueRef.current.textContent = `${Math.round(journey.y)}`;
-        }
+      const rest = REST_POSE[displayChapter.id];
+      const nextChar: CharState = {
+        pose: charRef.current.moving ? cameraKey.pose : rest,
+        facing: cameraKey.facing,
+        moving: charRef.current.moving,
+      };
+      if (
+        nextChar.pose !== charRef.current.pose ||
+        nextChar.facing !== charRef.current.facing ||
+        nextChar.moving !== charRef.current.moving
+      ) {
+        charRef.current = nextChar;
+        setChar(nextChar);
       }
 
-      if (index !== activeIndexRef.current) {
-        activeIndexRef.current = index;
-        setActiveIndex(index);
-        setMaxSeen((current) => Math.max(current, index));
+      const bucket = bucketFor(displayIndex, displayLocal);
+      if (
+        contentRef.current.index !== displayIndex ||
+        contentRef.current.bucket !== bucket
+      ) {
+        contentRef.current = { index: displayIndex, bucket };
+        setContent({ index: displayIndex, bucket });
+      }
+
+      const meter = chapterMeter(displayChapter, displayLocal);
+      const now = performance.now();
+      if (
+        now - lastUiUpdate.current > 110 ||
+        displayIndex !== ui.baseIndex ||
+        inTransition !== ui.transition
+      ) {
+        lastUiUpdate.current = now;
+        const nextUi: UiState = {
+          baseIndex: location.index,
+          displayIndex,
+          progress,
+          meter,
+          transition: inTransition,
+        };
+        setUi((previous) => {
+          if (
+            previous.baseIndex === nextUi.baseIndex &&
+            previous.displayIndex === nextUi.displayIndex &&
+            previous.transition === nextUi.transition &&
+            Math.abs(previous.progress - nextUi.progress) < 0.0005 &&
+            previous.meter === nextUi.meter
+          ) {
+            return previous;
+          }
+          return nextUi;
+        });
+      }
+
+      if (!reduced) {
+        stageEl.style.setProperty("--char-bob", `${(Math.sin(progress * 40) * 1.4).toFixed(2)}px`);
       }
     }
 
-    triggerRef.current = trigger;
-    ScrollTrigger.refresh();
-    applyProgress(trigger.progress);
-
-    return () => {
-      trigger.kill();
-      triggerRef.current = null;
+    const schedule = () => {
+      window.clearTimeout(idleTimer.current);
+      idleTimer.current = window.setTimeout(() => {
+        if (!characterRef.current) return;
+        const chapter = chapters[contentRef.current.index];
+        const rest = REST_POSE[chapter.id];
+        if (charRef.current.moving) {
+          const nextChar = { ...charRef.current, moving: false, pose: rest };
+          charRef.current = nextChar;
+          setChar(nextChar);
+        }
+      }, 300);
+      if (charRef.current.moving === false) {
+        const chapter = chapters[contentRef.current.index];
+        const nextChar = {
+          ...charRef.current,
+          moving: true,
+          pose: chapter.id === "skills" ? ("swim" as const) : ("walk" as const),
+        };
+        charRef.current = nextChar;
+        setChar(nextChar);
+      }
+      if (!frame.current) frame.current = requestAnimationFrame(update);
     };
+
+    const onResize = () => schedule();
+    const onScroll = () => schedule();
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
+    const restoreTimer = window.setTimeout(restore, 60);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+      window.clearTimeout(restoreTimer);
+      window.clearTimeout(idleTimer.current);
+      if (frame.current) cancelAnimationFrame(frame.current);
+    };
+    // The journey engine is intentionally mounted once.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey
-      ) {
-        return;
-      }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
       const target = event.target as HTMLElement | null;
       if (
         target?.closest(
-          "input, textarea, select, [contenteditable='true'], [role='dialog']",
+          "input, textarea, select, button[type='submit'], [contenteditable='true'], [role='dialog']",
         )
       ) {
         return;
       }
-
-      const current = activeIndexRef.current;
+      const current = contentRef.current.index;
       let next: number | null = null;
-
-      if (
-        event.key === "ArrowRight" ||
-        event.key === "ArrowDown" ||
-        event.key === "PageDown"
-      ) {
-        next = Math.min(questLevels.length - 1, current + 1);
-      } else if (
-        event.key === "ArrowLeft" ||
-        event.key === "ArrowUp" ||
-        event.key === "PageUp"
-      ) {
+      if (event.key === "ArrowDown" || event.key === "ArrowRight" || event.key === "PageDown") {
+        next = Math.min(chapters.length - 1, current + 1);
+      } else if (event.key === "ArrowUp" || event.key === "ArrowLeft" || event.key === "PageUp") {
         next = Math.max(0, current - 1);
       } else if (event.key === "Home") {
         next = 0;
       } else if (event.key === "End") {
-        next = questLevels.length - 1;
+        next = chapters.length - 1;
+      } else if (/^[1-6]$/.test(event.key)) {
+        next = Number(event.key) - 1;
       }
-
       if (next === null) return;
       event.preventDefault();
-      jumpTo(questLevels[next].id);
-    }
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+      jumpTo(next);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [jumpTo]);
 
   useEffect(() => {
-    function onFocusIn(event: FocusEvent) {
-      const target = event.target as HTMLElement | null;
-      const level = target?.closest<HTMLElement>(".quest-level");
-      if (!target || !level) return;
-      const rect = target.getBoundingClientRect();
-      if (rect.left < 8 || rect.right > window.innerWidth - 8) {
-        jumpTo(level.dataset.level as QuestLevelId);
-      }
-    }
+    return () => {
+      window.clearTimeout(toastTimer.current);
+    };
+  }, []);
 
-    document.addEventListener("focusin", onFocusIn);
-    return () => document.removeEventListener("focusin", onFocusIn);
-  }, [jumpTo]);
+  const activeChapter = chapters[content.index] ?? chapters[0];
+  const incomingIndex = ui.transition
+    ? Math.min(chapters.length - 1, ui.baseIndex + 1)
+    : null;
+  const sceneIndexes = (() => {
+    if (ui.transition && incomingIndex !== null) {
+      return [ui.baseIndex, incomingIndex];
+    }
+    const display = content.index;
+    const neighbor = display >= chapters.length - 1 ? display - 1 : display + 1;
+    return neighbor >= 0 ? [display, neighbor] : [display];
+  })();
+  const activeSceneChapter =
+    ui.transition && ui.baseIndex < (incomingIndex ?? 0)
+      ? chapters[ui.baseIndex]
+      : chapters[content.index];
+
+  const spacerHeight = `${(totalJourneyWeight + 1) * 100}svh`;
 
   return (
-    <div id="game-root">
-      <div
-        ref={stageRef}
-        id="quest-main"
-        className="quest-stage"
-        tabIndex={-1}
-        aria-label="Lucky Immanuel Sitanggang — illustrated interactive resume"
-      >
-        <QuestHUD
-          activeIndex={activeIndex}
-          maxSeen={maxSeen}
-          onJump={jumpTo}
-        />
+    <div
+      id="ij-top"
+      ref={rootRef}
+      className={`ij-root${debug ? " is-debug" : ""}`}
+      data-chapter="hello"
+      data-pose={char.pose}
+      style={
+        {
+          ...MOTION_CSS_VARS,
+          "--spacer-height": spacerHeight,
+        } as CSSProperties
+      }
+    >
+      <div className="ij-stage">
+        <div className="ij-sky" aria-hidden="true">
+          <span className="ij-sky__sun" />
+          <span className="ij-sky__moon" />
+          <span className="ij-sky__stars" />
+          <span className="ij-shooting-star ij-shooting-star--a" />
+          <span className="ij-shooting-star ij-shooting-star--b" />
+          <span className="ij-sky__haze" />
+        </div>
 
-        <div ref={pinRef} className="quest-pin">
-          <div className="sky-base" />
-          <div ref={starsRef} className="sky-stars" />
-          <img
-            ref={sunRef}
-            src="/world/sun.svg"
-            alt=""
-            className="sky-celestial sky-sun"
-            aria-hidden="true"
-          />
-          <img
-            ref={moonRef}
-            src="/world/moon.svg"
-            alt=""
-            className="sky-celestial sky-moon"
-            aria-hidden="true"
-          />
+        <div className="ij-scenes">
+          {sceneIndexes.map((index) => {
+            const chapter = chapters[index];
+            const role =
+              ui.transition && incomingIndex !== null
+                ? index === ui.baseIndex
+                  ? "current"
+                  : "next"
+                : index === content.index
+                  ? "current"
+                  : "next";
+            return (
+              <Scene
+                key={chapter.id}
+                id={chapter.id}
+                role={role}
+                active={role === "current" && !(ui.transition && index !== ui.baseIndex)}
+                label={`${chapter.sceneTitle} — ${chapter.title}`}
+                onSpot={showSpot}
+              />
+            );
+          })}
+        </div>
 
-          <div
-            ref={cloudsRef}
-            className="parallax-layer parallax-clouds"
-            aria-hidden="true"
-          />
-          <div
-            ref={farRef}
-            className="parallax-layer parallax-far"
-            aria-hidden="true"
-          />
-          <div
-            ref={nearRef}
-            className="parallax-layer parallax-near"
-            aria-hidden="true"
-          />
+        <div
+          className="ij-character"
+          ref={characterRef}
+          data-pose={char.pose}
+          data-moving={char.moving ? "true" : "false"}
+          style={{ left: "12vw", top: "42vh" }}
+        >
+          <span className="ij-character__bubble">
+            {activeSceneChapter.title}
+            <em>{activeSceneChapter.directionLabel}</em>
+          </span>
+          <span className="ij-character__body">
+            <Lucky pose={char.pose} facing={char.facing} moving={char.moving} />
+          </span>
+          <span className="ij-character__shadow" aria-hidden="true" />
+        </div>
 
-          <div className="quest-air" aria-hidden="true">
-            {Array.from({ length: 6 }, (_, index) => (
-              <span key={index} />
+        <div className="ij-content" key={`${activeChapter.id}-${content.bucket}`}>
+          <ChapterContent
+            profile={profile}
+            projects={projects}
+            activeIndex={content.index}
+            bucket={content.bucket}
+            onJumpChapter={jumpTo}
+            onJumpStop={jumpTo}
+            onSavePosition={savePosition}
+          />
+        </div>
+
+        <div className="ij-transition" aria-hidden="true">
+          <span className="ij-transition__disc" />
+          <span className="ij-transition__ring" />
+          <span className="ij-transition__word" data-for="skills">Menyelam</span>
+          <span className="ij-transition__word" data-for="work">Naik ke permukaan</span>
+          <span className="ij-transition__word" data-for="projects">Naik lift</span>
+          <span className="ij-transition__word" data-for="honors">Terbang</span>
+          <span className="ij-transition__word" data-for="contact">Turun dengan parasut</span>
+          <span className="ij-transition__bubbles">
+            {Array.from({ length: 8 }, (_, index) => (
+              <i key={index} style={{ "--i": index } as CSSProperties} />
             ))}
-          </div>
+          </span>
+        </div>
 
-          <div ref={worldRef} className="quest-world">
-            {questLevels.map((level, index) => {
-              const Level = levelComponents[level.id];
-              return (
-                <section
-                  key={level.id}
-                  className={`quest-level level-${level.id}`}
-                  data-level={level.id}
-                  aria-labelledby={`level-${level.id}-title`}
-                >
-                  <Level
-                    profile={profile}
-                    projects={projects}
-                    seen={maxSeen >= index}
-                    onJump={jumpTo}
-                  />
-                </section>
-              );
-            })}
+        <div className="ij-toast" role="status" aria-live="polite">
+          {toast}
+        </div>
 
-            <div
-              ref={characterRef}
-              className="quest-character"
-              data-facing="right"
-              data-pose="idle"
-              aria-hidden="true"
-            >
-              <span className="quest-character__tag">
-                {questLevels[activeIndex].title}
-              </span>
-              <div className="quest-character__window">
-                <img
-                  className="quest-character__img quest-character__img--idle"
-                  src="/sprites/hero-idle.svg"
-                  alt=""
-                  width={256}
-                  height={64}
-                  draggable={false}
-                />
-                <img
-                  className="quest-character__img quest-character__img--walk"
-                  src="/sprites/hero-walk.svg"
-                  alt=""
-                  width={384}
-                  height={64}
-                  draggable={false}
-                />
-                <img
-                  className="quest-character__img quest-character__img--jump"
-                  src="/sprites/hero-jump.svg"
-                  alt=""
-                  width={128}
-                  height={64}
-                  draggable={false}
-                />
-                <img
-                  className="quest-character__img quest-character__img--fall"
-                  src="/sprites/hero-fall.svg"
-                  alt=""
-                  width={128}
-                  height={64}
-                  draggable={false}
-                />
-                <img
-                  className="quest-character__img quest-character__img--fly"
-                  src="/sprites/hero-fly.svg"
-                  alt=""
-                  width={256}
-                  height={64}
-                  draggable={false}
-                />
-                <img
-                  className="quest-character__img quest-character__img--climb"
-                  src="/sprites/hero-climb.svg"
-                  alt=""
-                  width={128}
-                  height={64}
-                  draggable={false}
-                />
-              </div>
-            </div>
-          </div>
+        <p className="sr-only" aria-live="polite">
+          {activeChapter.title} — {activeChapter.eyebrow}.
+        </p>
 
-          <div ref={altimeterRef} className="quest-altimeter" aria-hidden="true">
-            <span className="quest-altimeter__label">ALT</span>
-            <span className="quest-altimeter__track">
-              <span className="quest-altimeter__dot" />
-            </span>
-            <span className="quest-altimeter__value">
-              <span ref={altimeterValueRef}>16</span>
-              <em>m</em>
-            </span>
-          </div>
-
-          <div ref={groundRef} className="quest-ground-track" />
+        <div className="ij-debug" aria-hidden={!debug}>
+          <p><b>debug</b> ?debug=1</p>
+          <dl>
+            <div><dt>chapter</dt><dd>{activeChapter.id}</dd></div>
+            <div><dt>index</dt><dd>{ui.displayIndex} / 5</dd></div>
+            <div><dt>base</dt><dd>{ui.baseIndex}</dd></div>
+            <div><dt>bucket</dt><dd>{content.bucket}</dd></div>
+            <div><dt>progress</dt><dd>{ui.progress.toFixed(3)}</dd></div>
+            <div><dt>meter</dt><dd>{ui.meter}</dd></div>
+            <div><dt>pose</dt><dd>{char.pose}</dd></div>
+            <div><dt>transition</dt><dd>{ui.transition ? "yes" : "no"}</dd></div>
+            <div><dt>scenes</dt><dd>{sceneIndexes.length}</dd></div>
+            <div><dt>floors</dt><dd>{floors.length}</dd></div>
+          </dl>
         </div>
       </div>
+
+      <InteractiveHUD
+        chapters={chapters}
+        activeIndex={content.index}
+        progress={ui.progress}
+        meter={ui.meter}
+        directionLabel={activeChapter.directionLabel}
+        onJump={jumpTo}
+      />
+
+      <div className="ij-spacer" style={{ height: spacerHeight }} aria-hidden="true" />
     </div>
   );
 }

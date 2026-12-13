@@ -13,7 +13,8 @@
     "thumbs": "tsx scripts/thumbs.ts",
     "qa": "node scripts/qa.mjs",
     "smoke": "node scripts/smoke.mjs",
-    "assets": "node scripts/make-assets.mjs"
+    "assets": "node scripts/make-assets.mjs",
+    "scenes": "node scripts/make-scenes.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",
@@ -25,12 +26,13 @@
   "devDependencies": {
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "^24.0.0",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.0.0",
     "eslint-config-next": "^16.5.1",
     "playwright": "^1.65.2",
     "sharp": "^0.35.6",
+    "svgo": "^4.1.0",
     "tailwindcss": "4.2.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0"
