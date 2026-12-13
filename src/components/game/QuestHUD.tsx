@@ -33,13 +33,13 @@ export function QuestHUD({ activeIndex, maxSeen, onJump }: QuestHUDProps) {
       <div className="quest-hud-bar">
         <a
           href="#quest-main"
-          className="hidden shrink-0 items-center font-pixel text-[9px] leading-5 text-yellow lg:inline-flex"
-          aria-label="Pixel Quest top"
+          className="hud-brand hidden lg:inline-flex"
+          aria-label="Lucky Immanuel Sitanggang — back to the top"
         >
-          LUCKY<span className="text-magenta">.EXE</span>
+          Lucky<span>.</span>
         </a>
 
-        <nav aria-label="Quest levels" className="quest-hud-levels" ref={levelsRef}>
+        <nav aria-label="Resume chapters" className="quest-hud-levels" ref={levelsRef}>
           {questLevels.map((level, index) => {
             const state =
               index === activeIndex
@@ -56,7 +56,7 @@ export function QuestHUD({ activeIndex, maxSeen, onJump }: QuestHUDProps) {
                 data-level-id={level.id}
                 data-state={state}
                 aria-current={index === activeIndex ? "step" : undefined}
-                aria-label={`${level.index}. ${level.short} — Level ${level.index}: ${level.title}. ${level.description}`}
+                aria-label={`${level.index}. ${level.short} — Chapter ${level.index}: ${level.title}. ${level.description}`}
                 onClick={() => onJump(level.id)}
               >
                 {level.index}. {level.short}
@@ -67,12 +67,12 @@ export function QuestHUD({ activeIndex, maxSeen, onJump }: QuestHUDProps) {
 
         <div className="flex shrink-0 items-center gap-1.5">
           <a
-            className="hidden min-h-11 items-center border-2 border-cream/35 px-2 font-pixel text-[7px] leading-4 text-cream hover:border-yellow hover:text-yellow sm:inline-flex"
+            className="pixel-btn pixel-btn--ghost pixel-btn--small hidden sm:inline-flex"
             href="/cv.pdf"
             download
             aria-label="Download CV as PDF"
           >
-            <PixelIcon name="download" className="mr-1 h-3 w-3" />
+            <PixelIcon name="download" className="h-3 w-3" />
             CV
           </a>
           <ModeToggle target="classic" label="Classic" />

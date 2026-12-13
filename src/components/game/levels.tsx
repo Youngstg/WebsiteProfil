@@ -4,7 +4,7 @@ import type { Profile, Project, Skill } from "@/data/schema";
 import { skillLevelValue } from "@/data/profile";
 import type { QuestLevelId } from "@/lib/levels";
 import { ContactForm } from "@/components/sections/ContactForm";
-import { ArcadePreview } from "@/components/game/ArcadePreview";
+import { ProjectPreview } from "@/components/game/ProjectPreview";
 import { PixelIcon } from "@/components/ui/PixelIcon";
 import { ModeToggle } from "@/components/site/ModeToggle";
 
@@ -51,8 +51,8 @@ export function IntroLevel({ profile, projects, onJump }: LevelProps) {
     <div className="level-content">
       <div className="intro-sign pixel-panel">
         <p className="pixel-kicker flex items-center gap-2 text-ink/60">
-          <span className="inline-block h-2 w-2 bg-grass" aria-hidden="true" />
-          Player 1 · Ready · Save loaded
+          <span className="inline-block h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
+          Software engineer · Available now
         </p>
         <h1 className="intro-name mt-3" id="level-intro-title">
           Lucky <span>Immanuel</span>
@@ -85,7 +85,7 @@ export function IntroLevel({ profile, projects, onJump }: LevelProps) {
             className="pixel-btn"
             onClick={() => onJump("projects")}
           >
-            <PixelIcon name="play" className="h-3.5 w-3.5" />
+            <PixelIcon name="arrow-right" className="h-3.5 w-3.5" />
             Explore projects
           </button>
           <a
@@ -109,20 +109,20 @@ export function IntroLevel({ profile, projects, onJump }: LevelProps) {
 
       <aside className="intro-side level-board level-board--dark">
         <p className="pixel-kicker flex items-center gap-2 text-yellow">
-          <PixelIcon name="gamepad" className="h-4 w-4" />
-          How to play
+          <PixelIcon name="map-pin" className="h-4 w-4" />
+          How to explore
         </p>
         <div className="intro-hint intro-keyboard mt-3">
-          <span className="font-pixel text-[8px]">←</span>
-          <span className="font-pixel text-[8px]">→</span>
-          or ↑ ↓ to move one level
+          <span className="font-pixel text-[12px]">←</span>
+          <span className="font-pixel text-[12px]">→</span>
+          or ↑ ↓ to move one chapter
         </div>
         <div className="intro-hint intro-swipe mt-3">
           <PixelIcon name="swipe" className="h-4 w-4" />
           Swipe or scroll to walk
         </div>
         <p className="mt-3">
-          Click a checkpoint in the top bar to jump anywhere. Tab reaches every
+          Click a chapter in the top bar to jump anywhere. Tab reaches every
           link; interactive previews only load after you press Play.
         </p>
         <ul className="intro-level-list">
@@ -133,13 +133,13 @@ export function IntroLevel({ profile, projects, onJump }: LevelProps) {
             <span>02</span> Experience — roles and education
           </li>
           <li>
-            <span>03</span> Projects — six cabinets + archive
+            <span>03</span> Projects — six featured builds + archive
           </li>
           <li>
-            <span>04</span> Achievements — certificates and loot
+            <span>04</span> Achievements — certificates and awards
           </li>
           <li>
-            <span>05</span> Finish — contact and socials
+            <span>05</span> Contact — a note and social links
           </li>
         </ul>
         <div className="intro-side-foot">
@@ -190,7 +190,7 @@ export function SkillsLevel({ profile, seen }: LevelProps) {
                   {group.kicker}
                 </p>
               </div>
-              <span className="font-pixel text-[7px]">
+              <span className="text-[11px] font-semibold text-ink/55">
                 {group.skills.length}
               </span>
             </div>
@@ -227,7 +227,7 @@ export function ExperienceLevel({ profile }: LevelProps) {
             Experience
           </h2>
           <p className="level-sub">
-            Checkpoints from teaching labs, campus organisations, a startup
+            Roles across teaching labs, campus organisations, a startup
             internship, and the classroom.
           </p>
         </div>
@@ -257,7 +257,7 @@ export function ExperienceLevel({ profile }: LevelProps) {
         ))}
 
         <article className="edu-board level-board" aria-labelledby="edu-title">
-          <p className="pixel-kicker text-ink/60">Education · checkpoint</p>
+          <p className="pixel-kicker text-ink/60">Education</p>
           <h3 id="edu-title" className="mt-2 text-lg font-black leading-6">
             {profile.education.institution}
           </h3>
@@ -267,7 +267,7 @@ export function ExperienceLevel({ profile }: LevelProps) {
           <p className="mt-1 text-[11px] font-semibold">
             {profile.education.period} · {profile.education.location}
           </p>
-          <p className="mt-3 inline-block border-2 border-ink px-2 py-1 text-xs font-black">
+          <p className="mt-3 inline-block rounded-full border border-ink/15 bg-paper px-3 py-1 text-xs font-black">
             GPA {profile.education.grade} · {profile.education.honors}
           </p>
           <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.08em]">
@@ -300,8 +300,8 @@ export function ProjectsLevel({ projects }: LevelProps) {
             Projects
           </h2>
           <p className="level-sub">
-            Six arcade cabinets for the flagship work. The gate at the end opens
-            the full inventory of every project.
+            Six featured builds up front. The card at the end opens the full
+            archive of every project.
           </p>
         </div>
       </header>
@@ -309,20 +309,21 @@ export function ProjectsLevel({ projects }: LevelProps) {
       <div className="projects-track">
         <div className="projects-intro">
           <p className="level-board pixel-panel p-4">
-            <span className="pixel-kicker text-magenta">Now showing</span>
+            <span className="pixel-kicker text-magenta">Featured work</span>
             <span className="mt-2 block font-pixel text-[12px] leading-6">
-              {featured.length} featured quests
+              {featured.length} selected builds
             </span>
             <span className="mt-2 block text-[11px] leading-5 font-semibold">
-              Press Play for an embeddable demo, or open a cabinet for the full
-              story. Offline builds keep their screenshot and status badge.
+              Press Play for an embeddable demo, or open a case study for the
+              full story. Archived builds keep their screenshot and status
+              badge.
             </span>
           </p>
         </div>
 
-        <div className="cabinet-row">
+        <div className="preview-row">
           {featured.map((project, index) => (
-            <ArcadePreview
+            <ProjectPreview
               project={project}
               rank={index + 1}
               key={project.id}
@@ -369,8 +370,8 @@ export function AchievementsLevel({ profile, seen }: LevelProps) {
             Achievements
           </h2>
           <p className="level-sub">
-            Certificates, competition loot, and milestones. Open a chest to view
-            the proof where one exists.
+            Certificates, awards, and milestones. Open the proof where a
+            document exists.
           </p>
         </div>
       </header>
@@ -393,11 +394,6 @@ export function AchievementsLevel({ profile, seen }: LevelProps) {
                 }
                 className="h-5 w-5"
               />
-            </div>
-            <div className="chest" aria-hidden="true">
-              <span className="chest__lid" />
-              <span className="chest__lock" />
-              <span className="chest__base" />
             </div>
             <p className="pixel-kicker text-[7px] text-ink/50">
               {achievement.kind}
@@ -427,7 +423,7 @@ export function AchievementsLevel({ profile, seen }: LevelProps) {
         ))}
       </div>
 
-      <LevelPost index="05" label="TROPHIES" />
+      <LevelPost index="05" label="HONORS" />
     </div>
   );
 }
@@ -435,37 +431,71 @@ export function AchievementsLevel({ profile, seen }: LevelProps) {
 function CastleArt() {
   return (
     <svg
-      viewBox="0 0 160 96"
+      viewBox="0 0 240 150"
       className="castle-art w-full"
       role="img"
-      aria-label="Pixel-art castle with a flag"
-      shapeRendering="crispEdges"
+      aria-label="Illustration of a small studio with a flag on a green hill"
     >
-      <rect x="0" y="80" width="160" height="16" fill="#2F6B36" />
-      <rect x="0" y="76" width="160" height="4" fill="#4CAF50" />
-      <rect x="18" y="44" width="28" height="36" fill="#14122B" />
-      <rect x="22" y="48" width="20" height="32" fill="#FFF8E7" />
-      <rect x="18" y="40" width="6" height="8" fill="#14122B" />
-      <rect x="30" y="40" width="6" height="8" fill="#14122B" />
-      <rect x="42" y="40" width="6" height="8" fill="#14122B" />
-      <rect x="52" y="24" width="56" height="56" fill="#14122B" />
-      <rect x="56" y="28" width="48" height="52" fill="#FFD23F" />
-      <rect x="64" y="52" width="14" height="28" fill="#E83F6F" />
-      <rect x="88" y="38" width="10" height="10" fill="#14122B" />
-      <rect x="90" y="40" width="6" height="6" fill="#7EC8FF" />
-      <rect x="56" y="28" width="48" height="6" fill="#D9A81E" />
-      <rect x="114" y="44" width="28" height="36" fill="#14122B" />
-      <rect x="118" y="48" width="20" height="32" fill="#FFF8E7" />
-      <rect x="114" y="40" width="6" height="8" fill="#14122B" />
-      <rect x="126" y="40" width="6" height="8" fill="#14122B" />
-      <rect x="138" y="40" width="6" height="8" fill="#14122B" />
-      <rect x="78" y="4" width="4" height="24" fill="#14122B" />
-      <path d="M82 6h22v10H82z" fill="#E83F6F" />
-      <rect x="86" y="9" width="6" height="4" fill="#FFD23F" />
-      <rect x="4" y="66" width="10" height="16" fill="#14122B" />
-      <rect x="7" y="69" width="4" height="10" fill="#4CAF50" />
-      <rect x="146" y="66" width="10" height="16" fill="#14122B" />
-      <rect x="149" y="69" width="4" height="10" fill="#4CAF50" />
+      <defs>
+        <linearGradient id="finish-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFE9C9" />
+          <stop offset="1" stopColor="#FFF7EA" />
+        </linearGradient>
+        <linearGradient id="finish-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#FFF7EA" />
+          <stop offset="1" stopColor="#F0DCBE" />
+        </linearGradient>
+        <linearGradient id="finish-roof" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#D9825F" />
+          <stop offset="1" stopColor="#C9586F" />
+        </linearGradient>
+        <linearGradient id="finish-hill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#B9D2B8" />
+          <stop offset="1" stopColor="#7BA889" />
+        </linearGradient>
+      </defs>
+
+      <rect x="0" y="0" width="240" height="150" rx="18" fill="url(#finish-sky)" />
+      <circle cx="192" cy="38" r="18" fill="#F2B544" opacity="0.9" />
+      <circle cx="192" cy="38" r="27" fill="#F2B544" opacity="0.16" />
+
+      <path
+        d="M0 118 C34 96 62 104 92 114 C128 126 154 98 188 106 C210 111 226 106 240 100 L240 150 L0 150 Z"
+        fill="url(#finish-hill)"
+      />
+      <path
+        d="M0 132 C46 120 84 128 122 134 C166 141 202 128 240 122 L240 150 L0 150 Z"
+        fill="#6D987B"
+        opacity="0.65"
+      />
+
+      <rect x="86" y="64" width="70" height="58" rx="9" fill="url(#finish-wall)" stroke="#2C2440" strokeOpacity="0.14" />
+      <path
+        d="M76 68 L121 34 L166 68 Z"
+        fill="url(#finish-roof)"
+        stroke="#2C2440"
+        strokeOpacity="0.12"
+        strokeLinejoin="round"
+      />
+      <rect x="112" y="92" width="20" height="30" rx="8" fill="#2C2440" />
+      <circle cx="127" cy="107" r="1.8" fill="#F2B544" />
+      <rect x="94" y="80" width="14" height="14" rx="4" fill="#F2B544" stroke="#2C2440" strokeOpacity="0.12" />
+      <rect x="136" y="80" width="14" height="14" rx="4" fill="#F2B544" stroke="#2C2440" strokeOpacity="0.12" />
+      <path d="M94 87 H108 M101 80 V94 M136 87 H150 M143 80 V94" stroke="#2C2440" strokeOpacity="0.25" strokeWidth="1.4" />
+
+      <path d="M121 34 V12" stroke="#2C2440" strokeWidth="2.4" strokeLinecap="round" />
+      <path
+        d="M122 14 C132 10 143 15 152 12 L152 25 C143 28 132 23 122 27 Z"
+        fill="#C9586F"
+      />
+
+      <circle cx="66" cy="116" r="12" fill="#7BA889" />
+      <circle cx="78" cy="120" r="8" fill="#8FB79A" />
+      <circle cx="178" cy="112" r="11" fill="#7BA889" />
+      <circle cx="168" cy="118" r="7" fill="#8FB79A" />
+      <path d="M64 124 V132 M178 120 V132" stroke="#4F7C5D" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="58" cy="112" r="2.2" fill="#FFF7EA" opacity="0.8" />
+      <circle cx="184" cy="108" r="2" fill="#FFF7EA" opacity="0.8" />
     </svg>
   );
 }
@@ -475,16 +505,16 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
     <div className="level-content">
       <div className="finish-track">
         <div className="finish-castle level-board">
-          <p className="pixel-kicker text-magenta">Final checkpoint</p>
+          <p className="pixel-kicker text-magenta">Final chapter</p>
           <h2
-            className="mt-2 font-pixel text-[clamp(13px,1.7vw,22px)] leading-8"
+            className="mt-2 font-pixel text-[clamp(20px,2.2vw,30px)] leading-tight"
             id="level-finish-title"
           >
-            MISSION COMPLETE
+            A good next chapter starts with hello.
           </h2>
           <p className="mt-3 text-sm leading-6 font-semibold">
-            Thanks for playing through the resume. The next level is a team
-            building something useful — maybe yours.
+            Thanks for walking through the work. If you are building something
+            useful for people, I would love to hear about it.
           </p>
           <CastleArt />
           <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.08em] text-ink/55">
@@ -493,7 +523,7 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
         </div>
 
         <div className="finish-terminal level-board level-board--dark">
-          <p className="pixel-kicker text-yellow">Send a message</p>
+          <p className="pixel-kicker text-yellow">Send a note</p>
           <h2 className="mt-2 text-lg font-black leading-6">
             Let&apos;s build the next one.
           </h2>
@@ -508,7 +538,7 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
 
         <div className="finish-side">
           <div className="level-board p-4">
-            <p className="pixel-kicker text-ink/60">Player links</p>
+            <p className="pixel-kicker text-ink/60">Find me online</p>
             <div className="mt-3 flex flex-col gap-2">
               {profile.socials.map((social) => (
                 <a
@@ -537,8 +567,9 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
           <div className="level-board level-board--dark p-4">
             <p className="pixel-kicker text-yellow">Controls</p>
             <p className="mt-2 text-[11px] leading-5">
-              ← → or ↑ ↓ to change level. Click any checkpoint above. Need a
-              calmer page? Classic Mode has the same content, no animation.
+              ← → or ↑ ↓ to change chapter. Click any chapter in the top bar.
+              Need a calmer page? Classic Mode has the same content, no
+              animation.
             </p>
             <div className="mt-3">
               <ModeToggle target="classic" label="Classic Mode" />
@@ -547,11 +578,11 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
         </div>
 
         <div className="finish-end level-board level-board--dark">
-          <p className="pixel-kicker text-yellow">Thanks for playing</p>
-          <p className="finish-end__title mt-3">THE END</p>
+          <p className="pixel-kicker text-yellow">Thanks for reading</p>
+          <p className="finish-end__title mt-3">SAY HELLO</p>
           <p className="mt-3 text-[11px] leading-5 opacity-75">
-            Original pixel art, code, and writing. Built with Next.js, GSAP
-            ScrollTrigger, Tailwind CSS, and hand-placed sprites.
+            Original illustration, code, and writing. Built with Next.js, GSAP
+            ScrollTrigger, Tailwind CSS, and hand-drawn SVG artwork.
           </p>
           <div className="mt-4 flex flex-col gap-2">
             <button
@@ -567,7 +598,7 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
               className="pixel-btn pixel-btn--ghost pixel-btn--small"
             >
               <PixelIcon name="grid" className="h-3 w-3" />
-              Full inventory
+              All projects
             </Link>
             <a
               className="pixel-btn pixel-btn--ghost pixel-btn--small"

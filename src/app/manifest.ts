@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Pixel Quest — Lucky Immanuel Sitanggang",
-    short_name: "Lucky.EXE",
+    name: "Lucky Immanuel Sitanggang — Interactive Resume",
+    short_name: "Lucky",
     description:
-      "Interactive pixel-art resume of Lucky Immanuel Sitanggang, software engineer and AI developer.",
+      "Illustrated interactive resume of Lucky Immanuel Sitanggang, software engineer and AI developer.",
     start_url: "/",
     display: "standalone",
-    background_color: "#14122B",
-    theme_color: "#14122B",
+    background_color: "#FFF7EA",
+    theme_color: "#F2B544",
     icons: [
       {
         src: "/icon.svg",

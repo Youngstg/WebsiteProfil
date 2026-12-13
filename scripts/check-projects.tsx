@@ -43,7 +43,7 @@ for (const id of uniqueIds) {
 const featured = projects.filter((project) => project.featured);
 if (featured.length < 5 || featured.length > 6) {
   errors.push(
-    `Featured project count is ${featured.length}; expected 5–6 arcade cabinets.`,
+    `Featured project count is ${featured.length}; expected 5–6 featured projects.`,
   );
 }
 

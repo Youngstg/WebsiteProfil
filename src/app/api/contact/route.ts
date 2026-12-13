@@ -37,7 +37,7 @@ function isRateLimited(ip: string) {
 
 function textBody(name: string, email: string, message: string) {
   return [
-    "New message from the Pixel Quest portfolio",
+    "New message from the Lucky Immanuel portfolio",
     "",
     `Name: ${name}`,
     `Email: ${email}`,
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
   const formspreeId = process.env.FORMSPREE_FORM_ID;
   const toEmail = process.env.CONTACT_TO_EMAIL ?? "immanuelsgt@gmail.com";
   const fromEmail =
-    process.env.CONTACT_FROM_EMAIL ?? "Pixel Quest <onboarding@resend.dev>";
+    process.env.CONTACT_FROM_EMAIL ?? "Lucky Portfolio <onboarding@resend.dev>";
 
   if (resendKey) {
     const response = await fetch("https://api.resend.com/emails", {

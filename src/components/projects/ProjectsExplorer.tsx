@@ -54,7 +54,7 @@ export function ProjectsExplorer({
 
   return (
     <div>
-      <div className="border-y-2 border-cream/20 py-6">
+      <div className="border-y border-cream/12 py-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="w-full max-w-xl">
             <label
@@ -91,7 +91,7 @@ export function ProjectsExplorer({
                 id="tech-filter"
                 value={tech}
                 onChange={(event) => setTech(event.target.value)}
-                className="min-h-11 border-2 border-cream bg-ink px-3 py-2 text-xs font-bold text-cream"
+                className="min-h-11 rounded-full border border-cream/20 bg-ink-2 px-3.5 py-2 text-xs font-semibold text-cream"
               >
                 <option value="All">All technologies</option>
                 {stacks.map((name) => (
@@ -140,9 +140,10 @@ export function ProjectsExplorer({
         </div>
       </div>
 
+      <h2 className="sr-only">Project results</h2>
       <div className="flex flex-wrap items-baseline justify-between gap-3 py-6">
-        <p className="pixel-kicker text-cream" role="status" aria-live="polite">
-          {filtered.length} / {projects.length} projects rendered
+        <p className="pixel-kicker text-cream/80" role="status" aria-live="polite">
+          {filtered.length} / {projects.length} projects shown
         </p>
         <p className="text-xs text-cream/60">
           Every project in <code>projects.ts</code> has a card here.
@@ -152,9 +153,9 @@ export function ProjectsExplorer({
       {filtered.length > 0 ? (
         <ProjectGrid projects={filtered} />
       ) : (
-        <div className="border-3 border-dashed border-cream/30 p-10 text-center">
-          <p className="font-pixel text-[10px] leading-7 text-yellow">
-            NO QUESTS FOUND
+        <div className="rounded-2xl border border-dashed border-cream/25 p-10 text-center">
+          <p className="font-pixel text-[22px] leading-7 text-yellow">
+            No projects found
           </p>
           <p className="mt-3 text-sm text-cream/70">
             Try a different search, category, or technology.

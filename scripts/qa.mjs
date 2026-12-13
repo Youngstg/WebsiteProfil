@@ -36,7 +36,7 @@ async function game(page, name) {
   });
   await page.waitForTimeout(1600);
   await shot(page, `${name}-boot`);
-  const start = page.getByRole("button", { name: /press start/i });
+  const start = page.getByRole("button", { name: /enter the studio/i });
   if (await start.count()) {
     await start.click();
     await page.waitForTimeout(1400);

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Press_Start_2P } from "next/font/google";
+import { Caveat, Fraunces, Inter } from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
@@ -9,10 +9,16 @@ const inter = Inter({
   display: "swap",
 });
 
-const pressStart = Press_Start_2P({
-  weight: "400",
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-press-start",
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-caveat",
   display: "swap",
 });
 
@@ -23,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s — Lucky Immanuel Sitanggang",
   },
   description: siteConfig.description,
-  applicationName: "Pixel Quest — Lucky Immanuel Sitanggang",
+  applicationName: "Lucky Immanuel Sitanggang — Interactive Resume",
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -46,14 +52,14 @@ export const metadata: Metadata = {
     url: "/",
     title: siteConfig.title,
     description: siteConfig.description,
-    siteName: "Pixel Quest — Lucky Immanuel Sitanggang",
+    siteName: "Lucky Immanuel Sitanggang",
     locale: "en_US",
     images: [
       {
         url: siteConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: "Lucky Immanuel Sitanggang — Pixel Quest interactive resume",
+        alt: "Lucky Immanuel Sitanggang — illustrated interactive resume",
       },
     ],
   },
@@ -85,8 +91,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#14122B",
-  colorScheme: "dark",
+  themeColor: "#FBF0DD",
+  colorScheme: "light",
 };
 
 const modeScript = `
@@ -119,7 +125,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${pressStart.variable}`}>
+      <body className={`${inter.variable} ${fraunces.variable} ${caveat.variable}`}>
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
         {children}
       </body>

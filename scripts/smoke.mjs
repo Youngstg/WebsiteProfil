@@ -46,7 +46,7 @@ function check(name, ok, detail = "") {
   });
   const page = await context.newPage();
   await page.goto(`${baseUrl}/?mode=game`, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /press start/i }).click();
+  await page.getByRole("button", { name: /enter the studio/i }).click();
   await page.waitForTimeout(900);
   await page.keyboard.press("ArrowRight");
   await page.waitForTimeout(1500);

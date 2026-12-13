@@ -3,7 +3,7 @@ export const questLevels = [
     id: "intro",
     index: 1,
     title: "Intro",
-    short: "START",
+    short: "HELLO",
     description: "Name, role, and the controls",
   },
   {
@@ -18,28 +18,28 @@ export const questLevels = [
     index: 3,
     title: "Experience",
     short: "WORK",
-    description: "Checkpoints, roles, and education",
+    description: "Roles, milestones, and education",
   },
   {
     id: "projects",
     index: 4,
     title: "Projects",
     short: "PROJECTS",
-    description: "Six arcade cabinets and the full archive",
+    description: "Six featured builds and the full archive",
   },
   {
     id: "achievements",
     index: 5,
     title: "Achievements",
-    short: "TROPHIES",
-    description: "Certificates, awards, milestones",
+    short: "HONORS",
+    description: "Certificates, awards, and milestones",
   },
   {
     id: "finish",
     index: 6,
-    title: "Finish",
+    title: "Contact",
     short: "CONTACT",
-    description: "Mission complete — get in touch",
+    description: "Say hello and start a conversation",
   },
 ] as const;
 

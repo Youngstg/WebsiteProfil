@@ -49,12 +49,12 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
     >
       <div className="boot-screen">
         <p className="boot-logo" id="boot-title">
-          PIXEL QUEST
+          Lucky<span>.</span>
         </p>
         <p className="boot-sub" id="boot-desc">
-          LUCKY IMMANUEL SITANGGANG
+          Lucky Immanuel Sitanggang
           <br />
-          INTERACTIVE RESUME · 6 LEVELS · 28 PROJECTS
+          An illustrated interactive résumé · 6 chapters · 28 projects
         </p>
 
         <div className="boot-bar" aria-hidden="true">
@@ -67,13 +67,13 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
         </div>
 
         <p
-          className="font-pixel text-[8px] leading-6 text-cream/70"
+          className="text-[10px] font-bold uppercase leading-6 tracking-[0.16em] text-ink/55"
           role="status"
           aria-live="polite"
         >
           {ready
-            ? "SYSTEM READY · SAVE FILE FOUND"
-            : `LOADING… ${filled}/${BLOCKS}`}
+            ? "The studio is ready"
+            : `Preparing the walk… ${filled}/${BLOCKS}`}
         </p>
 
         {ready ? (
@@ -83,28 +83,29 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
             className="pixel-btn boot-start"
             onClick={onStart}
           >
-            <PixelIcon name="play" className="h-3.5 w-3.5" />
-            PRESS START
+            Enter the studio
+            <PixelIcon name="arrow-right" className="h-4 w-4" />
           </button>
         ) : (
           <button
             type="button"
             className="pixel-btn boot-start"
             disabled
-            aria-label="Loading the game"
+            aria-label="Preparing the interactive resume"
           >
-            <PixelIcon name="play" className="h-3.5 w-3.5" />
-            PRESS START
+            Enter the studio
+            <PixelIcon name="arrow-right" className="h-4 w-4" />
           </button>
         )}
 
-        <p className="mt-4 text-[11px] leading-5 text-cream/55">
-          Arrow keys move one level. Click a checkpoint to jump. Nothing
-          auto-plays, and every link works with a keyboard.
+        <p className="mt-4 text-[12px] leading-6 text-ink/60">
+          Use the arrow keys or scroll to walk through six chapters. Click a
+          chapter in the top bar to jump anywhere. Every link works with a
+          keyboard.
         </p>
 
         <button type="button" className="boot-skip" onClick={skipToClassic}>
-          Skip the game — open Classic Mode
+          Skip the walk — open Classic Mode
         </button>
       </div>
     </div>

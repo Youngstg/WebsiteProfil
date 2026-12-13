@@ -29,8 +29,10 @@ function GameLoading() {
     <div id="game-root">
       <div className="boot-overlay">
         <div className="boot-screen">
-          <p className="boot-logo">PIXEL QUEST</p>
-          <p className="boot-sub">LOADING SAVE FILE…</p>
+          <p className="boot-logo">
+            Lucky<span>.</span>
+          </p>
+          <p className="boot-sub">Preparing the studio…</p>
         </div>
       </div>
     </div>

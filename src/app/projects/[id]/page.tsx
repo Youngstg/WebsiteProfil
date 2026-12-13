@@ -164,16 +164,16 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="classic-label">{project.category}</span>
               <span
-                className={`inline-flex items-center gap-2 border-2 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] ${
                   project.status === "offline"
-                    ? "border-magenta/60 bg-magenta/15 text-magenta"
+                    ? "border-magenta/50 bg-magenta/12 text-magenta"
                     : project.status === "online"
-                      ? "border-grass/60 bg-grass/10 text-grass"
+                      ? "border-grass/50 bg-grass/10 text-grass"
                       : "border-cream/30 text-cream/70"
                 }`}
               >
                 <span
-                  className={`h-2 w-2 ${
+                  className={`h-2 w-2 rounded-full ${
                     project.status === "offline"
                       ? "bg-magenta"
                       : project.status === "online"
@@ -185,7 +185,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 {statusLabel(project.status)}
               </span>
               {project.featured ? (
-                <span className="inline-flex items-center gap-1 border-2 border-yellow/60 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-yellow">
+                <span className="inline-flex items-center gap-1 rounded-full border border-yellow/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-yellow">
                   <PixelIcon name="star" className="h-3 w-3" />
                   Featured
                 </span>
@@ -214,7 +214,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <dt className="text-[9px] font-bold uppercase tracking-[0.08em] text-cream/60">
                   Year
                 </dt>
-                <dd className="mt-1 font-pixel text-[11px] leading-5 text-yellow">
+                <dd className="mt-1 text-sm font-semibold leading-5 text-yellow">
                   {project.year}
                 </dd>
               </div>
@@ -238,9 +238,9 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
 
           <aside className="classic-panel overflow-hidden">
-            <div className="flex items-center justify-between border-b-2 border-cream/25 bg-ink px-4 py-2.5">
-              <span className="font-pixel text-[8px] text-yellow">
-                GAME PREVIEW
+            <div className="flex items-center justify-between border-b border-cream/15 bg-ink px-4 py-3">
+              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
+                PROJECT PREVIEW
               </span>
               <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-cream/60">
                 {project.status === "offline"
@@ -250,7 +250,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     : "External demo"}
               </span>
             </div>
-            <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-cream/25 bg-ink">
+            <div className="relative aspect-[16/10] overflow-hidden border-b border-cream/15 bg-ink">
               <img
                 src={project.thumbnail}
                 alt={`Screenshot of ${project.title}`}
@@ -326,21 +326,23 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           ) : null}
           {project.impact ? (
             <section className="classic-panel classic-panel--yellow p-5">
-              <p className="font-pixel text-[9px] leading-6">Impact</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">
+                Impact
+              </p>
               <p className="mt-4 text-sm leading-7">{project.impact}</p>
             </section>
           ) : null}
         </div>
 
         <section className="mt-10" aria-labelledby="stack-title">
-          <h2 id="stack-title" className="font-pixel text-[11px] text-yellow">
+          <h2 id="stack-title" className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
             STACK
           </h2>
           <ul className="mt-4 flex flex-wrap gap-2">
             {project.stack.map((tech) => (
               <li
                 key={tech}
-                className="border-2 border-cream/30 bg-ink-2 px-2.5 py-1.5 text-xs font-bold text-cream"
+                className="rounded-full border border-cream/20 bg-ink-2 px-3 py-1.5 text-xs font-semibold text-cream"
               >
                 {tech}
               </li>
@@ -350,7 +352,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         {project.links.length > 0 ? (
           <section className="mt-10" aria-labelledby="links-title">
-            <h2 id="links-title" className="font-pixel text-[11px] text-yellow">
+            <h2 id="links-title" className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
               MORE MATERIAL
             </h2>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -358,7 +360,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <li key={`${link.label}-${link.url}`}>
                   <a
                     href={link.url}
-                    className="flex min-h-11 items-center justify-between gap-3 border-2 border-cream/25 bg-ink-2/60 px-3 py-2 text-xs font-bold hover:border-yellow hover:text-yellow"
+                    className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-cream/18 bg-ink-2/60 px-3.5 py-2 text-xs font-semibold transition-colors hover:border-yellow/70 hover:text-yellow"
                     target={link.url.startsWith("http") ? "_blank" : undefined}
                     rel="noreferrer noopener"
                   >
@@ -376,11 +378,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
         <nav
           aria-label="Project navigation"
-          className="mt-12 grid gap-3 border-t-2 border-cream/15 pt-6 sm:grid-cols-2"
+          className="mt-12 grid gap-3 border-t border-cream/12 pt-6 sm:grid-cols-2"
         >
           <Link
             href={`/projects/${previous.id}`}
-            className="group border-2 border-cream/20 p-3 hover:border-yellow"
+            className="group rounded-2xl border border-cream/18 p-4 transition-colors hover:border-yellow/70"
           >
             <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-cream/50">
               ← Previous
@@ -391,7 +393,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </Link>
           <Link
             href={`/projects/${next.id}`}
-            className="group border-2 border-cream/20 p-3 text-right hover:border-yellow"
+            className="group rounded-2xl border border-cream/18 p-4 text-right transition-colors hover:border-yellow/70"
           >
             <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-cream/50">
               Next →

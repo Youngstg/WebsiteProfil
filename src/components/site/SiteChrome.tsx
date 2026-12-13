@@ -6,8 +6,8 @@ export function SiteHeader() {
   return (
     <header className="classic-header">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="font-pixel text-[11px] leading-6 text-yellow">
-          LUCKY<span className="text-magenta">.EXE</span>
+        <Link href="/" className="font-pixel text-[17px] leading-6 text-cream">
+          Lucky<span className="text-magenta">.</span>
         </Link>
         <nav
           aria-label="Site sections"
@@ -17,7 +17,7 @@ export function SiteHeader() {
             Home
           </Link>
           <Link href="/projects" className="classic-nav-link">
-            Inventory
+            Projects
           </Link>
           <Link href="/#contact" className="classic-nav-link">
             Contact
@@ -46,10 +46,10 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t-2 border-cream/15 bg-ink-2/60">
+    <footer className="border-t border-cream/12 bg-ink-2/60">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-xs text-cream/60 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
         <p>
-          © {year} {profile.name}. Original pixel-art interactive resume.
+          © {year} {profile.name}. Original illustrated interactive resume.
         </p>
         <nav aria-label="Footer" className="flex flex-wrap gap-4">
           <a

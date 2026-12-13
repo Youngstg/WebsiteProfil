@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import type { ReactNode, SVGProps } from "react";
 
 export type PixelIconName =
   | "arrow-right"
@@ -31,36 +31,167 @@ export type PixelIconName =
   | "swipe"
   | "grid";
 
-const paths: Record<PixelIconName, string[]> = {
-  "arrow-right": ["M4 11h12v2H4z", "M12 7h2v10h-2z", "M14 9h2v2h-2z", "M16 11h2v2h-2z", "M14 13h2v2h-2z"],
-  "arrow-left": ["M8 11h12v2H8z", "M10 7h2v10h-2z", "M8 9h2v2H8z", "M6 11h2v2H6z", "M8 13h2v2H8z"],
-  "arrow-down": ["M11 4h2v12h-2z", "M7 12h10v2H7z", "M9 14h2v2H9z", "M11 16h2v2h-2z", "M13 14h2v2h-2z"],
-  "arrow-up": ["M11 8h2v12h-2z", "M7 10h10v2H7z", "M9 8h2v2H9z", "M11 6h2v2h-2z", "M13 8h2v2h-2z"],
-  "arrow-up-right": ["M7 16h2v2H7z", "M9 14h2v2H9z", "M11 12h2v2h-2z", "M13 10h2v2h-2z", "M15 8h2v2h-2z", "M8 7h9v2H8z", "M15 7h2v8h-2z"],
-  mail: ["M3 6h18v12H3z", "M3 6l9 7 9-7", "M3 16l6-5", "M21 16l-6-5"],
-  download: ["M11 3h2v11h-2z", "M7 10h10v2H7z", "M9 12h2v2H9z", "M13 12h2v2h-2z", "M5 18h14v2H5z"],
-  external: ["M13 4h7v7h-2V7.5l-6.5 6.5-1.5-1.5L16.5 6H13z", "M5 6h6v2H7v9h9v-4h2v6H5z"],
-  search: ["M5 5h9v2H5z", "M5 5h2v9H5z", "M12 5h2v2h-2z", "M12 12h2v2h-2z", "M9 12h3v2H9z", "M14 14h2v2h-2z", "M16 16h5v2h-5z"],
-  filter: ["M4 5h16v2H4z", "M7 9h10v2H7z", "M10 13h4v2h-4z", "M11 17h2v2h-2z"],
-  star: ["M11 3h2v4h-2z", "M9 7h6v2H9z", "M7 9h10v2H7z", "M5 11h14v2H5z", "M7 13h4v2H7z", "M13 13h4v2h-4z", "M9 15h2v3H9z", "M13 15h2v3h-2z"],
-  trophy: ["M7 3h10v3H7z", "M5 6h4v4H5z", "M15 6h4v4h-4z", "M10 6h4v7h-4z", "M8 10h3v3H8z", "M13 10h3v3h-3z", "M10 13h4v3h-4z", "M8 16h8v2H8z", "M10 18h4v2h-4z"],
-  certificate: ["M4 4h16v12H4z", "M7 8h7v2H7z", "M7 12h5v2H7z", "M9 16h2v5H9z", "M13 16h2v5h-2z", "M11 18h2v3h-2z"],
-  "map-pin": ["M10 3h4v2h-4z", "M8 5h8v2H8z", "M7 7h10v4H7z", "M9 11h6v3H9z", "M11 14h2v4h-2z", "M13 16h2v2h-2z"],
-  calendar: ["M5 5h14v16H5z", "M5 5h2v3H5z", "M17 5h2v3h-2z", "M9 3h2v4H9z", "M13 3h2v4h-2z", "M7 10h10v2H7z", "M8 14h2v2H8z", "M12 14h2v2h-2z"],
-  "chevron-right": ["M9 6h2v2H9z", "M11 8h2v2h-2z", "M13 10h2v2h-2z", "M11 12h2v2h-2z", "M9 14h2v2H9z"],
-  close: ["M6 6h2v2H6z", "M8 8h2v2H8z", "M10 10h4v4H10z", "M14 12h2v2h-2z", "M16 14h2v2h-2z", "M16 6h2v2h-2z", "M14 8h2v2h-2z", "M8 14h2v2H8z", "M6 16h2v2H6z"],
-  menu: ["M4 6h16v2H4z", "M4 11h16v2H4z", "M4 16h16v2H4z"],
-  play: ["M8 5h3v14H8z", "M11 8h3v8h-3z", "M14 10h4v4h-4z"],
-  lock: ["M8 10h8v10H8z", "M9 5h6v2H9z", "M7 7h2v5H7z", "M15 7h2v5h-2z", "M11 14h2v3h-2z"],
-  check: ["M5 12h2v2H5z", "M7 14h2v2H7z", "M9 12h2v2H9z", "M11 10h2v2h-2z", "M13 8h2v2h-2z", "M15 6h2v2h-2z"],
-  spark: ["M11 2h2v6h-2z", "M11 16h2v6h-2z", "M2 11h6v2H2z", "M16 11h6v2h-6z", "M5 5h2v2H5z", "M17 5h2v2h-2z", "M5 17h2v2H5z", "M17 17h2v2h-2z"],
-  gamepad: ["M4 8h16v3H4z", "M6 11h12v6H6z", "M8 13h2v3H8z", "M7 14h4v2H7z", "M15 14h2v2h-2z", "M17 13h2v2h-2z"],
-  code: ["M9 5h2v2H9z", "M7 7h2v2H7z", "M5 9h2v6H5z", "M7 15h2v2H7z", "M9 17h2v2H9z", "M15 5h2v2h-2z", "M17 7h2v2h-2z", "M19 9h2v6h-2z", "M17 15h2v2h-2z", "M15 17h2v2h-2z", "M12 10h2v4h-2z"],
-  linkedin: ["M5 4h3v3H5z", "M5 9h3v11H5z", "M10 9h3v2h2v-2h3v11h-3v-6h-2v6h-3z"],
-  github: ["M6 4h10v2H6z", "M4 6h2v8H4z", "M18 6h2v8h-2z", "M6 14h3v2H6z", "M15 14h3v2h-3z", "M9 16h2v2H9z", "M13 16h2v2h-2z", "M10 18h4v2h-4z", "M7 4h2v2H7z", "M15 4h2v2h-2z"],
-  monitor: ["M4 5h16v12H4z", "M7 8h10v6H7z", "M9 19h6v2H9z", "M8 17h8v2H8z"],
-  grid: ["M5 5h6v6H5z", "M13 5h6v6h-6z", "M5 13h6v6H5z", "M13 13h6v6h-6z"],
-  swipe: ["M4 12h12v2H4z", "M6 9h2v8H6z", "M8 7h2v2H8z", "M16 9h4v2h-4z", "M18 11h2v2h-2z", "M16 13h4v2h-4z", "M14 15h6v2h-6z"],
+const icons: Record<PixelIconName, ReactNode> = {
+  "arrow-right": (
+    <>
+      <path d="M4 12h15" />
+      <path d="m13 6 6 6-6 6" />
+    </>
+  ),
+  "arrow-left": (
+    <>
+      <path d="M20 12H5" />
+      <path d="m11 6-6 6 6 6" />
+    </>
+  ),
+  "arrow-down": (
+    <>
+      <path d="M12 4v15" />
+      <path d="m6 13 6 6 6-6" />
+    </>
+  ),
+  "arrow-up": (
+    <>
+      <path d="M12 20V5" />
+      <path d="m6 11 6-6 6 6" />
+    </>
+  ),
+  "arrow-up-right": (
+    <>
+      <path d="M7 17 17 7" />
+      <path d="M9 7h8v8" />
+    </>
+  ),
+  mail: (
+    <>
+      <path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+      <path d="m3.5 7 8.5 6 8.5-6" />
+    </>
+  ),
+  download: (
+    <>
+      <path d="M12 4v11" />
+      <path d="m8 11 4 4 4-4" />
+      <path d="M4 19h16" />
+    </>
+  ),
+  external: (
+    <>
+      <path d="M14 4h6v6" />
+      <path d="M20 4 11 13" />
+      <path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="m16 16 4.5 4.5" />
+    </>
+  ),
+  filter: (
+    <>
+      <path d="M4 6h16" />
+      <path d="M7 12h10" />
+      <path d="M10 18h4" />
+    </>
+  ),
+  star: (
+    <path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9z" />
+  ),
+  trophy: (
+    <>
+      <path d="M8 4h8v5a4 4 0 0 1-8 0z" />
+      <path d="M8 5H5v2a3 3 0 0 0 3 3" />
+      <path d="M16 5h3v2a3 3 0 0 1-3 3" />
+      <path d="M12 13v4" />
+      <path d="M9 20h6" />
+      <path d="M10 17h4" />
+    </>
+  ),
+  certificate: (
+    <>
+      <path d="M4 4h16v11H4z" />
+      <path d="M7 8h7" />
+      <path d="M7 11h5" />
+      <path d="M9 15v5l3-2 3 2v-5" />
+    </>
+  ),
+  "map-pin": (
+    <>
+      <path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z" />
+      <circle cx="12" cy="11" r="2.2" />
+    </>
+  ),
+  calendar: (
+    <>
+      <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      <path d="M8 3v4M16 3v4M4 10h16" />
+      <path d="M8 14h2M12 14h2M16 14h1M8 17h2M12 17h2" />
+    </>
+  ),
+  "chevron-right": <path d="m9 6 6 6-6 6" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  menu: <path d="M4 7h16M4 12h16M4 17h16" />,
+  play: <path d="M8 5v14l11-7z" />,
+  lock: (
+    <>
+      <rect x="5" y="11" width="14" height="9" rx="2.5" />
+      <path d="M9 11V8a3 3 0 0 1 6 0v3" />
+      <path d="M12 14.5v2.5" />
+    </>
+  ),
+  check: <path d="m5 13 4 4 10-10" />,
+  spark: (
+    <>
+      <path d="M12 3v5M12 16v5M3 12h5M16 12h5" />
+      <path d="m6 6 2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" />
+    </>
+  ),
+  gamepad: (
+    <>
+      <path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.8 3.2a2 2 0 0 1-3.4.9L14.5 14h-5l-2.2 3a2 2 0 0 1-3.4-.9l-.8-3.2A4 4 0 0 1 7 8z" />
+      <path d="M8 11v3M6.5 12.5h3" />
+      <circle cx="16" cy="12" r="1" />
+    </>
+  ),
+  code: (
+    <>
+      <path d="m8 8-4 4 4 4" />
+      <path d="m16 8 4 4-4 4" />
+      <path d="m13 5-2 14" />
+    </>
+  ),
+  linkedin: (
+    <>
+      <rect x="4" y="9" width="4" height="11" rx="0.6" />
+      <path d="M4 5h4v2H4z" />
+      <path d="M10 20V9h4v1.5a4 4 0 0 1 7 2.5v7h-4v-6a1.7 1.7 0 0 0-3.4 0v6z" />
+    </>
+  ),
+  github: (
+    <path d="M9 19c-4 1.4-4-2.2-6-2.8M15 21v-3.4c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6.2 0C6.6 2.7 5.6 3 5.6 3a4.3 4.3 0 0 0-.1 3.3A4.7 4.7 0 0 0 4.2 9.6c0 4.6 2.7 5.7 5.5 6-.5.5-.5 1-.5 2V21" />
+  ),
+  monitor: (
+    <>
+      <path d="M3 5h18v11H3z" />
+      <path d="M10 20h4M12 16v4" />
+    </>
+  ),
+  swipe: (
+    <>
+      <path d="M3 12h13" />
+      <path d="m13 8 4 4-4 4" />
+      <path d="M6 9v6" />
+    </>
+  ),
+  grid: (
+    <>
+      <rect x="4" y="4" width="6" height="6" rx="1.5" />
+      <rect x="14" y="4" width="6" height="6" rx="1.5" />
+      <rect x="4" y="14" width="6" height="6" rx="1.5" />
+      <rect x="14" y="14" width="6" height="6" rx="1.5" />
+    </>
+  ),
 };
 
 export function PixelIcon({
@@ -71,16 +202,17 @@ export function PixelIcon({
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="currentColor"
-      shapeRendering="crispEdges"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.7}
+      strokeLinecap="round"
+      strokeLinejoin="round"
       aria-hidden="true"
       focusable="false"
       className={className}
       {...props}
     >
-      {paths[name].map((d) => (
-        <path key={d} d={d} />
-      ))}
+      {icons[name]}
     </svg>
   );
 }

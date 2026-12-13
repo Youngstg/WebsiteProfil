@@ -3,7 +3,7 @@ import { ProjectSchema, type ProjectInput } from "./schema";
 
 /**
  * Every project that has been part of my public portfolio or GitHub history.
- * Featured projects are the six arcade cabinets in the interactive world.
+ * Featured projects are the six builds shown in the interactive world.
  * `archive: true` marks smaller coursework / learning builds so they remain
  * visible in the full inventory without competing with the flagship work.
  */
@@ -634,7 +634,7 @@ const rawProjects: ProjectInput[] = [
   {
     id: "coursework-archive",
     title: "Coursework Archive",
-    tagline: "The lab notebooks and small builds behind the main quest.",
+    tagline: "The lab notebooks and small builds behind the larger work.",
     description:
       "A living archive of coursework and practice repositories: web programming exercises, OpenCV tests, object-oriented practice, microcontroller labs, organisation materials, an early portfolio, and utility experiments. They are kept public for a complete record of the learning process — not every build needs to be a flagship.",
     role: "Student · Builder",

@@ -24,19 +24,19 @@ type GameWorldProps = {
 type RGB = [number, number, number];
 
 const DAY: RGB[] = [
-  [126, 200, 255],
-  [185, 230, 255],
-  [238, 250, 255],
+  [191, 227, 242],
+  [226, 241, 234],
+  [255, 247, 234],
 ];
 const DUSK: RGB[] = [
-  [90, 78, 158],
-  [255, 142, 122],
-  [255, 213, 155],
+  [142, 127, 168],
+  [246, 179, 154],
+  [255, 227, 189],
 ];
 const NIGHT: RGB[] = [
-  [11, 14, 40],
-  [27, 31, 75],
-  [59, 47, 92],
+  [42, 44, 77],
+  [56, 58, 99],
+  [81, 71, 110],
 ];
 
 function clamp(value: number, min = 0, max = 1) {
@@ -317,7 +317,7 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
         id="quest-main"
         className="quest-stage"
         tabIndex={-1}
-        aria-label="Pixel Quest interactive resume"
+        aria-label="Lucky Immanuel Sitanggang — illustrated interactive resume"
       >
         <QuestHUD
           activeIndex={activeIndex}

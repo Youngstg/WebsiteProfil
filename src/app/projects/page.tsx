@@ -51,13 +51,13 @@ export default function ProjectsPage() {
           <div>
             <p className="classic-label">Project inventory</p>
             <h1 className="classic-title text-cream">
-              Every quest, one archive.
+              Every project, in one archive.
             </h1>
             <p className="classic-copy mt-4 max-w-2xl">
               {projects.length} projects spanning mobile apps, full-stack web,
               machine learning, computer vision, data science, games, tooling,
               and coursework. Nothing is discarded; the featured six are simply
-              the ones with the loudest arcade cabinets.
+              the ones on the main walkthrough.
             </p>
           </div>
 
@@ -85,10 +85,10 @@ export default function ProjectsPage() {
           />
         </div>
 
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-cream/15 pt-6">
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-cream/12 pt-6">
           <p className="text-xs leading-6 text-cream/60">
-            Prefer the playable archive? The arcade level shows six cabinets and
-            a gate to this same inventory.
+            Prefer the illustrated walkthrough? The main page features six
+            selected builds and links back to this same archive.
           </p>
           <Link href="/" className="pixel-btn pixel-btn--small">
             <PixelIcon name="arrow-left" className="h-3 w-3" />

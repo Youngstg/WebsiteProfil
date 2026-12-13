@@ -17,13 +17,13 @@ const only =
   onlyIndex >= 0 ? process.argv[onlyIndex + 1]?.split(",").filter(Boolean) : null;
 
 const palette = {
-  ink: "#14122B",
-  ink2: "#211E46",
-  yellow: "#FFD23F",
-  grass: "#4CAF50",
-  magenta: "#E83F6F",
-  cream: "#FFF8E7",
-  sky: "#7EC8FF",
+  ink: "#2C2440",
+  ink2: "#463A63",
+  yellow: "#F2B544",
+  grass: "#7BA889",
+  magenta: "#C9586F",
+  cream: "#FFF7EA",
+  sky: "#CDE6EF",
 };
 
 function escapeXml(value: string) {
@@ -63,29 +63,38 @@ function placeholderSvg(project: Project) {
     .join("");
 
   return `<svg width="1280" height="800" viewBox="0 0 1280 800" xmlns="http://www.w3.org/2000/svg">
-    <rect width="1280" height="800" fill="${palette.ink}"/>
-    <rect y="520" width="1280" height="280" fill="${palette.ink2}"/>
-    <rect y="520" width="1280" height="10" fill="${palette.grass}"/>
-    <rect x="64" y="64" width="1152" height="672" fill="none" stroke="${palette.cream}" stroke-opacity="0.16" stroke-width="3"/>
-    <g opacity="0.5">
-      <rect x="0" y="0" width="1280" height="16" fill="${palette.yellow}"/>
-      <rect x="64" y="80" width="380" height="30" fill="${palette.magenta}"/>
-      <rect x="64" y="124" width="260" height="12" fill="${palette.cream}" fill-opacity="0.5"/>
-      <circle cx="1110" cy="170" r="66" fill="${palette.yellow}"/>
-      <rect x="880" y="280" width="280" height="120" fill="${palette.sky}" fill-opacity="0.25"/>
-      <rect x="940" y="330" width="160" height="12" fill="${palette.cream}" fill-opacity="0.5"/>
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+        <stop offset="0" stop-color="#FFF7EA"/>
+        <stop offset="1" stop-color="#F0DFC4"/>
+      </linearGradient>
+      <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${palette.sky}"/>
+        <stop offset="1" stop-color="${palette.grass}"/>
+      </linearGradient>
+    </defs>
+    <rect width="1280" height="800" fill="url(#bg)"/>
+    <circle cx="1104" cy="150" r="62" fill="${palette.yellow}"/>
+    <circle cx="1104" cy="150" r="96" fill="${palette.yellow}" opacity="0.16"/>
+    <path d="M0 620 Q160 544 320 586 Q480 628 640 584 Q800 540 960 584 Q1120 628 1280 574 L1280 800 L0 800Z" fill="url(#hill)" opacity="0.55"/>
+    <rect x="64" y="64" width="1152" height="672" rx="34" fill="none" stroke="${palette.ink}" stroke-opacity="0.14" stroke-width="2"/>
+    <g opacity="0.65">
+      <rect x="64" y="80" width="300" height="8" rx="4" fill="${palette.magenta}"/>
+      <rect x="64" y="106" width="190" height="6" rx="3" fill="${palette.ink}" fill-opacity="0.28"/>
+      <rect x="880" y="272" width="280" height="120" rx="18" fill="${palette.sky}" fill-opacity="0.35"/>
+      <rect x="940" y="322" width="160" height="10" rx="5" fill="${palette.cream}" fill-opacity="0.7"/>
     </g>
-    <text x="80" y="250" font-family="Courier New, monospace" font-size="26" font-weight="bold" fill="${palette.yellow}" letter-spacing="4">PIXEL QUEST · ${escapeXml(
+    <text x="80" y="240" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold" fill="${palette.magenta}" letter-spacing="4">LUCKY · ${escapeXml(
       project.category.toUpperCase(),
     )}</text>
-    <text x="80" y="320" font-family="Courier New, monospace" font-size="22" fill="${palette.cream}" fill-opacity="0.6">SCREENSHOT PLACEHOLDER · ${escapeXml(
+    <text x="80" y="300" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="${palette.ink}" fill-opacity="0.55">SCREENSHOT PLACEHOLDER · ${escapeXml(
       project.status === "offline" ? "DEMO OFFLINE" : "NO PUBLIC DEMO",
     )}</text>
     ${title}
-    <text x="80" y="670" font-family="Courier New, monospace" font-size="24" fill="${palette.grass}">${escapeXml(
+    <text x="80" y="670" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="${palette.grass}">${escapeXml(
       project.stack.slice(0, 3).join(" / "),
     )}</text>
-    <text x="80" y="704" font-family="Courier New, monospace" font-size="18" fill="${palette.cream}" fill-opacity="0.5">${escapeXml(
+    <text x="80" y="704" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="${palette.ink}" fill-opacity="0.5">${escapeXml(
       String(project.year),
     )} · LUCKY IMMANUEL SITANGGANG</text>
   </svg>`;

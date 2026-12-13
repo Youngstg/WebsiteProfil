@@ -1,10 +1,10 @@
-# Pixel Quest — Lucky Immanuel Sitanggang
+# Lucky Immanuel Sitanggang — Interactive Resume
 
-An original side-scrolling interactive resume for **Lucky Immanuel Sitanggang**, a software engineer working on AI, full-stack, and accessible products. The site turns the portfolio into a six-level pixel platformer while keeping a fully server-rendered **Classic Mode** for search engines, reduced-motion visitors, low-end devices, and anyone who prefers a conventional page.
+An original illustrated interactive resume for **Lucky Immanuel Sitanggang**, a software engineer working on AI, full-stack, and accessible products. The site turns the portfolio into a six-chapter illustrated walkthrough while keeping a fully server-rendered **Classic Mode** for search engines, reduced-motion visitors, low-end devices, and anyone who prefers a conventional page.
 
-- **Interactive mode:** loading screen, horizontal pinned world, four parallax layers, day → dusk → night sky, keyboard navigation, and an original pixel developer sprite.
-- **Levels:** Intro, Skills, Experience + Education, Projects, Achievements, Finish (contact + socials + CV).
-- **All 28 projects:** six featured arcade cabinets plus a complete, filterable project inventory at `/projects` and a static detail page for every project.
+- **Interactive mode:** loading screen, horizontal pinned world, four parallax layers, day → dusk → night sky, keyboard navigation, and an original illustrated developer character.
+- **Chapters:** Intro, Skills, Experience + Education, Projects, Achievements, Contact (form + socials + CV).
+- **All 28 projects:** six featured previews plus a complete, filterable project archive at `/projects` and a static detail page for every project.
 - **Classic Mode:** server-rendered fallback with the same content and contact form. Default for `prefers-reduced-motion`, weak devices, and no-JS visitors.
 
 ## Tech stack
@@ -39,8 +39,8 @@ Open <http://localhost:3000>. Use `?mode=classic` to force Classic Mode and `?mo
 | `npm run thumbs` | Capture live screenshots for online projects into `public/thumbs/{id}.webp`; generate branded placeholders for projects without a public demo or when capture fails. Existing files are kept unless `--force` is passed. |
 | `npm run thumbs -- --only karla-aac --placeholders-only` | Regenerate selected thumbnails without opening a browser. |
 | `npm run qa` | Start the production server separately (`npm start`), then run Playwright screenshots of desktop/mobile Classic Mode, every game level, the project inventory, and a project detail page. Screenshots go to the OS temp folder. |
-| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, arrow-key level navigation, project search, and offline badges/iframes. |
-| `npm run assets` | Regenerate the original sprites, world layers, icon, and OG image from `scripts/make-assets.mjs`. |
+| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, arrow-key chapter navigation, project search, and offline badges/iframes. |
+| `npm run assets` | Regenerate the original character sprites, world layers, icon, and OG image from `scripts/make-assets.mjs`. |
 
 The thumbnail script uses the Playwright Chromium browser. Install it once with:
 
@@ -60,7 +60,7 @@ All projects live in [`src/data/projects.ts`](src/data/projects.ts) and are vali
    - `"offline"` — the demo is dead or intentionally removed. The UI shows an **Offline** badge and only the thumbnail; no iframe is created.
    - `"no-demo"` — repository or case-study only; no public demo exists.
 5. Set `embeddable: true` **only** when the live site allows iframes. Sites that send `X-Frame-Options: DENY` or a restrictive `frame-ancestors` policy must stay `false`; the UI then links out instead of embedding.
-6. Set `featured: true` only for the six cabinet projects. `check:projects` reports the count so the featured set stays intentional.
+6. Set `featured: true` only for the six featured projects. `check:projects` reports the count so the featured set stays intentional.
 7. Use `archive: true` for small coursework/learning builds that should appear in the full inventory without being promoted.
 8. Run `npm run build`. The prebuild checker verifies data/render parity and thumbnails before Next.js compiles.
 
@@ -75,11 +75,11 @@ Profile content, skills, experience, education, achievements, and social links l
 
 ### Featured projects
 
-The six cabinets on the Projects level are driven by `featured: true`:
+The six featured builds in the Projects chapter are driven by `featured: true`:
 
 Karla AAC, SIBI Recognition, KosMatch, CareCircle, CuteSnaps, and KM ITERA.
 
-The other 22 entries, including the `coursework-archive` aggregate, remain reachable from the **All projects** gate and `/projects`.
+The other 22 entries, including the `coursework-archive` aggregate, remain reachable from the **All projects** card and `/projects`.
 
 ## Contact form
 
@@ -89,7 +89,7 @@ Copy `.env.example` to `.env.local` and configure **one** provider:
 # Resend
 RESEND_API_KEY=re_...
 CONTACT_TO_EMAIL=immanuelsgt@gmail.com
-CONTACT_FROM_EMAIL=Pixel Quest <onboarding@resend.dev>
+CONTACT_FROM_EMAIL=Lucky Portfolio <onboarding@resend.dev>
 
 # …or Formspree
 FORMSPREE_FORM_ID=xxxxxxxx
@@ -101,12 +101,12 @@ The route handler validates with Zod, silently accepts honeypot submissions, app
 
 ## Accessibility and performance
 
-- Classic Mode is the server-rendered HTML source. The game is a client-only enhancement and only loads after the visitor presses **PRESS START**.
+- Classic Mode is the server-rendered HTML source. The game is a client-only enhancement and only loads after the visitor presses **Enter the studio**.
 - The pre-paint script selects Classic Mode for `prefers-reduced-motion: reduce` and low-memory / low-core devices. A visible toggle switches modes at any time.
-- Keyboard: arrow keys move one level; the HUD tabs and progress bar jump between levels; all links, forms, and cabinet previews are reachable by Tab. The sitemap and project details are static for SEO.
-- Third-party embeds are never loaded until the visitor activates a cabinet. Dead demos never create an iframe.
-- Images are WebP, with original SVGs for pixel art. `og-image.png` is intentionally PNG for broad social-card support.
-- Lighthouse mobile targets (production build, local `next start`): Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95. Current local runs score 96–98 / 100 / 100 / 100 in game mode and 88–89 / 100 / 100 / 100 in Classic Mode.
+- Keyboard: arrow keys move one chapter; the HUD tabs and progress bar jump between chapters; all links, forms, and project previews are reachable by Tab. The sitemap and project details are static for SEO.
+- Third-party embeds are never loaded until the visitor activates a project preview. Dead demos never create an iframe.
+- Images are WebP, with original SVG illustrations for the character and world layers. `og-image.png` is intentionally PNG for broad social-card support.
+- Lighthouse mobile targets (production build, local `next start`): Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95. Current local runs score 100 / 100 / 100 / 100 in game mode, 97–100 / 100 / 100 / 100 in Classic Mode, and 100 / 100 on the project archive and detail pages.
 - Run `npm run qa` with the server running to capture every level and page at 1440×900 and 390×844, then `npm run smoke` for the functional checks (no-JS fallback, reduced motion, arrow keys, search, offline badges).
 
 ## Deploying to Vercel
@@ -130,14 +130,14 @@ npx vercel --prod   # production deployment
 
 ```
 src/app/                 App Router pages, metadata, sitemap, robots, contact API
-src/components/game/     Boot screen, world, HUD, six levels, arcade cabinets
+src/components/game/     Boot screen, world, HUD, six chapters, feature previews
 src/components/classic/  Server-rendered Classic Mode
-src/components/projects/ Filterable inventory and shared project cards
+src/components/projects/ Filterable archive and shared project cards
 src/components/sections/ Contact form and shared sections
 src/data/                Validated profile and project content
-src/lib/                 Site config and level metadata
+src/lib/                 Site config and chapter metadata
 scripts/                 Asset generator, project checker, thumbnails, QA
-public/                  Thumbnails, certificates, CV, notebooks, pixel art
+public/                  Thumbnails, certificates, CV, notebooks, illustrations
 docs/                    Archived Vite source and content references
 ```
 
@@ -151,4 +151,4 @@ docs/                    Archived Vite source and content references
 
 ## Credits
 
-See [`CREDITS.md`](CREDITS.md) for fonts, libraries, asset provenance, and licensing notes. The design, pixel art, and copy are original; rleonardi.com was only an interaction reference, and no assets from it are used.
+See [`CREDITS.md`](CREDITS.md) for fonts, libraries, asset provenance, and licensing notes. The design, illustrations, and copy are original; rleonardi.com was only an interaction reference, and no assets from it are used.

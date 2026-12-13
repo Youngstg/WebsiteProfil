@@ -45,7 +45,7 @@ export default function HomePage() {
   return (
     <>
       <a href="#quest-main" className="skip-link skip-game">
-        Skip to the interactive quest
+        Skip to the interactive resume
       </a>
       <a href="#classic-main" className="skip-link skip-classic">
         Skip to the main content

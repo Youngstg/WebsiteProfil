@@ -43,11 +43,8 @@ export function ClassicMode() {
     <div id="classic-root" className="classic-shell">
       <header className="classic-header">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6 lg:px-8">
-          <a
-            href="#classic-main"
-            className="font-pixel text-[11px] leading-6 text-yellow"
-          >
-            LUCKY<span className="text-magenta">.EXE</span>
+          <a href="#classic-main" className="font-pixel text-[17px] leading-6 text-cream">
+            Lucky<span className="text-magenta">.</span>
           </a>
           <nav
             aria-label="Portfolio sections"
@@ -99,7 +96,7 @@ export function ClassicMode() {
           <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:px-8 lg:py-24">
             <div>
               <p className="classic-label">
-                <span>SYSTEM READY</span>
+                <span>Available for work</span>
                 <span aria-hidden="true">·</span>
                 <span>Classic Mode</span>
               </p>
@@ -110,13 +107,13 @@ export function ClassicMode() {
                 <br />
                 <span>Sitanggang</span>
               </h1>
-              <p className="mt-5 font-pixel text-[10px] leading-7 text-grass sm:text-xs">
+              <p className="mt-5 text-[11px] font-bold uppercase tracking-[0.16em] text-grass sm:text-[12px]">
                 {profile.role}
               </p>
               <p className="classic-copy mt-5 max-w-2xl">{profile.summary}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href="#projects" className="pixel-btn">
-                  <PixelIcon name="gamepad" className="h-4 w-4" />
+                  <PixelIcon name="arrow-right" className="h-4 w-4" />
                   View projects
                 </a>
                 <a
@@ -146,7 +143,7 @@ export function ClassicMode() {
                 </div>
                 <div className="classic-stat">
                   <strong>{featuredCount}</strong>
-                  <span>Featured quests</span>
+                  <span>Featured projects</span>
                 </div>
                 <div className="classic-stat">
                   <strong>97.2%</strong>
@@ -156,34 +153,25 @@ export function ClassicMode() {
             </div>
 
             <div className="classic-panel overflow-hidden">
-              <div className="flex items-center justify-between border-b-2 border-cream/30 bg-ink px-4 py-3">
-                <span className="font-pixel text-[8px] text-yellow">
-                  PLAYER 1 · LUCKY
+              <div className="flex items-center justify-between border-b border-cream/12 px-5 py-4">
+                <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
+                  Lucky Immanuel Sitanggang
                 </span>
-                <span className="flex gap-1" aria-hidden="true">
-                  <span className="h-2 w-2 bg-grass" />
-                  <span className="h-2 w-2 bg-yellow" />
-                  <span className="h-2 w-2 bg-magenta" />
+                <span className="flex gap-1.5" aria-hidden="true">
+                  <span className="h-2 w-2 rounded-full bg-grass" />
+                  <span className="h-2 w-2 rounded-full bg-yellow" />
+                  <span className="h-2 w-2 rounded-full bg-magenta" />
                 </span>
               </div>
               <div className="grid grid-cols-[1fr_auto] items-end gap-4 p-5">
-                <div className="font-mono text-[11px] leading-6 text-cream/80">
-                  <p>
-                    <span className="text-grass">$</span> whoami
+                <div>
+                  <p className="text-[13px] leading-6 text-cream/80">
+                    Informatics graduate building accessible AI and full-stack
+                    products, with a soft spot for computer vision and clear
+                    interfaces.
                   </p>
-                  <p className="text-cream">software_engineer</p>
-                  <p>
-                    <span className="text-grass">$</span> cat mission.txt
-                  </p>
-                  <p className="text-cream/80">
-                    Build accessible tools.
-                    <br />
-                    Ship them with care.
-                    <br />
-                    Keep learning in public.
-                  </p>
-                  <p className="mt-3 inline-flex items-center gap-2 border-2 border-cream/40 px-2 py-1 text-[9px] uppercase tracking-[0.1em]">
-                    <span className="h-2 w-2 bg-grass" aria-hidden="true" />
+                  <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-cream/20 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.1em]">
+                    <span className="h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
                     {profile.availability}
                   </p>
                 </div>
@@ -193,20 +181,25 @@ export function ClassicMode() {
                 >
                   <img
                     src="/sprites/hero-idle.svg"
-                    alt="Pixel-art developer holding a laptop"
+                    alt="Illustrated developer holding a laptop"
                     className="quest-character__img"
                     width={256}
                     height={64}
                   />
                 </div>
               </div>
-              <div className="border-t-2 border-cream/20 bg-ink/60 px-4 py-3">
-                <p className="font-mono text-[10px] leading-5 text-cream/60">
-                  <span className="text-yellow">LOCATION</span> {profile.location}
+              <div className="border-t border-cream/12 px-5 py-3">
+                <p className="text-[10px] leading-5 text-cream/60">
+                  <span className="font-bold uppercase tracking-[0.12em] text-yellow">
+                    Location
+                  </span>{" "}
+                  {profile.location}
                 </p>
-                <p className="font-mono text-[10px] leading-5 text-cream/60">
-                  <span className="text-yellow">STATUS</span> Open to SWE &amp; AI
-                  Engineer roles
+                <p className="text-[10px] leading-5 text-cream/60">
+                  <span className="font-bold uppercase tracking-[0.12em] text-yellow">
+                    Status
+                  </span>{" "}
+                  Open to SWE &amp; AI Engineer roles
                 </p>
               </div>
             </div>
@@ -215,7 +208,7 @@ export function ClassicMode() {
 
         <section id="about" className="classic-section">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="classic-label">Level 01 · About</p>
+            <p className="classic-label">01 · About</p>
             <div className="mt-6 grid gap-10 lg:grid-cols-[1.4fr_0.6fr]">
               <div>
                 <h2 className="classic-title text-cream">
@@ -232,9 +225,9 @@ export function ClassicMode() {
                       key={card.title}
                       className="classic-panel p-5"
                     >
-                      <h3 className="font-pixel text-[9px] leading-6 text-yellow">
-                        {card.title}
-                      </h3>
+                <h3 className="text-[10px] font-bold uppercase tracking-[0.14em] text-yellow">
+                  {card.title}
+                </h3>
                       <p className="mt-3 text-sm leading-7 text-cream/80">
                         {card.body}
                       </p>
@@ -243,8 +236,8 @@ export function ClassicMode() {
                 </div>
               </div>
               <aside className="classic-panel classic-panel--yellow self-start p-5">
-                <p className="font-pixel text-[9px] leading-6">
-                  QUICK SAVE
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">
+                  AT A GLANCE
                 </p>
                 <dl className="mt-4 space-y-3 text-sm">
                   <div className="border-b-2 border-ink/20 pb-2">
@@ -291,9 +284,9 @@ export function ClassicMode() {
 
         <section id="skills" className="classic-section">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="classic-label">Level 02 · Skills</p>
+            <p className="classic-label">02 · Skills</p>
             <h2 className="classic-title text-cream">
-              Five areas. Five levels each.
+              Five areas, one clear picture.
             </h2>
             <p className="classic-copy mt-4 max-w-3xl">
               Skills are grouped by the work they support. The five-block meter
@@ -305,12 +298,12 @@ export function ClassicMode() {
                 <div key={group.id} className="classic-panel p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="font-pixel text-[10px] leading-7 text-yellow">
+                      <h3 className="text-[10px] font-bold uppercase tracking-[0.14em] text-yellow">
                         {group.title}
                       </h3>
                       <p className="mt-1 text-xs text-cream/60">{group.kicker}</p>
                     </div>
-                    <span className="border-2 border-cream/30 px-2 py-1 text-[9px] font-bold uppercase tracking-[0.1em]">
+                    <span className="rounded-full border border-cream/25 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.1em]">
                       {group.skills.length}
                     </span>
                   </div>
@@ -342,9 +335,9 @@ export function ClassicMode() {
 
         <section id="experience" className="classic-section">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="classic-label">Level 03 · Experience</p>
+            <p className="classic-label">03 · Experience</p>
             <h2 className="classic-title text-cream">
-              Checkpoints, roles, and lessons.
+              Roles, lessons, and milestones.
             </h2>
             <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
               <div className="classic-timeline space-y-8">
@@ -353,7 +346,7 @@ export function ClassicMode() {
                     key={item.id}
                     className="classic-timeline-item"
                   >
-                    <p className="font-pixel text-[8px] leading-5 text-grass">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-grass">
                       {item.period}
                     </p>
                     <h3 className="mt-2 text-lg font-black text-cream">
@@ -374,7 +367,9 @@ export function ClassicMode() {
                 ))}
               </div>
               <aside className="classic-panel classic-panel--yellow self-start p-5">
-                <p className="font-pixel text-[9px] leading-6">EDUCATION</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">
+                  EDUCATION
+                </p>
                 <h3 className="mt-3 text-xl font-black">
                   {profile.education.institution}
                 </h3>
@@ -384,7 +379,7 @@ export function ClassicMode() {
                 <p className="mt-1 text-xs">
                   {profile.education.period} · {profile.education.location}
                 </p>
-                <p className="mt-3 inline-block border-2 border-ink px-2 py-1 text-xs font-black">
+                <p className="mt-3 inline-block rounded-full border border-ink/15 bg-paper px-3 py-1 text-xs font-black">
                   GPA {profile.education.grade} · {profile.education.honors}
                 </p>
                 <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.1em]">
@@ -409,14 +404,14 @@ export function ClassicMode() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-wrap items-end justify-between gap-5">
               <div>
-                <p className="classic-label">Level 04 · Projects</p>
+                <p className="classic-label">04 · Projects</p>
                 <h2 className="classic-title text-cream">
                   Every project, on one screen.
                 </h2>
                 <p className="classic-copy mt-4 max-w-3xl">
-                  The full inventory: {projects.length} builds across mobile,
+                  the full inventory: {projects.length} builds across mobile,
                   web, AI, computer vision, data science, games, tools, and
-                  coursework. Six are featured in the interactive arcade level.
+                  coursework. Six are featured in the interactive walkthrough.
                 </p>
               </div>
               <Link href="/projects" className="pixel-btn">
@@ -433,9 +428,9 @@ export function ClassicMode() {
 
         <section id="achievements" className="classic-section">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="classic-label">Level 05 · Achievements</p>
+            <p className="classic-label">05 · Achievements</p>
             <h2 className="classic-title text-cream">
-              Loot from the journey.
+              Awards and milestones.
             </h2>
             <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {profile.achievements.map((achievement) => (
@@ -444,7 +439,7 @@ export function ClassicMode() {
                   className="classic-panel flex flex-col p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="grid h-10 w-10 place-items-center border-2 border-yellow bg-yellow text-ink">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl border border-yellow/40 bg-yellow/15 text-yellow">
                       <PixelIcon
                         name={
                           achievement.kind === "award"
@@ -490,11 +485,11 @@ export function ClassicMode() {
 
         <section id="contact" className="classic-section">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <p className="classic-label">Level 06 · Finish</p>
+            <p className="classic-label">06 · Contact</p>
             <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_0.9fr]">
               <div>
                 <h2 className="classic-title text-cream">
-                  Mission complete. Let&apos;s build the next one.
+                  Good work starts with a conversation.
                 </h2>
                 <p className="classic-copy mt-4">
                   Open to Software Engineer and AI Engineer roles,
@@ -519,9 +514,9 @@ export function ClassicMode() {
                     </a>
                   ))}
                 </div>
-                <div className="mt-8 border-l-4 border-grass pl-4">
-                  <p className="font-pixel text-[9px] leading-6 text-yellow">
-                    AVAILABLE IMMEDIATELY
+                <div className="mt-8 border-l-2 border-grass pl-4">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
+                    AVAILABLE FOR WORK
                   </p>
                   <p className="mt-2 text-sm text-cream/70">
                     Based in {profile.location}. Comfortable with remote,
@@ -530,8 +525,8 @@ export function ClassicMode() {
                 </div>
               </div>
               <div className="classic-panel p-5 sm:p-6">
-                <h3 className="font-pixel text-[10px] leading-7 text-yellow">
-                  SEND A MESSAGE
+                <h3 className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
+                  SEND A NOTE
                 </h3>
                 <p className="mt-2 text-xs leading-6 text-cream/60">
                   This form sends through a server route and supports Resend or
@@ -546,11 +541,11 @@ export function ClassicMode() {
         </section>
       </main>
 
-      <footer className="border-t-2 border-cream/15 bg-ink-2/60">
+      <footer className="border-t border-cream/12 bg-ink-2/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-8 text-xs text-cream/55 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
-            © {currentYear} {profile.name}. Built as an original pixel-art
-            interactive resume.
+            © {currentYear} {profile.name}. Original illustrated interactive
+            resume.
           </p>
           <div className="flex flex-wrap gap-4">
             <a
