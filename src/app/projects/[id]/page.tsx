@@ -2,11 +2,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { projects, getProjectById } from "@/data/projects";
+import { ViewTransition } from "react";
+import { getProjectById, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { absoluteUrl, siteConfig } from "@/lib/site";
-import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import { PixelIcon } from "@/components/ui/PixelIcon";
 
 type ProjectPageProps = {
   params: Promise<{ id: string }>;
@@ -40,7 +39,7 @@ export async function generateMetadata({
           url: project.thumbnail,
           width: 960,
           height: 600,
-          alt: `Screenshot of ${project.title}`,
+          alt: `Preview of ${project.title}`,
         },
       ],
     },
@@ -56,7 +55,51 @@ export async function generateMetadata({
 function statusLabel(status: string) {
   if (status === "online") return "Live";
   if (status === "offline") return "Offline";
-  return "Source only";
+  return "Repo only";
+}
+
+function Arrow({ direction = "right" }: { direction?: "left" | "right" }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d={
+          direction === "left"
+            ? "M19 12H5m0 0 6-6m-6 6 6 6"
+            : "M5 12h14m0 0-6-6m6 6-6 6"
+        }
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function Section({
+  index,
+  title,
+  children,
+  tone,
+}: {
+  index: string;
+  title: string;
+  children: React.ReactNode;
+  tone?: "result";
+}) {
+  return (
+    <section
+      className={`project-section${tone === "result" ? " project-section--result" : ""}`}
+      aria-labelledby={`section-${title.toLowerCase()}`}
+    >
+      <div className="project-section__label">
+        <span>{index}</span>
+        <h2 id={`section-${title.toLowerCase()}`}>{title}</h2>
+      </div>
+      <div className="project-section__body">{children}</div>
+    </section>
+  );
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -67,6 +110,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const index = projects.findIndex((entry) => entry.id === project.id);
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+
+  const problem = project.problem ?? project.challenge;
+  const solution = project.solution ?? project.description;
+  const results = project.results ?? project.impact;
+  const gallery = project.gallery.slice(0, 4);
+  const offline = project.status === "offline";
+  const hasLive = project.status === "online" && Boolean(project.liveUrl);
+  const journeyHref = "/?mode=game&return=1";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -116,11 +167,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   };
 
   return (
-    <div className="classic-shell">
+    <div className="project-page">
       <a href="#project-main" className="skip-link">
         Skip to the project details
       </a>
-      <SiteHeader />
 
       <script
         type="application/ld+json"
@@ -132,287 +182,206 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         }}
       />
 
-      <main id="project-main" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <nav aria-label="Breadcrumb" className="text-[11px] text-cream/60">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link
-                href="/"
-                className="underline underline-offset-4 hover:text-yellow"
-              >
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li>
-              <Link
-                href="/projects"
-                className="underline underline-offset-4 hover:text-yellow"
-              >
-                All projects
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-cream">
-              {project.title}
-            </li>
-          </ol>
-        </nav>
-
-        <header className="mt-6 grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          <div>
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="classic-label">{project.category}</span>
-              <span
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] ${
-                  project.status === "offline"
-                    ? "border-magenta/50 bg-magenta/12 text-magenta"
-                    : project.status === "online"
-                      ? "border-grass/50 bg-grass/10 text-grass"
-                      : "border-cream/30 text-cream/70"
-                }`}
-              >
-                <span
-                  className={`h-2 w-2 rounded-full ${
-                    project.status === "offline"
-                      ? "bg-magenta"
-                      : project.status === "online"
-                        ? "bg-grass"
-                        : "bg-cream/40"
-                  }`}
-                  aria-hidden="true"
-                />
-                {statusLabel(project.status)}
-              </span>
-              {project.featured ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-yellow/50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-yellow">
-                  <PixelIcon name="star" className="h-3 w-3" />
-                  Featured
-                </span>
-              ) : null}
-            </div>
-
-            <h1 className="classic-title mt-5 text-cream">{project.title}</h1>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-cream/80">
-              {project.tagline}
-            </p>
-
-            <div className="classic-copy mt-6 space-y-4">
-              <p>{project.description}</p>
-            </div>
-
-            <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="classic-stat">
-                <dt className="text-[9px] font-bold uppercase tracking-[0.08em] text-cream/60">
-                  Role
-                </dt>
-                <dd className="mt-1 text-xs font-bold leading-5 text-cream">
-                  {project.role}
-                </dd>
-              </div>
-              <div className="classic-stat">
-                <dt className="text-[9px] font-bold uppercase tracking-[0.08em] text-cream/60">
-                  Year
-                </dt>
-                <dd className="mt-1 text-sm font-semibold leading-5 text-yellow">
-                  {project.year}
-                </dd>
-              </div>
-              <div className="classic-stat">
-                <dt className="text-[9px] font-bold uppercase tracking-[0.08em] text-cream/60">
-                  Category
-                </dt>
-                <dd className="mt-1 text-xs font-bold leading-5 text-cream">
-                  {project.category}
-                </dd>
-              </div>
-              <div className="classic-stat">
-                <dt className="text-[9px] font-bold uppercase tracking-[0.08em] text-cream/60">
-                  Status
-                </dt>
-                <dd className="mt-1 text-xs font-bold leading-5 text-cream">
-                  {statusLabel(project.status)}
-                </dd>
-              </div>
-            </dl>
+      <div className="project-shell">
+        <header className="project-topbar">
+          <Link href={journeyHref} className="project-logo" aria-label="Lucky — back to the journey">
+            Lucky<span>.</span>
+          </Link>
+          <div className="project-topbar__links">
+            <Link href={journeyHref} className="project-back" prefetch>
+              <Arrow direction="left" />
+              Kembali ke perjalanan
+            </Link>
+            <Link href="/projects" className="project-toplink" prefetch>
+              Arsip lengkap
+            </Link>
           </div>
-
-          <aside className="classic-panel overflow-hidden">
-            <div className="flex items-center justify-between border-b border-cream/15 bg-ink px-4 py-3">
-              <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
-                PROJECT PREVIEW
-              </span>
-              <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-cream/60">
-                {project.status === "offline"
-                  ? "Screenshot only"
-                  : project.embeddable
-                    ? "Embeddable"
-                    : "External demo"}
-              </span>
-            </div>
-            <div className="relative aspect-[16/10] overflow-hidden border-b border-cream/15 bg-ink">
-              <img
-                src={project.thumbnail}
-                alt={`Screenshot of ${project.title}`}
-                width={960}
-                height={600}
-                className="h-full w-full object-cover"
-                loading="eager"
-                decoding="async"
-              />
-              {project.status === "offline" ? (
-                <span className="status-badge status-badge--offline">
-                  Offline
-                </span>
-              ) : null}
-            </div>
-            <div className="space-y-3 p-4">
-              <div className="flex flex-wrap gap-2">
-                {project.status === "online" && project.liveUrl ? (
-                  <a
-                    href={project.liveUrl}
-                    className="pixel-btn pixel-btn--small"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <PixelIcon name="external" className="h-3 w-3" />
-                    Open live app
-                    <span className="sr-only">— opens in a new tab</span>
-                  </a>
-                ) : null}
-                {project.repoUrl ? (
-                  <a
-                    href={project.repoUrl}
-                    className="pixel-btn pixel-btn--ghost pixel-btn--small"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <PixelIcon name="github" className="h-3 w-3" />
-                    Source code
-                    <span className="sr-only">— opens in a new tab</span>
-                  </a>
-                ) : null}
-                {project.thumbnail ? (
-                  <a
-                    href={project.thumbnail}
-                    className="pixel-btn pixel-btn--ghost pixel-btn--small"
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    <PixelIcon name="monitor" className="h-3 w-3" />
-                    Full screenshot
-                    <span className="sr-only">— opens in a new tab</span>
-                  </a>
-                ) : null}
-              </div>
-              {project.status === "offline" ? (
-                <p className="text-[11px] leading-5 text-cream/60">
-                  The public deployment is offline, so this page shows the
-                  preserved screenshot instead of an iframe.
-                </p>
-              ) : null}
-            </div>
-          </aside>
         </header>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          {project.challenge ? (
-            <section className="classic-panel p-5">
-              <p className="classic-label">Challenge</p>
-              <p className="mt-4 text-sm leading-7 text-cream/80">
-                {project.challenge}
+        <main id="project-main">
+          <header className="project-hero">
+            <div className="project-hero__copy">
+              <p className="project-kicker">
+                <span>{project.category}</span>
+                {project.featured ? "Featured room" : "Project room"}
               </p>
-            </section>
-          ) : null}
-          {project.impact ? (
-            <section className="classic-panel classic-panel--yellow p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-ink/70">
-                Impact
-              </p>
-              <p className="mt-4 text-sm leading-7">{project.impact}</p>
-            </section>
-          ) : null}
-        </div>
+              <h1>{project.title}</h1>
+              <p className="project-tagline">{project.tagline}</p>
 
-        <section className="mt-10" aria-labelledby="stack-title">
-          <h2 id="stack-title" className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
-            STACK
-          </h2>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {project.stack.map((tech) => (
-              <li
-                key={tech}
-                className="rounded-full border border-cream/20 bg-ink-2 px-3 py-1.5 text-xs font-semibold text-cream"
-              >
-                {tech}
-              </li>
-            ))}
-          </ul>
-        </section>
+              <div className="project-meta" aria-label="Project facts">
+                <span>{project.year}</span>
+                <span>{project.role}</span>
+                <span>{statusLabel(project.status)}</span>
+                {offline ? <span className="is-offline">Offline</span> : null}
+              </div>
 
-        {project.links.length > 0 ? (
-          <section className="mt-10" aria-labelledby="links-title">
-            <h2 id="links-title" className="text-[10px] font-bold uppercase tracking-[0.16em] text-yellow">
-              MORE MATERIAL
-            </h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {project.links.map((link) => (
-                <li key={`${link.label}-${link.url}`}>
+              <div className="project-actions">
+                {hasLive ? (
                   <a
-                    href={link.url}
-                    className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-cream/18 bg-ink-2/60 px-3.5 py-2 text-xs font-semibold transition-colors hover:border-yellow/70 hover:text-yellow"
-                    target={link.url.startsWith("http") ? "_blank" : undefined}
+                    className="project-button"
+                    href={project.liveUrl}
+                    target="_blank"
                     rel="noreferrer noopener"
                   >
-                    {link.label}
-                    <PixelIcon name="arrow-up-right" className="h-3.5 w-3.5" />
-                    {link.url.startsWith("http") ? (
-                      <span className="sr-only">— opens in a new tab</span>
-                    ) : null}
+                    Live Demo
+                    <Arrow />
                   </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
+                ) : (
+                  <span
+                    className="project-button"
+                    aria-disabled="true"
+                    role="link"
+                    tabIndex={-1}
+                  >
+                    Live Demo
+                    {offline ? (
+                      <span className="project-badge">Offline</span>
+                    ) : null}
+                  </span>
+                )}
 
-        <nav
-          aria-label="Project navigation"
-          className="mt-12 grid gap-3 border-t border-cream/12 pt-6 sm:grid-cols-2"
-        >
-          <Link
-            href={`/projects/${previous.id}`}
-            className="group rounded-2xl border border-cream/18 p-4 transition-colors hover:border-yellow/70"
-          >
-            <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-cream/50">
-              ← Previous
-            </span>
-            <span className="mt-1 block text-sm font-black text-cream group-hover:text-yellow">
-              {previous.title}
-            </span>
-          </Link>
-          <Link
-            href={`/projects/${next.id}`}
-            className="group rounded-2xl border border-cream/18 p-4 text-right transition-colors hover:border-yellow/70"
-          >
-            <span className="text-[9px] font-bold uppercase tracking-[0.1em] text-cream/50">
-              Next →
-            </span>
-            <span className="mt-1 block text-sm font-black text-cream group-hover:text-yellow">
-              {next.title}
-            </span>
-          </Link>
-        </nav>
+                {project.repoUrl ? (
+                  <a
+                    className="project-button project-button--ghost"
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    Source
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M8 9H6a3 3 0 0 0 0 6h2m8-6h2a3 3 0 0 1 0 6h-2M9 12h6"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </a>
+                ) : null}
 
-        <div className="mt-8">
-          <Link href="/projects" className="pixel-btn pixel-btn--small">
-            <PixelIcon name="grid" className="h-3 w-3" />
-            Back to full inventory
-          </Link>
-        </div>
-      </main>
+                <Link href="/projects" className="project-inline-link" prefetch>
+                  Lihat semua 28 proyek
+                </Link>
+              </div>
+            </div>
 
-      <SiteFooter />
+            <figure className="project-device">
+              <div className="project-device__chrome" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+                <em>luckystg.vercel.app/projects/{project.id}</em>
+              </div>
+              <ViewTransition
+                name={`project-${project.id}`}
+                share="morph"
+                default="none"
+              >
+                <div className="project-device__screen">
+                  <img
+                    src={project.thumbnail}
+                    alt={`Screenshot of ${project.title}`}
+                    width={960}
+                    height={600}
+                    loading="eager"
+                    fetchPriority="high"
+                    decoding="async"
+                  />
+                  {offline ? <span className="project-device__badge">Offline</span> : null}
+                </div>
+              </ViewTransition>
+              <figcaption>
+                <span>{project.category}</span>
+                <span>{project.year}</span>
+              </figcaption>
+            </figure>
+          </header>
+
+          <div className="project-body">
+            {problem ? (
+              <Section index="01" title="Problem">
+                <p>{problem}</p>
+              </Section>
+            ) : null}
+
+            {solution ? (
+              <Section index="02" title="Solution">
+                <p>{solution}</p>
+              </Section>
+            ) : null}
+
+            <Section index="03" title="Technology">
+              <ul className="project-tech">
+                {project.stack.map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </Section>
+
+            {results ? (
+              <Section index="04" title="Results" tone="result">
+                <p>{results}</p>
+              </Section>
+            ) : null}
+
+            {gallery.length > 0 ? (
+              <Section index="05" title="Gallery">
+                <div className="project-gallery">
+                  {gallery.map((src, galleryIndex) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${project.title} illustration ${galleryIndex + 1}`}
+                      width={960}
+                      height={600}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))}
+                </div>
+              </Section>
+            ) : null}
+
+            {project.links.length > 0 ? (
+              <Section index={gallery.length > 0 ? "06" : "05"} title="More material">
+                <ul className="project-links">
+                  {project.links.map((link) => (
+                    <li key={`${link.label}-${link.url}`}>
+                      <a
+                        href={link.url}
+                        target={link.url.startsWith("http") ? "_blank" : undefined}
+                        rel="noreferrer noopener"
+                      >
+                        {link.label}
+                        <Arrow />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </Section>
+            ) : null}
+          </div>
+
+          <nav className="project-nav" aria-label="Project navigation">
+            <Link href={`/projects/${previous.id}`} prefetch>
+              <em>← Previous</em>
+              <strong>{previous.title}</strong>
+            </Link>
+            <Link href={`/projects/${next.id}`} prefetch>
+              <em>Next →</em>
+              <strong>{next.title}</strong>
+            </Link>
+          </nav>
+
+          <footer className="project-footer">
+            <p>
+              {project.category} · {project.year} · {profile.name}
+            </p>
+            <Link href={journeyHref}>Kembali ke perjalanan</Link>
+          </footer>
+        </main>
+      </div>
     </div>
   );
 }

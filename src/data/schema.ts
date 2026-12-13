@@ -37,6 +37,13 @@ export const ProjectSchema = z.object({
   role: z.string().min(1),
   challenge: z.string().optional(),
   impact: z.string().optional(),
+  problem: z.string().optional(),
+  solution: z.string().optional(),
+  results: z.string().optional(),
+  gallery: z
+    .array(z.string().regex(/^\/(?:thumbs|case-art)\/[a-z0-9-]+\.(?:webp|svg)$/))
+    .max(4)
+    .default([]),
   stack: z.array(z.string().min(1)).min(1),
   category: z.enum(PROJECT_CATEGORIES),
   year: z.number().int().min(2022).max(2035),

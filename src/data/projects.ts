@@ -19,6 +19,13 @@ const rawProjects: ProjectInput[] = [
       "Designing for limited fine-motor control while keeping Firebase real-time sync and parent notifications dependable in the field.",
     impact:
       "Customised for one child with Level 3 cerebral palsy and their family; delivered as a production-ready AAC workflow.",
+    problem:
+      "A child with Level 3 cerebral palsy had no dependable way to express daily needs, and ordinary AAC grids with small targets did not fit limited fine-motor control.",
+    solution:
+      "A landscape-first React Native app with oversized picture boards, voice output, and a guardian dashboard backed by Firebase real-time sync and push notifications.",
+    results:
+      "A production-ready AAC workflow tailored to one child and family, tested at every iteration with both the guardian and the child.",
+    gallery: ["/case-art/karla-aac-1.svg", "/case-art/karla-aac-2.svg"],
     stack: [
       "React Native",
       "Expo Router",
@@ -46,6 +53,16 @@ const rawProjects: ProjectInput[] = [
       "Collecting a balanced video dataset across communication differences, then keeping transformer training stable on a small, highly varied corpus.",
     impact:
       "97.18% accuracy across 10 gesture classes with reproducible experiments spanning backbones, sampling, augmentation, and training schedules.",
+    problem:
+      "Indonesian Sign Language recognition had to work from a small, varied video corpus collected with students, not studio-perfect footage.",
+    solution:
+      "A reproducible VideoMAE and ViViT training pipeline with dense sampling, two-stage fine-tuning, and stratified cross-validation across 1,000 collected clips.",
+    results:
+      "97.18% accuracy across ten gesture classes, with an experiment matrix that records which choices actually moved the number.",
+    gallery: [
+      "/case-art/sibi-recognition-1.svg",
+      "/case-art/sibi-recognition-2.svg",
+    ],
     stack: [
       "Python",
       "PyTorch",
@@ -85,6 +102,13 @@ const rawProjects: ProjectInput[] = [
       "Mapping dynamic address coordinates from external map APIs and shaping a comparison workflow that stays understandable when every option has different trade-offs.",
     impact:
       "Turns scattered listing data into an objective, side-by-side shortlist with transparent scoring.",
+    problem:
+      "Student housing listings hide the true monthly cost behind different contracts, facilities, and distances from campus.",
+    solution:
+      "A PostGIS-backed comparison app with transparent weighted scoring, local-first preferences, and a map-led shortlist flow.",
+    results:
+      "Every option becomes a side-by-side monthly cost, commute estimate, and facility fit instead of an advertised headline price.",
+    gallery: ["/case-art/kosmatch-1.svg", "/case-art/kosmatch-2.svg"],
     stack: [
       "Next.js",
       "TypeScript",
@@ -113,6 +137,13 @@ const rawProjects: ProjectInput[] = [
       "Integrating self-hosted MinIO on a VPS so confidential family medical records stay isolated, permissioned, and reliably available inside a Next.js application.",
     impact:
       "One calm, shared place for the daily care tasks and documents that otherwise live across chat threads and paper notes.",
+    problem:
+      "Family care tasks, medication schedules, and medical documents were scattered across chat threads and paper notes.",
+    solution:
+      "A role-based Next.js workspace with shared care tasks, health logs, and an isolated MinIO document vault on a private VPS.",
+    results:
+      "One shared place for the daily care routine, with confidential records kept permissioned and off third-party storage.",
+    gallery: ["/case-art/carecircle-1.svg", "/case-art/carecircle-2.svg"],
     stack: [
       "Next.js",
       "TypeScript",
@@ -142,6 +173,13 @@ const rawProjects: ProjectInput[] = [
       "Compositing photos into aesthetic frame templates without distorting their aspect ratios, while keeping private duo rooms isolated and reliable over WebRTC.",
     impact:
       "A playful real-time photo experience that runs entirely in the browser, with no app install.",
+    problem:
+      "A photobooth should feel like a shared physical booth, but browser photos usually mean sending private frames to a server.",
+    solution:
+      "A peer-to-peer WebRTC room with MediaPipe face props, a canvas composer, and Y2K frames finished by a small Flask and OpenCV service.",
+    results:
+      "Two people can take and keep a composed photobooth strip without installing an app or exposing a live feed to strangers.",
+    gallery: ["/case-art/cutesnaps-1.svg", "/case-art/cutesnaps-2.svg"],
     stack: [
       "WebRTC",
       "MediaPipe",
@@ -170,6 +208,13 @@ const rawProjects: ProjectInput[] = [
       "Building modern interactive components inside Laravel Blade and resolving production data-fetching bugs without slowing down the public site.",
     impact:
       "Modernised the campus portal's presentation and made governance information easier to find for students and the public.",
+    problem:
+      "The organisation portal was hard to navigate and its public information was buried under outdated presentation.",
+    solution:
+      "Interactive Laravel Blade components backed by REST APIs, a searchable directory, event broadcasts, and a context-aware chatbot.",
+    results:
+      "A clearer front door for students and the public, with governance information and events in one discoverable place.",
+    gallery: ["/case-art/km-itera-1.svg", "/case-art/km-itera-2.svg"],
     stack: ["Laravel", "Blade", "Tailwind CSS", "MySQL", "REST API", "Chatbot"],
     category: "Web App",
     year: 2025,
