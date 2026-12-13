@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Profile, Project, Skill } from "@/data/schema";
@@ -44,23 +45,56 @@ function LevelPost({ index, label }: { index: string; label: string }) {
   );
 }
 
+function LevelScene({ id }: { id: string }) {
+  return <div className={`level-scene level-scene--${id}`} aria-hidden="true" />;
+}
+
+function SceneLabel({ index, scene }: { index: string; scene: string }) {
+  return (
+    <p className="level-scene-label">
+      Scene {index} <span aria-hidden="true">·</span> {scene}
+    </p>
+  );
+}
+
+function NextSign({
+  label,
+  hint,
+  direction,
+}: {
+  label: string;
+  hint: string;
+  direction: "up" | "down" | "right";
+}) {
+  return (
+    <div className={`level-next level-next--${direction}`} aria-hidden="true">
+      <span className="level-next__kicker">Next</span>
+      <strong>{label}</strong>
+      <em>{hint}</em>
+    </div>
+  );
+}
+
 export function IntroLevel({ profile, projects, onJump }: LevelProps) {
   const featuredCount = projects.filter((project) => project.featured).length;
 
   return (
-    <div className="level-content">
-      <div className="intro-sign pixel-panel">
-        <p className="pixel-kicker flex items-center gap-2 text-ink/60">
-          <span className="inline-block h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
-          Software engineer · Available now
-        </p>
-        <h1 className="intro-name mt-3" id="level-intro-title">
-          Lucky <span>Immanuel</span>
-          <br />
-          Sitanggang
-        </h1>
-        <p className="intro-role">{profile.role}</p>
-        <p className="intro-copy">{profile.tagline} {profile.summary}</p>
+    <>
+      <LevelScene id="intro" />
+      <div className="level-content">
+        <div className="intro-sign pixel-panel">
+          <SceneLabel index="01" scene="The garden path" />
+          <p className="pixel-kicker mt-2 flex items-center gap-2 text-ink/60">
+            <span className="inline-block h-2 w-2 rounded-full bg-grass" aria-hidden="true" />
+            Software engineer · Available now
+          </p>
+          <h1 className="intro-name mt-3" id="level-intro-title">
+            Lucky <span>Immanuel</span>
+            <br />
+            Sitanggang
+          </h1>
+          <p className="intro-role">{profile.role}</p>
+          <p className="intro-copy">{profile.tagline} {profile.summary}</p>
 
         <div className="intro-stats">
           {profile.quickStats.map((stat) => (
@@ -149,140 +183,164 @@ export function IntroLevel({ profile, projects, onJump }: LevelProps) {
       </aside>
 
       <LevelPost index="01" label="START" />
+      <NextSign
+        label="Skills"
+        hint="Climb the treehouse"
+        direction="up"
+      />
     </div>
+    </>
   );
 }
 
 export function SkillsLevel({ profile, seen }: LevelProps) {
   return (
-    <div className="level-content">
-      <header className="level-header">
-        <span className="level-number" aria-hidden="true">
-          02
-        </span>
-        <div>
-          <h2 className="level-title" id="level-skills-title">
-            Skills
-          </h2>
-          <p className="level-sub">
-            Five groups. Five levels each. Every row names a project where the
-            skill was actually used.
-          </p>
-        </div>
-      </header>
+    <>
+      <LevelScene id="skills" />
+      <div className="level-content">
+        <header className="level-header">
+          <span className="level-number" aria-hidden="true">
+            02
+          </span>
+          <div>
+            <SceneLabel index="02" scene="The treehouse" />
+            <h2 className="level-title" id="level-skills-title">
+              Skills
+            </h2>
+            <p className="level-sub">
+              Five noticeboards hang in the canopy. Every row names a project
+              where the skill was actually used.
+            </p>
+          </div>
+        </header>
 
-      <div className="skills-track">
-        {profile.skillGroups.map((group) => (
-          <article
-            className={`skill-board level-board ${seen ? "is-active" : ""}`}
-            key={group.id}
-            aria-labelledby={`skill-group-${group.id}`}
-          >
-            <div className="level-board__head">
-              <div>
-                <h3
-                  id={`skill-group-${group.id}`}
-                  className="pixel-kicker text-[8px]"
-                >
-                  {group.title}
-                </h3>
-                <p className="mt-1 text-[9px] font-semibold opacity-70">
-                  {group.kicker}
-                </p>
-              </div>
-              <span className="text-[11px] font-semibold text-ink/55">
-                {group.skills.length}
-              </span>
-            </div>
-            <div className="skill-board__body">
-              {group.skills.map((skill) => (
-                <div className="skill-row" key={skill.name}>
-                  <span className="skill-name">{skill.name}</span>
-                  <span className="skill-level-label">{skill.level}</span>
-                  <SkillMeter skill={skill} />
-                  {skill.note ? (
-                    <span className="skill-note">{skill.note}</span>
-                  ) : null}
+        <div className="skills-track">
+          {profile.skillGroups.map((group) => (
+            <article
+              className={`skill-board level-board ${seen ? "is-active" : ""}`}
+              key={group.id}
+              aria-labelledby={`skill-group-${group.id}`}
+            >
+              <div className="level-board__head">
+                <div>
+                  <h3
+                    id={`skill-group-${group.id}`}
+                    className="pixel-kicker text-[8px]"
+                  >
+                    {group.title}
+                  </h3>
+                  <p className="mt-1 text-[9px] font-semibold opacity-70">
+                    {group.kicker}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </article>
-        ))}
-      </div>
+                <span className="text-[11px] font-semibold text-ink/55">
+                  {group.skills.length}
+                </span>
+              </div>
+              <div className="skill-board__body">
+                {group.skills.map((skill) => (
+                  <div className="skill-row" key={skill.name}>
+                    <span className="skill-name">{skill.name}</span>
+                    <span className="skill-level-label">{skill.level}</span>
+                    <SkillMeter skill={skill} />
+                    {skill.note ? (
+                      <span className="skill-note">{skill.note}</span>
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
 
-      <LevelPost index="02" label="SKILLS" />
-    </div>
+        <LevelPost index="02" label="SKILLS" />
+        <NextSign
+          label="Experience"
+          hint="Climb down to the studio"
+          direction="down"
+        />
+      </div>
+    </>
   );
 }
 
 export function ExperienceLevel({ profile }: LevelProps) {
   return (
-    <div className="level-content">
-      <header className="level-header">
-        <span className="level-number" aria-hidden="true">
-          03
-        </span>
-        <div>
-          <h2 className="level-title" id="level-experience-title">
-            Experience
-          </h2>
-          <p className="level-sub">
-            Roles across teaching labs, campus organisations, a startup
-            internship, and the classroom.
-          </p>
-        </div>
-      </header>
-
-      <div className="experience-track">
-        {profile.experience.map((item) => (
-          <article
-            className="exp-board level-board level-board--dark"
-            key={item.id}
-            aria-labelledby={`exp-${item.id}`}
-          >
-            <span className="exp-board__period">{item.period}</span>
-            <h3 className="exp-board__role" id={`exp-${item.id}`}>
-              {item.role}
-            </h3>
-            <p className="exp-board__org">
-              {item.org} · {item.location}
+    <>
+      <LevelScene id="experience" />
+      <div className="level-content">
+        <header className="level-header level-header--offset">
+          <span className="level-number" aria-hidden="true">
+            03
+          </span>
+          <div>
+            <SceneLabel index="03" scene="The studio floors" />
+            <h2 className="level-title" id="level-experience-title">
+              Experience
+            </h2>
+            <p className="level-sub">
+              Three studio floors, one ladder. Teaching labs, campus
+              organisations, a startup internship, and the classroom.
             </p>
-            <p className="exp-board__summary">{item.summary}</p>
-            <ul>
-              {item.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
+          </div>
+        </header>
+
+        <div className="experience-track">
+          {profile.experience.map((item) => (
+            <article
+              className="exp-board level-board level-board--dark"
+              key={item.id}
+              aria-labelledby={`exp-${item.id}`}
+            >
+              <span className="exp-board__period">{item.period}</span>
+              <h3 className="exp-board__role" id={`exp-${item.id}`}>
+                {item.role}
+              </h3>
+              <p className="exp-board__org">
+                {item.org} · {item.location}
+              </p>
+              <p className="exp-board__summary">{item.summary}</p>
+              <ul>
+                {item.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+
+          <article className="edu-board level-board" aria-labelledby="edu-title">
+            <p className="pixel-kicker text-ink/60">Education</p>
+            <h3 id="edu-title" className="mt-2 text-lg font-black leading-6">
+              {profile.education.institution}
+            </h3>
+            <p className="mt-1 text-sm font-bold text-magenta">
+              {profile.education.degree}
+            </p>
+            <p className="mt-1 text-[11px] font-semibold">
+              {profile.education.period} · {profile.education.location}
+            </p>
+            <p className="mt-3 inline-block rounded-full border border-ink/15 bg-paper px-3 py-1 text-xs font-black">
+              GPA {profile.education.grade} · {profile.education.honors}
+            </p>
+            <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.08em]">
+              Relevant coursework
+            </p>
+            <ul className="edu-coursework">
+              {profile.education.coursework.map((course) => (
+                <li key={course}>{course}</li>
               ))}
             </ul>
           </article>
-        ))}
+        </div>
 
-        <article className="edu-board level-board" aria-labelledby="edu-title">
-          <p className="pixel-kicker text-ink/60">Education</p>
-          <h3 id="edu-title" className="mt-2 text-lg font-black leading-6">
-            {profile.education.institution}
-          </h3>
-          <p className="mt-1 text-sm font-bold text-magenta">
-            {profile.education.degree}
-          </p>
-          <p className="mt-1 text-[11px] font-semibold">
-            {profile.education.period} · {profile.education.location}
-          </p>
-          <p className="mt-3 inline-block rounded-full border border-ink/15 bg-paper px-3 py-1 text-xs font-black">
-            GPA {profile.education.grade} · {profile.education.honors}
-          </p>
-          <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.08em]">
-            Relevant coursework
-          </p>
-          <ul className="edu-coursework">
-            {profile.education.coursework.map((course) => (
-              <li key={course}>{course}</li>
-            ))}
-          </ul>
-        </article>
+        <LevelPost index="03" label="WORK" />
+        <NextSign
+          label="Projects"
+          hint="Cross the gallery alley"
+          direction="right"
+        />
       </div>
-
-      <LevelPost index="03" label="WORK" />
-    </div>
+    </>
   );
 }
 
@@ -290,64 +348,73 @@ export function ProjectsLevel({ projects }: LevelProps) {
   const featured = projects.filter((project) => project.featured);
 
   return (
-    <div className="level-content">
-      <header className="level-header">
-        <span className="level-number" aria-hidden="true">
-          04
-        </span>
-        <div>
-          <h2 className="level-title" id="level-projects-title">
-            Projects
-          </h2>
-          <p className="level-sub">
-            Six featured builds up front. The card at the end opens the full
-            archive of every project.
-          </p>
-        </div>
-      </header>
+    <>
+      <LevelScene id="projects" />
+      <div className="level-content">
+        <header className="level-header">
+          <span className="level-number" aria-hidden="true">
+            04
+          </span>
+          <div>
+            <SceneLabel index="04" scene="The gallery alley" />
+            <h2 className="level-title" id="level-projects-title">
+              Projects
+            </h2>
+            <p className="level-sub">
+              Six framed builds hang along the alley. The arch at the end opens
+              the full archive of every project.
+            </p>
+          </div>
+        </header>
 
-      <div className="projects-track">
-        <div className="projects-intro">
-          <p className="level-board pixel-panel p-4">
-            <span className="pixel-kicker text-magenta">Featured work</span>
-            <span className="mt-2 block font-pixel text-[12px] leading-6">
-              {featured.length} selected builds
-            </span>
-            <span className="mt-2 block text-[11px] leading-5 font-semibold">
-              Press Play for an embeddable demo, or open a case study for the
-              full story. Archived builds keep their screenshot and status
-              badge.
-            </span>
-          </p>
+        <div className="projects-track">
+          <div className="projects-intro">
+            <p className="level-board pixel-panel p-4">
+              <span className="pixel-kicker text-magenta">Featured work</span>
+              <span className="mt-2 block font-pixel text-[12px] leading-6">
+                {featured.length} selected builds
+              </span>
+              <span className="mt-2 block text-[11px] leading-5 font-semibold">
+                Press Play for an embeddable demo, or open a case study for the
+                full story. Archived builds keep their screenshot and status
+                badge.
+              </span>
+            </p>
+          </div>
+
+          <div className="preview-row">
+            {featured.map((project, index) => (
+              <ProjectPreview
+                project={project}
+                rank={index + 1}
+                key={project.id}
+              />
+            ))}
+          </div>
+
+          <div className="projects-gate">
+            <Link href="/projects" className="gate-arch">
+              <span className="pixel-kicker text-yellow">All projects</span>
+              <span className="gate-count">{projects.length}</span>
+              <span className="gate-copy">
+                Web, mobile, AI, vision, data, games, tools, coursework.
+              </span>
+              <span className="pixel-btn pixel-btn--small mt-3 w-full">
+                Open archive
+                <PixelIcon name="arrow-right" className="h-3 w-3" />
+              </span>
+            </Link>
+          </div>
         </div>
 
-        <div className="preview-row">
-          {featured.map((project, index) => (
-            <ProjectPreview
-              project={project}
-              rank={index + 1}
-              key={project.id}
-            />
-          ))}
-        </div>
-
-        <div className="projects-gate">
-          <Link href="/projects" className="gate-arch">
-            <span className="pixel-kicker text-yellow">All projects</span>
-            <span className="gate-count">{projects.length}</span>
-            <span className="gate-copy">
-              Web, mobile, AI, vision, data, games, tools, coursework.
-            </span>
-            <span className="pixel-btn pixel-btn--small mt-3 w-full">
-              Open archive
-              <PixelIcon name="arrow-right" className="h-3 w-3" />
-            </span>
-          </Link>
-        </div>
+        <LevelPost index="04" label="PROJECTS" />
+        <NextSign
+          label="Achievements"
+          hint="Catch the night balloon"
+          direction="up"
+        />
       </div>
-
-      <LevelPost index="04" label="PROJECTS" />
-    </div>
+    </>
   );
 }
 
@@ -360,71 +427,108 @@ const socialIcon = {
 
 export function AchievementsLevel({ profile, seen }: LevelProps) {
   return (
-    <div className="level-content">
-      <header className="level-header">
-        <span className="level-number" aria-hidden="true">
-          05
-        </span>
-        <div>
-          <h2 className="level-title" id="level-achievements-title">
-            Achievements
-          </h2>
-          <p className="level-sub">
-            Certificates, awards, and milestones. Open the proof where a
-            document exists.
-          </p>
-        </div>
-      </header>
-
-      <div className="achievement-row">
-        {profile.achievements.map((achievement) => (
-          <article
-            className={`achievement-card level-board ${seen ? "is-open" : ""}`}
-            key={achievement.id}
-            aria-labelledby={`achievement-${achievement.id}`}
-          >
-            <div className="achievement-card__icon" aria-hidden="true">
-              <PixelIcon
-                name={
-                  achievement.kind === "award"
-                    ? "trophy"
-                    : achievement.kind === "certificate"
-                      ? "certificate"
-                      : "spark"
-                }
-                className="h-5 w-5"
-              />
-            </div>
-            <p className="pixel-kicker text-[7px] text-ink/50">
-              {achievement.kind}
-            </p>
-            <h3 id={`achievement-${achievement.id}`}>{achievement.title}</h3>
-            <p className="achievement-card__issuer">{achievement.issuer}</p>
-            <p>{achievement.description}</p>
-            {achievement.url ? (
-              <a
-                className="pixel-link mt-3 text-[10px] text-ink"
-                href={achievement.url}
-                target={achievement.url.startsWith("/") ? undefined : "_blank"}
-                rel="noreferrer noopener"
-              >
-                View proof
-                <PixelIcon name="external" className="h-3 w-3" />
-                {!achievement.url.startsWith("/") ? (
-                  <span className="sr-only">— opens in a new tab</span>
-                ) : null}
-              </a>
-            ) : (
-              <span className="mt-3 block text-[9px] font-bold uppercase tracking-[0.08em] text-ink/45">
-                Milestone · no document
-              </span>
-            )}
-          </article>
-        ))}
+    <>
+      <LevelScene id="achievements" />
+      <div className="level-balloons" aria-hidden="true">
+        <img
+          src="/world/balloon.svg"
+          alt=""
+          className="level-balloon level-balloon--a"
+          width={120}
+          height={180}
+          loading="lazy"
+        />
+        <img
+          src="/world/balloon.svg"
+          alt=""
+          className="level-balloon level-balloon--b"
+          width={120}
+          height={180}
+          loading="lazy"
+        />
+        <img
+          src="/world/balloon.svg"
+          alt=""
+          className="level-balloon level-balloon--c"
+          width={120}
+          height={180}
+          loading="lazy"
+        />
       </div>
+      <div className="level-content">
+        <header className="level-header">
+          <span className="level-number" aria-hidden="true">
+            05
+          </span>
+          <div>
+            <SceneLabel index="05" scene="The night hill" />
+            <h2 className="level-title" id="level-achievements-title">
+              Achievements
+            </h2>
+            <p className="level-sub">
+              Certificates, awards, and milestones strung along the night
+              flight. Open the proof where a document exists.
+            </p>
+          </div>
+        </header>
 
-      <LevelPost index="05" label="HONORS" />
-    </div>
+        <div className="achievement-row">
+          {profile.achievements.map((achievement) => (
+            <article
+              className={`achievement-card level-board ${seen ? "is-open" : ""}`}
+              key={achievement.id}
+              aria-labelledby={`achievement-${achievement.id}`}
+            >
+              <div className="achievement-card__icon" aria-hidden="true">
+                <PixelIcon
+                  name={
+                    achievement.kind === "award"
+                      ? "trophy"
+                      : achievement.kind === "certificate"
+                        ? "certificate"
+                        : "spark"
+                  }
+                  className="h-5 w-5"
+                />
+              </div>
+              <p className="pixel-kicker text-[7px] text-ink/50">
+                {achievement.kind}
+              </p>
+              <h3 id={`achievement-${achievement.id}`}>{achievement.title}</h3>
+              <p className="achievement-card__issuer">{achievement.issuer}</p>
+              <p>{achievement.description}</p>
+              {achievement.url ? (
+                <a
+                  className="pixel-link mt-3 text-[10px] text-ink"
+                  href={achievement.url}
+                  target={
+                    achievement.url.startsWith("/") ? undefined : "_blank"
+                  }
+                  rel="noreferrer noopener"
+                >
+                  View proof
+                  <PixelIcon name="external" className="h-3 w-3" />
+                  {!achievement.url.startsWith("/") ? (
+                    <span className="sr-only">— opens in a new tab</span>
+                  ) : null}
+                </a>
+              ) : (
+                <span className="mt-3 block text-[9px] font-bold uppercase tracking-[0.08em] text-ink/45">
+                  Milestone · no document
+                </span>
+              )}
+            </article>
+          ))}
+        </div>
+
+        <LevelPost index="05" label="HONORS" />
+        <NextSign
+          label="Contact"
+          hint="Drop by the lookout"
+          direction="down"
+        />
+      </div>
+    </>
   );
 }
 
@@ -502,25 +606,27 @@ function CastleArt() {
 
 export function FinishLevel({ profile, onJump }: LevelProps) {
   return (
-    <div className="level-content">
-      <div className="finish-track">
-        <div className="finish-castle level-board">
-          <p className="pixel-kicker text-magenta">Final chapter</p>
-          <h2
-            className="mt-2 font-pixel text-[clamp(20px,2.2vw,30px)] leading-tight"
-            id="level-finish-title"
-          >
-            A good next chapter starts with hello.
-          </h2>
-          <p className="mt-3 text-sm leading-6 font-semibold">
-            Thanks for walking through the work. If you are building something
-            useful for people, I would love to hear about it.
-          </p>
-          <CastleArt />
-          <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.08em] text-ink/55">
-            {profile.availability} · {profile.location}
-          </p>
-        </div>
+    <>
+      <LevelScene id="finish" />
+      <div className="level-content">
+        <div className="finish-track">
+          <div className="finish-castle level-board">
+            <SceneLabel index="06" scene="The lookout" />
+            <h2
+              className="mt-2 font-pixel text-[clamp(20px,2.2vw,30px)] leading-tight"
+              id="level-finish-title"
+            >
+              A good next chapter starts with hello.
+            </h2>
+            <p className="mt-3 text-sm leading-6 font-semibold">
+              Thanks for walking through the work. If you are building something
+              useful for people, I would love to hear about it.
+            </p>
+            <CastleArt />
+            <p className="mt-2 text-[10px] font-bold uppercase tracking-[0.08em] text-ink/55">
+              {profile.availability} · {profile.location}
+            </p>
+          </div>
 
         <div className="finish-terminal level-board level-board--dark">
           <p className="pixel-kicker text-yellow">Send a note</p>
@@ -612,7 +718,8 @@ export function FinishLevel({ profile, onJump }: LevelProps) {
         </div>
       </div>
 
-      <LevelPost index="06" label="CONTACT" />
-    </div>
+        <LevelPost index="06" label="CONTACT" />
+      </div>
+    </>
   );
 }

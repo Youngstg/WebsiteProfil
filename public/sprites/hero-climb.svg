@@ -1,0 +1,209 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64" viewBox="0 0 128 64"><g transform="translate(0 0)">
+  <defs>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFD97F"/>
+      <stop offset="0.55" stop-color="#F2B544"/>
+      <stop offset="1" stop-color="#D99A2C"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9BA"/>
+      <stop offset="1" stop-color="#F3C29B"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#5A4166"/>
+      <stop offset="1" stop-color="#3B2A44"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A3157"/>
+      <stop offset="1" stop-color="#2C2440"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="59.5" rx="15" ry="3.2" fill="#2C2440" opacity="0.13"/>
+
+  <!-- backpack -->
+  <g transform="translate(0 0)">
+    <rect x="13.2" y="28.5" width="10" height="17" rx="4.4" fill="#4A3F6B" />
+    <rect x="14.6" y="30" width="4.2" height="12" rx="2" fill="#3A3157" opacity="0.7"/>
+    <rect x="21.6" y="29" width="1.8" height="12" rx="0.9" fill="#3A3157" opacity="0.8"/>
+    <rect x="13.2" y="31.5" width="3" height="2" rx="1" fill="#F2B544" opacity="0.9"/>
+  </g>
+
+  <!-- legs -->
+  <g transform="translate(0 0)">
+    <g transform="translate(0 -3) rotate(-9.8 26.5 41)">
+    <rect x="23.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
+    <rect x="25.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
+    <rect x="23.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
+    <rect x="23.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
+  </g>
+    <g transform="translate(0 0) rotate(3.8000000000000007 36.5 41)">
+    <rect x="33.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
+    <rect x="35.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
+    <rect x="33.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
+    <rect x="33.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
+  </g>
+  </g>
+
+  <g transform="translate(0 0)">
+    <!-- back arm -->
+    <g transform="rotate(159 23.6 31)">
+    <rect x="21.1" y="30" width="5" height="13" rx="2.5" fill="#D99A2C" />
+    <circle cx="23.6" cy="43.6" r="2.7" fill="#DCA37C"/>
+  </g>
+
+    <!-- neck -->
+    <rect x="30.6" y="24.2" width="6.4" height="4.6" rx="2" fill="#DCA37C" />
+
+    <!-- torso -->
+    <rect x="21.6" y="26.8" width="22.4" height="19.5" rx="8" fill="url(#hoodie)" />
+    <path d="M27 29.5c1.6 2.6 4 3.8 6.4 3.8s4.8-1.2 6.4-3.8" fill="none" stroke="#D99A2C" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+    <rect x="23.6" y="42.2" width="18.4" height="3.4" rx="1.7" fill="#D99A2C" opacity="0.7"/>
+    <path d="M28 37.4h10.2" stroke="#2C2440" stroke-width="1.1" stroke-linecap="round" opacity="0.25"/>
+    <circle cx="33.1" cy="36.8" r="1.9" fill="#FFF7EA" opacity="0.9"/>
+
+    <!-- scarf -->
+    <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="#C9586F"/>
+    <rect x="23" y="32.6" width="5.4" height="8.5" rx="2.4" fill="#C9586F" />
+    <rect x="23" y="38.4" width="5.4" height="2.6" rx="1.3" fill="#A8445A" opacity="0.8"/>
+    <path d="M23 28.5c-6-.7-10 2.8-15 .9 3 4.2 8 4.8 14.6 2.2z" fill="#A8445A"/>
+
+    <!-- head -->
+    <g>
+      <ellipse cx="34.6" cy="16.8" rx="9.6" ry="10" fill="url(#face)"/>
+      <ellipse cx="25.6" cy="18.4" rx="1.7" ry="2.4" fill="#DCA37C"/>
+
+      <!-- hair -->
+      <path d="M24.8 15.4c-.4-5.4 3.8-9.4 10.2-9.4 5.9 0 9.8 3.6 9.6 8.6-.2 2-1.2 3.2-2.6 3.6-.2-2.4-1.4-4-3.2-4.6-1.2 1.8-3.4 2.6-6.4 2.4-2.6-.2-4.4.4-5.6 2-.6 1.2-1.4 1.6-2 1.2-.8-.6-.9-2.4 0-3.8z" fill="url(#hair)"/>
+      <path d="M31.4 7.4c3.8-.6 7.6 1 9.4 4.2" fill="none" stroke="#5A4166" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+
+      <!-- headphones -->
+      <path d="M25 14.6c0-5.4 4-8.8 9.6-8.8 5.4 0 9.4 3.4 9.4 8.6" fill="none" stroke="#2C2440" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="23.4" y="14.2" width="4.2" height="7.4" rx="2.1" fill="#2C2440" />
+      <rect x="24.2" y="15.4" width="2.4" height="4.8" rx="1.2" fill="#C9586F" />
+      <rect x="41.6" y="14.2" width="4.2" height="7.4" rx="2.1" fill="#2C2440" />
+      <rect x="42.4" y="15.4" width="2.4" height="4.8" rx="1.2" fill="#C9586F" />
+
+      <!-- glasses -->
+      <g fill="#FFF7EA" fill-opacity="0.2" stroke="#2C2440" stroke-width="1.2">
+        <rect x="28.2" y="15.2" width="6.4" height="5.2" rx="2.2"/>
+        <rect x="35.4" y="15.2" width="5.6" height="5.2" rx="2.2"/>
+      </g>
+      <path d="M34.6 17.4h0.8M27.2 16.6l1-.4M40.9 16.6l-1-.4" stroke="#2C2440" stroke-width="1.1" stroke-linecap="round"/>
+
+      <circle cx="31.3" cy="17.9" r="1" fill="#2C2440"/><circle cx="37.9" cy="17.9" r="1" fill="#2C2440"/>
+      <path d="M32.8 21.4c1 0.8 2.4 0.8 3.4 0" fill="none" stroke="#DCA37C" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="30.1" cy="21" r="0.8" fill="#C9586F" opacity="0.25"/>
+      <circle cx="39.2" cy="21" r="0.8" fill="#C9586F" opacity="0.25"/>
+    </g>
+
+    <!-- laptop + front arm -->
+    <g transform="rotate(-159 41.4 31)">
+    <rect x="38.9" y="30" width="5" height="13" rx="2.5" fill="#F2B544" />
+    <circle cx="41.4" cy="43.6" r="2.7" fill="#F3C29B"/>
+  </g>
+  </g></g><g transform="translate(64 0)">
+  <defs>
+    <linearGradient id="hoodie" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFD97F"/>
+      <stop offset="0.55" stop-color="#F2B544"/>
+      <stop offset="1" stop-color="#D99A2C"/>
+    </linearGradient>
+    <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9BA"/>
+      <stop offset="1" stop-color="#F3C29B"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#5A4166"/>
+      <stop offset="1" stop-color="#3B2A44"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3A3157"/>
+      <stop offset="1" stop-color="#2C2440"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="32" cy="59.5" rx="15" ry="3.2" fill="#2C2440" opacity="0.13"/>
+
+  <!-- backpack -->
+  <g transform="translate(0 -1)">
+    <rect x="13.2" y="28.5" width="10" height="17" rx="4.4" fill="#4A3F6B" />
+    <rect x="14.6" y="30" width="4.2" height="12" rx="2" fill="#3A3157" opacity="0.7"/>
+    <rect x="21.6" y="29" width="1.8" height="12" rx="0.9" fill="#3A3157" opacity="0.8"/>
+    <rect x="13.2" y="31.5" width="3" height="2" rx="1" fill="#F2B544" opacity="0.9"/>
+  </g>
+
+  <!-- legs -->
+  <g transform="translate(0 -1)">
+    <g transform="translate(0 0) rotate(-42.2 26.5 41)">
+    <rect x="23.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
+    <rect x="25.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
+    <rect x="23.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
+    <rect x="23.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
+  </g>
+    <g transform="translate(0 -3) rotate(36.2 36.5 41)">
+    <rect x="33.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
+    <rect x="35.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
+    <rect x="33.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
+    <rect x="33.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
+  </g>
+  </g>
+
+  <g transform="translate(0 -1)">
+    <!-- back arm -->
+    <g transform="rotate(141 23.6 31)">
+    <rect x="21.1" y="30" width="5" height="13" rx="2.5" fill="#D99A2C" />
+    <circle cx="23.6" cy="43.6" r="2.7" fill="#DCA37C"/>
+  </g>
+
+    <!-- neck -->
+    <rect x="30.6" y="24.2" width="6.4" height="4.6" rx="2" fill="#DCA37C" />
+
+    <!-- torso -->
+    <rect x="21.6" y="26.8" width="22.4" height="19.5" rx="8" fill="url(#hoodie)" />
+    <path d="M27 29.5c1.6 2.6 4 3.8 6.4 3.8s4.8-1.2 6.4-3.8" fill="none" stroke="#D99A2C" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+    <rect x="23.6" y="42.2" width="18.4" height="3.4" rx="1.7" fill="#D99A2C" opacity="0.7"/>
+    <path d="M28 37.4h10.2" stroke="#2C2440" stroke-width="1.1" stroke-linecap="round" opacity="0.25"/>
+    <circle cx="33.1" cy="36.8" r="1.9" fill="#FFF7EA" opacity="0.9"/>
+
+    <!-- scarf -->
+    <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="#C9586F"/>
+    <rect x="23" y="32.6" width="5.4" height="8.5" rx="2.4" fill="#C9586F" />
+    <rect x="23" y="38.4" width="5.4" height="2.6" rx="1.3" fill="#A8445A" opacity="0.8"/>
+    <path d="M23 28.5c-6-.7-10 2.8-15 .9 3 4.2 8 4.8 14.6 2.2z" fill="#A8445A"/>
+
+    <!-- head -->
+    <g>
+      <ellipse cx="34.6" cy="16.8" rx="9.6" ry="10" fill="url(#face)"/>
+      <ellipse cx="25.6" cy="18.4" rx="1.7" ry="2.4" fill="#DCA37C"/>
+
+      <!-- hair -->
+      <path d="M24.8 15.4c-.4-5.4 3.8-9.4 10.2-9.4 5.9 0 9.8 3.6 9.6 8.6-.2 2-1.2 3.2-2.6 3.6-.2-2.4-1.4-4-3.2-4.6-1.2 1.8-3.4 2.6-6.4 2.4-2.6-.2-4.4.4-5.6 2-.6 1.2-1.4 1.6-2 1.2-.8-.6-.9-2.4 0-3.8z" fill="url(#hair)"/>
+      <path d="M31.4 7.4c3.8-.6 7.6 1 9.4 4.2" fill="none" stroke="#5A4166" stroke-width="1.3" stroke-linecap="round" opacity="0.75"/>
+
+      <!-- headphones -->
+      <path d="M25 14.6c0-5.4 4-8.8 9.6-8.8 5.4 0 9.4 3.4 9.4 8.6" fill="none" stroke="#2C2440" stroke-width="2.4" stroke-linecap="round"/>
+      <rect x="23.4" y="14.2" width="4.2" height="7.4" rx="2.1" fill="#2C2440" />
+      <rect x="24.2" y="15.4" width="2.4" height="4.8" rx="1.2" fill="#C9586F" />
+      <rect x="41.6" y="14.2" width="4.2" height="7.4" rx="2.1" fill="#2C2440" />
+      <rect x="42.4" y="15.4" width="2.4" height="4.8" rx="1.2" fill="#C9586F" />
+
+      <!-- glasses -->
+      <g fill="#FFF7EA" fill-opacity="0.2" stroke="#2C2440" stroke-width="1.2">
+        <rect x="28.2" y="15.2" width="6.4" height="5.2" rx="2.2"/>
+        <rect x="35.4" y="15.2" width="5.6" height="5.2" rx="2.2"/>
+      </g>
+      <path d="M34.6 17.4h0.8M27.2 16.6l1-.4M40.9 16.6l-1-.4" stroke="#2C2440" stroke-width="1.1" stroke-linecap="round"/>
+
+      <circle cx="31.3" cy="17.9" r="1" fill="#2C2440"/><circle cx="37.9" cy="17.9" r="1" fill="#2C2440"/>
+      <path d="M32.8 21.4c1 0.8 2.4 0.8 3.4 0" fill="none" stroke="#DCA37C" stroke-width="1" stroke-linecap="round"/>
+      <circle cx="30.1" cy="21" r="0.8" fill="#C9586F" opacity="0.25"/>
+      <circle cx="39.2" cy="21" r="0.8" fill="#C9586F" opacity="0.25"/>
+    </g>
+
+    <!-- laptop + front arm -->
+    <g transform="rotate(-141 41.4 31)">
+    <rect x="38.9" y="30" width="5" height="13" rx="2.5" fill="#F2B544" />
+    <circle cx="41.4" cy="43.6" r="2.7" fill="#F3C29B"/>
+  </g>
+  </g></g></svg>

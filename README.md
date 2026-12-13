@@ -2,8 +2,8 @@
 
 An original illustrated interactive resume for **Lucky Immanuel Sitanggang**, a software engineer working on AI, full-stack, and accessible products. The site turns the portfolio into a six-chapter illustrated walkthrough while keeping a fully server-rendered **Classic Mode** for search engines, reduced-motion visitors, low-end devices, and anyone who prefers a conventional page.
 
-- **Interactive mode:** loading screen, horizontal pinned world, four parallax layers, day → dusk → night sky, keyboard navigation, and an original illustrated developer character.
-- **Chapters:** Intro, Skills, Experience + Education, Projects, Achievements, Contact (form + socials + CV).
+- **Interactive mode:** loading screen, pinned illustrated journey, six staged scenes, four parallax layers, day → dusk → night sky, keyboard navigation, and an original illustrated developer character who walks, climbs, jumps, falls, and flies.
+- **Chapters:** Intro (garden path), Skills (treehouse), Experience + Education (studio floors), Projects (gallery alley), Achievements (night hill and balloon flight), Contact (lookout cabin).
 - **All 28 projects:** six featured previews plus a complete, filterable project archive at `/projects` and a static detail page for every project.
 - **Classic Mode:** server-rendered fallback with the same content and contact form. Default for `prefers-reduced-motion`, weak devices, and no-JS visitors.
 
@@ -11,7 +11,7 @@ An original illustrated interactive resume for **Lucky Immanuel Sitanggang**, a 
 
 - Next.js 16 App Router + React 19 + TypeScript (strict)
 - Tailwind CSS 4.2
-- GSAP + ScrollTrigger for the horizontal world and parallax
+- GSAP + ScrollTrigger for the pinned illustrated journey and parallax
 - Zod for project/profile validation
 - Playwright + Sharp for thumbnail capture and QA screenshots
 - Resend or Formspree through a Next.js Route Handler for contact messages
@@ -27,6 +27,21 @@ npm run dev
 
 Open <http://localhost:3000>. Use `?mode=classic` to force Classic Mode and `?mode=game` to force the interactive world. The choice is remembered in `localStorage`; reduced-motion and weak-device checks default to Classic.
 
+## The journey
+
+The camera stays pinned while the illustrated world moves past. Chapter paths in [`src/lib/levels.ts`](src/lib/levels.ts) give the character a screen-space position, altitude, and pose for each scroll point:
+
+| Chapter | Scene | The character… |
+| --- | --- | --- |
+| Intro | Garden path | walks in, hops, lands |
+| Skills | Treehouse | climbs the ladder, walks the canopy, drops down |
+| Experience | Studio floors | climbs three floors and steps out onto the roof |
+| Projects | Gallery alley | walks the frames, jumps a gap, lands |
+| Achievements | Night hill | jumps onto the ridge, takes off in a balloon, flies, falls |
+| Contact | Lookout | lands, walks to the cabin, stops to say hello |
+
+Information is staged around each scene instead of sitting in one uniform row: hanging skill noticeboards, studio floor panels, wired gallery frames, award tags strung over the hill, and a lookout letter desk. The altimeter tracks the character's height, and the sky moves from day to dusk to night across the journey.
+
 ## Scripts
 
 | Script | What it does |
@@ -39,7 +54,7 @@ Open <http://localhost:3000>. Use `?mode=classic` to force Classic Mode and `?mo
 | `npm run thumbs` | Capture live screenshots for online projects into `public/thumbs/{id}.webp`; generate branded placeholders for projects without a public demo or when capture fails. Existing files are kept unless `--force` is passed. |
 | `npm run thumbs -- --only karla-aac --placeholders-only` | Regenerate selected thumbnails without opening a browser. |
 | `npm run qa` | Start the production server separately (`npm start`), then run Playwright screenshots of desktop/mobile Classic Mode, every game level, the project inventory, and a project detail page. Screenshots go to the OS temp folder. |
-| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, arrow-key chapter navigation, project search, and offline badges/iframes. |
+| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, arrow-key chapter navigation (including the Skills climb pose), project search, and offline badges/iframes. |
 | `npm run assets` | Regenerate the original character sprites, world layers, icon, and OG image from `scripts/make-assets.mjs`. |
 
 The thumbnail script uses the Playwright Chromium browser. Install it once with:
@@ -105,8 +120,8 @@ The route handler validates with Zod, silently accepts honeypot submissions, app
 - The pre-paint script selects Classic Mode for `prefers-reduced-motion: reduce` and low-memory / low-core devices. A visible toggle switches modes at any time.
 - Keyboard: arrow keys move one chapter; the HUD tabs and progress bar jump between chapters; all links, forms, and project previews are reachable by Tab. The sitemap and project details are static for SEO.
 - Third-party embeds are never loaded until the visitor activates a project preview. Dead demos never create an iframe.
-- Images are WebP, with original SVG illustrations for the character and world layers. `og-image.png` is intentionally PNG for broad social-card support.
-- Lighthouse mobile targets (production build, local `next start`): Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95. Current local runs score 100 / 100 / 100 / 100 in game mode, 97–100 / 100 / 100 / 100 in Classic Mode, and 100 / 100 on the project archive and detail pages.
+- Images are WebP, with original SVG illustrations for the character, scene props, and world layers. `og-image.png` is intentionally PNG for broad social-card support.
+- Lighthouse mobile targets (production build, local `next start`): Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95. Current local runs score 92 / 100 / 100 / 100 in game mode, 90 / 100 / 100 / 100 in Classic Mode, and 89 / 100 / 96 / 100 on the project archive; project detail pages keep Accessibility and SEO at 100.
 - Run `npm run qa` with the server running to capture every level and page at 1440×900 and 390×844, then `npm run smoke` for the functional checks (no-JS fallback, reduced motion, arrow keys, search, offline badges).
 
 ## Deploying to Vercel

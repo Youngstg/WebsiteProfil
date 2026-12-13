@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="640" viewBox="0 0 320 640">
+  <defs>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A654A"/>
+      <stop offset="0.55" stop-color="#6B4B3A"/>
+      <stop offset="1" stop-color="#513729"/>
+    </linearGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#A9C7A9"/>
+      <stop offset="1" stop-color="#6E987B"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#8FB79A"/>
+      <stop offset="1" stop-color="#4F7C5D"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M142 640c6-70 2-130 10-186 8-58 26-94 44-126l18 12c-16 34-30 70-36 118-6 48-2 112-8 182z" fill="url(#trunk)"/>
+  <path d="M168 382c-30-16-52-8-78-26" fill="none" stroke="url(#trunk)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M186 346c26-18 54-18 84-38" fill="none" stroke="url(#trunk)" stroke-width="12" stroke-linecap="round"/>
+
+  <g fill="url(#leafA)">
+    <circle cx="96" cy="168" r="64"/>
+    <circle cx="188" cy="112" r="74"/>
+    <circle cx="248" cy="182" r="58"/>
+    <circle cx="158" cy="206" r="66"/>
+  </g>
+  <g fill="url(#leafB)" opacity="0.9">
+    <circle cx="122" cy="122" r="38"/>
+    <circle cx="204" cy="172" r="44"/>
+    <circle cx="74" cy="206" r="30"/>
+  </g>
+  <g fill="#C3DCC4" opacity="0.6">
+    <circle cx="94" cy="134" r="20"/>
+    <circle cx="174" cy="86" r="24"/>
+    <circle cx="236" cy="152" r="17"/>
+  </g>
+
+  <path d="M18 454c30-14 62-16 148-16h132c14 0 22 8 22 16s-8 14-22 14H166c-84 0-118-2-148-14z" fill="#6B4B3A"/>
+  <path d="M32 444c28-8 58-10 132-10h128c10 0 16 5 16 10" fill="none" stroke="#8A654A" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <g fill="#8FB79A">
+    <ellipse cx="230" cy="440" rx="26" ry="12"/>
+    <ellipse cx="62" cy="445" rx="20" ry="10"/>
+  </g>
+  <path d="M292 438c10-2 18-8 22-16" fill="none" stroke="#4F7C5D" stroke-width="4" stroke-linecap="round"/>
+
+  <g stroke="#8A654A" stroke-width="7" stroke-linecap="round">
+    <path d="M176 640V454"/>
+    <path d="M210 640V454"/>
+  </g>
+  <g stroke="#B98A5E" stroke-width="5" stroke-linecap="round">
+    <path d="M178 620h30M178 596h30M178 572h30M178 548h30M178 524h30M178 500h30M178 476h30"/>
+  </g>
+
+  <g fill="#F2B544">
+    <circle cx="58" cy="500" r="4"/>
+    <circle cx="76" cy="512" r="3"/>
+    <circle cx="274" cy="486" r="3.5"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M44 570v12M52 568v14M60 572v10"/>
+    <path d="M258 560v12M266 557v15M274 562v10"/>
+  </g>
+  <g fill="#C9586F" opacity="0.9">
+    <circle cx="48" cy="556" r="5"/>
+    <circle cx="268" cy="546" r="5"/>
+  </g></svg>

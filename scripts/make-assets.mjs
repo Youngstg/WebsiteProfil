@@ -41,10 +41,10 @@ function rounded(x, y, w, h, r, fill, extra = "") {
   return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
 }
 
-function leg(side, swing) {
+function leg(side, swing, lift = 0) {
   const hipX = side === "left" ? 26.5 : 36.5;
   const shoeX = side === "left" ? 23.4 : 33.4;
-  return `<g transform="rotate(${swing} ${hipX} 41)">
+  return `<g transform="translate(0 ${lift}) rotate(${swing} ${hipX} 41)">
     ${rounded(hipX - 2.6, 40, 5.2, 14, 2.6, C.pants)}
     ${rounded(hipX - 1.4, 42, 1.8, 9, 0.9, C.pantsShade, 'opacity="0.55"')}
     ${rounded(shoeX, 52.4, 9.4, 4.8, 2.4, C.shoe)}
@@ -52,7 +52,75 @@ function leg(side, swing) {
   </g>`;
 }
 
-function character({ bob = 0, blink = false, glow = true, swing = 0, armSwing = 0 }) {
+function arm(side, rotation) {
+  const x = side === "left" ? 23.6 : 41.4;
+  const fill = side === "left" ? C.hoodieShade : C.hoodie;
+  const hand = side === "left" ? C.skinShade : C.skin;
+  return `<g transform="rotate(${rotation} ${x} 31)">
+    ${rounded(x - 2.5, 30, 5, 13, 2.5, fill)}
+    <circle cx="${x}" cy="43.6" r="2.7" fill="${hand}"/>
+  </g>`;
+}
+
+function poseLimbs(pose, swing, armSwing) {
+  switch (pose) {
+    case "jump":
+      return {
+        left: -20 + swing * 8,
+        right: 16 - swing * 8,
+        liftL: -2,
+        liftR: -1,
+        armL: 150 + armSwing * 8,
+        armR: -150 - armSwing * 8,
+      };
+    case "fall":
+      return {
+        left: -12,
+        right: 16,
+        liftL: 0,
+        liftR: 0,
+        armL: 72 + armSwing * 8,
+        armR: -72 - armSwing * 8,
+      };
+    case "fly":
+      return {
+        left: 30 + swing * 5,
+        right: 40 - swing * 5,
+        liftL: -2,
+        liftR: -2,
+        armL: -100 - armSwing * 10,
+        armR: -80 + armSwing * 10,
+      };
+    case "climb":
+      return {
+        left: -26 + swing * 18,
+        right: 20 - swing * 18,
+        liftL: swing > 0 ? -3 : 0,
+        liftR: swing < 0 ? -3 : 0,
+        armL: 150 + swing * 10,
+        armR: -150 - swing * 10,
+      };
+    default:
+      return null;
+  }
+}
+
+function character({
+  bob = 0,
+  blink = false,
+  glow = true,
+  swing = 0,
+  armSwing = 0,
+  pose = "idle",
+}) {
+  const limbs = poseLimbs(pose, swing, armSwing);
+  const actionPose = limbs !== null;
+  const scarfTail =
+    pose === "fly"
+      ? `<path d="M23.5 28.5C14 27 8 30 2 25c4 7 10 9 20.5 7z" fill="${C.scarf}"/>`
+      : actionPose
+        ? `<path d="M23 28.5c-6-.7-10 2.8-15 .9 3 4.2 8 4.8 14.6 2.2z" fill="${C.scarfShade}"/>`
+        : "";
   return `
   <defs>
     <linearGradient id="hoodie" x1="0" y1="0" x2="0.4" y2="1">
@@ -86,16 +154,20 @@ function character({ bob = 0, blink = false, glow = true, swing = 0, armSwing = 
 
   <!-- legs -->
   <g transform="translate(0 ${bob})">
-    ${leg("left", swing * 13)}
-    ${leg("right", -swing * 13)}
+    ${leg("left", actionPose ? limbs.left : swing * 13, actionPose ? limbs.liftL : 0)}
+    ${leg("right", actionPose ? limbs.right : -swing * 13, actionPose ? limbs.liftR : 0)}
   </g>
 
   <g transform="translate(0 ${bob})">
     <!-- back arm -->
-    <g transform="rotate(${armSwing * -14} 24 31)">
+    ${
+      actionPose
+        ? arm("left", limbs.armL)
+        : `<g transform="rotate(${armSwing * -14} 24 31)">
       ${rounded(21.2, 30, 5, 13, 2.5, C.hoodieShade)}
       <circle cx="23.6" cy="43.6" r="2.7" fill="${C.skinShade}"/>
-    </g>
+    </g>`
+    }
 
     <!-- neck -->
     ${rounded(30.6, 24.2, 6.4, 4.6, 2, C.skinShade)}
@@ -111,6 +183,7 @@ function character({ bob = 0, blink = false, glow = true, swing = 0, armSwing = 
     <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="${C.scarf}"/>
     ${rounded(23, 32.6, 5.4, 8.5, 2.4, C.scarf)}
     ${rounded(23, 38.4, 5.4, 2.6, 1.3, C.scarfShade, 'opacity="0.8"')}
+    ${scarfTail}
 
     <!-- head -->
     <g>
@@ -146,7 +219,10 @@ function character({ bob = 0, blink = false, glow = true, swing = 0, armSwing = 
     </g>
 
     <!-- laptop + front arm -->
-    <g transform="rotate(-3 48 40)">
+    ${
+      actionPose
+        ? arm("right", limbs.armR)
+        : `<g transform="rotate(-3 48 40)">
       ${rounded(42.6, 31.8, 18.4, 12.6, 2.4, C.laptop)}
       <path d="M43.6 43.2h16.4l1.6 3.4H42z" fill="${C.laptopShade}"/>
       ${rounded(44.6, 33.6, 14.4, 9, 1.4, "url(#screen)")}
@@ -164,8 +240,13 @@ function character({ bob = 0, blink = false, glow = true, swing = 0, armSwing = 
       ${rounded(39.4, 29.6, 2, 9, 1, C.hoodieLight, 'opacity="0.8"')}
       <circle cx="42.2" cy="39.6" r="2.6" fill="${C.skin}"/>
       <circle cx="42.2" cy="39.6" r="2.6" fill="${C.skinLight}" opacity="0.35"/>
-    </g>
+    </g>`
+    }
   </g>`;
+}
+
+function cleanSvg(text) {
+  return text.replace(/[ \t]+$/gm, "");
 }
 
 function spriteSheet(frames, name) {
@@ -173,7 +254,9 @@ function spriteSheet(frames, name) {
   const body = frames
     .map((frame, i) => `<g transform="translate(${i * 64} 0)">${character(frame)}</g>`)
     .join("");
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="64" viewBox="0 0 ${width} 64">${body}</svg>`;
+  const svg = cleanSvg(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="64" viewBox="0 0 ${width} 64">${body}</svg>`,
+  );
   fs.writeFileSync(path.join(spritesDir, name), svg);
   return svg;
 }
@@ -194,13 +277,41 @@ const walkFrames = [
   { bob: 0, swing: -0.35, armSwing: -0.3 },
 ];
 
+const jumpFrames = [
+  { pose: "jump", bob: -2, swing: 0.7, armSwing: 0.5 },
+  { pose: "jump", bob: -3, swing: -0.5, armSwing: -0.5 },
+];
+
+const fallFrames = [
+  { pose: "fall", bob: -1, swing: 0.3, armSwing: 0.7 },
+  { pose: "fall", bob: 0, swing: -0.2, armSwing: -0.6 },
+];
+
+const flyFrames = [
+  { pose: "fly", bob: -1, swing: 0.6, armSwing: 0.7 },
+  { pose: "fly", bob: -2, swing: 0.2, armSwing: 0 },
+  { pose: "fly", bob: -1, swing: -0.4, armSwing: -0.6 },
+  { pose: "fly", bob: -2, swing: 0.1, armSwing: 0 },
+];
+
+const climbFrames = [
+  { pose: "climb", bob: 0, swing: 0.9, armSwing: 0.6 },
+  { pose: "climb", bob: -1, swing: -0.9, armSwing: -0.6 },
+];
+
 spriteSheet(idleFrames, "hero-idle.svg");
 spriteSheet(walkFrames, "hero-walk.svg");
+spriteSheet(jumpFrames, "hero-jump.svg");
+spriteSheet(fallFrames, "hero-fall.svg");
+spriteSheet(flyFrames, "hero-fly.svg");
+spriteSheet(climbFrames, "hero-climb.svg");
 
 /* ---------------------------------- world --------------------------------- */
 
 function svgDoc(width, height, body) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`;
+  return cleanSvg(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${body}</svg>`,
+  );
 }
 
 // Sun with a soft halo.
@@ -447,6 +558,448 @@ function svgDoc(width, height, body) {
     <circle cx="128" cy="34" r="2"/><circle cx="246" cy="30" r="2.2"/><circle cx="366" cy="32" r="1.8"/>
   </g>`;
   fs.writeFileSync(path.join(worldDir, "ground.svg"), svgDoc(W, H, s));
+}
+
+/* ---------------------------------- props --------------------------------- */
+
+// Hot-air balloon used while the character flies over the night hills.
+{
+  const s = `
+  <defs>
+    <linearGradient id="env" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#E98293"/>
+      <stop offset="0.55" stop-color="#C9586F"/>
+      <stop offset="1" stop-color="#A8445A"/>
+    </linearGradient>
+    <linearGradient id="envCream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7EA"/>
+      <stop offset="1" stop-color="#F2DFC2"/>
+    </linearGradient>
+    <linearGradient id="basket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B98A5E"/>
+      <stop offset="1" stop-color="#8A654A"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 6c30 0 48 24 48 54 0 28-14 46-30 64H42C26 106 12 88 12 60 12 30 30 6 60 6z" fill="url(#env)"/>
+  <path d="M60 6c10 0 18 24 18 54 0 26-6 46-12 64H54c-6-18-12-38-12-64C42 30 50 6 60 6z" fill="url(#envCream)" opacity="0.92"/>
+  <path d="M42 22c-8 10-12 24-12 38" fill="none" stroke="#FFF7EA" stroke-width="4" stroke-linecap="round" opacity="0.35"/>
+  <path d="M42 124l-8 18M78 124l8 18" stroke="#6B4B3A" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M28 142h64l-6 22c-1 4-5 7-9 7H43c-4 0-8-3-9-7z" fill="url(#basket)"/>
+  <path d="M30 148h60M32 158h56" stroke="#5B3E2E" stroke-width="2" opacity="0.55"/>
+  <path d="M60 6v122" stroke="#A8445A" stroke-width="1.4" opacity="0.35"/>
+  <path d="M26 34c10 8 58 8 68 0" fill="none" stroke="#FFF7EA" stroke-width="2" opacity="0.4"/>
+  <circle cx="60" cy="10" r="3" fill="#F2B544"/>
+  <path d="M60 10c6-6 12-6 18-2" fill="none" stroke="#C9586F" stroke-width="2" stroke-linecap="round"/>`;
+  fs.writeFileSync(path.join(worldDir, "balloon.svg"), svgDoc(120, 180, s));
+}
+
+// Treehouse scene for the Skills chapter.
+{
+  const s = `
+  <defs>
+    <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8A654A"/>
+      <stop offset="0.55" stop-color="#6B4B3A"/>
+      <stop offset="1" stop-color="#513729"/>
+    </linearGradient>
+    <linearGradient id="leafA" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#A9C7A9"/>
+      <stop offset="1" stop-color="#6E987B"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#8FB79A"/>
+      <stop offset="1" stop-color="#4F7C5D"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M142 640c6-70 2-130 10-186 8-58 26-94 44-126l18 12c-16 34-30 70-36 118-6 48-2 112-8 182z" fill="url(#trunk)"/>
+  <path d="M168 382c-30-16-52-8-78-26" fill="none" stroke="url(#trunk)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M186 346c26-18 54-18 84-38" fill="none" stroke="url(#trunk)" stroke-width="12" stroke-linecap="round"/>
+
+  <g fill="url(#leafA)">
+    <circle cx="96" cy="168" r="64"/>
+    <circle cx="188" cy="112" r="74"/>
+    <circle cx="248" cy="182" r="58"/>
+    <circle cx="158" cy="206" r="66"/>
+  </g>
+  <g fill="url(#leafB)" opacity="0.9">
+    <circle cx="122" cy="122" r="38"/>
+    <circle cx="204" cy="172" r="44"/>
+    <circle cx="74" cy="206" r="30"/>
+  </g>
+  <g fill="#C3DCC4" opacity="0.6">
+    <circle cx="94" cy="134" r="20"/>
+    <circle cx="174" cy="86" r="24"/>
+    <circle cx="236" cy="152" r="17"/>
+  </g>
+
+  <path d="M18 454c30-14 62-16 148-16h132c14 0 22 8 22 16s-8 14-22 14H166c-84 0-118-2-148-14z" fill="#6B4B3A"/>
+  <path d="M32 444c28-8 58-10 132-10h128c10 0 16 5 16 10" fill="none" stroke="#8A654A" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+  <g fill="#8FB79A">
+    <ellipse cx="230" cy="440" rx="26" ry="12"/>
+    <ellipse cx="62" cy="445" rx="20" ry="10"/>
+  </g>
+  <path d="M292 438c10-2 18-8 22-16" fill="none" stroke="#4F7C5D" stroke-width="4" stroke-linecap="round"/>
+
+  <g stroke="#8A654A" stroke-width="7" stroke-linecap="round">
+    <path d="M176 640V454"/>
+    <path d="M210 640V454"/>
+  </g>
+  <g stroke="#B98A5E" stroke-width="5" stroke-linecap="round">
+    <path d="M178 620h30M178 596h30M178 572h30M178 548h30M178 524h30M178 500h30M178 476h30"/>
+  </g>
+
+  <g fill="#F2B544">
+    <circle cx="58" cy="500" r="4"/>
+    <circle cx="76" cy="512" r="3"/>
+    <circle cx="274" cy="486" r="3.5"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="3" stroke-linecap="round" opacity="0.8">
+    <path d="M44 570v12M52 568v14M60 572v10"/>
+    <path d="M258 560v12M266 557v15M274 562v10"/>
+  </g>
+  <g fill="#C9586F" opacity="0.9">
+    <circle cx="48" cy="556" r="5"/>
+    <circle cx="268" cy="546" r="5"/>
+  </g>`;
+  fs.writeFileSync(path.join(worldDir, "tree-scene.svg"), svgDoc(320, 640, s));
+}
+
+// Cutaway studio for the Experience chapter.
+{
+  const s = `
+  <defs>
+    <linearGradient id="studioWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7EA"/>
+      <stop offset="1" stop-color="#F0DCBE"/>
+    </linearGradient>
+    <linearGradient id="studioRoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9825F"/>
+      <stop offset="1" stop-color="#C9586F"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M18 112 180 44l162 68z" fill="url(#studioRoof)"/>
+  <path d="M18 112h324" stroke="#2C2440" stroke-opacity="0.12" stroke-width="3"/>
+  <rect x="30" y="110" width="300" height="530" rx="8" fill="url(#studioWall)" stroke="#2C2440" stroke-opacity="0.14" stroke-width="3"/>
+  <rect x="48" y="128" width="264" height="494" rx="4" fill="#FBF0DD"/>
+
+  <g fill="#E2C9A4" stroke="#2C2440" stroke-opacity="0.08">
+    <rect x="30" y="462" width="300" height="14" rx="4"/>
+    <rect x="30" y="332" width="300" height="14" rx="4"/>
+    <rect x="30" y="232" width="300" height="14" rx="4"/>
+  </g>
+
+  <g>
+    <rect x="236" y="392" width="66" height="52" rx="6" fill="#463A63"/>
+    <rect x="242" y="398" width="54" height="34" rx="3" fill="#7BA889" opacity="0.8"/>
+    <rect x="222" y="444" width="94" height="10" rx="4" fill="#8A654A"/>
+    <rect x="252" y="154" width="36" height="58" rx="4" fill="#C9586F" opacity="0.85"/>
+    <rect x="258" y="164" width="24" height="16" rx="2" fill="#FFF7EA" opacity="0.85"/>
+    <rect x="258" y="186" width="24" height="4" rx="2" fill="#FFF7EA" opacity="0.6"/>
+    <rect x="258" y="194" width="16" height="4" rx="2" fill="#FFF7EA" opacity="0.6"/>
+  </g>
+
+  <g fill="#F2B544">
+    <rect x="64" y="262" width="58" height="44" rx="4" opacity="0.85"/>
+    <rect x="64" y="366" width="58" height="44" rx="4" opacity="0.75"/>
+    <rect x="64" y="492" width="58" height="44" rx="4" opacity="0.85"/>
+  </g>
+  <g fill="#463A63" opacity="0.6">
+    <rect x="70" y="270" width="46" height="4" rx="2"/>
+    <rect x="70" y="280" width="34" height="4" rx="2"/>
+    <rect x="70" y="374" width="46" height="4" rx="2"/>
+    <rect x="70" y="384" width="28" height="4" rx="2"/>
+    <rect x="70" y="500" width="46" height="4" rx="2"/>
+    <rect x="70" y="510" width="32" height="4" rx="2"/>
+  </g>
+
+  <g stroke="#B98A5E" stroke-width="7" stroke-linecap="round">
+    <path d="M94 640V236"/>
+    <path d="M126 640V236"/>
+  </g>
+  <g stroke="#8A654A" stroke-width="4" stroke-linecap="round">
+    <path d="M96 622h27M96 600h27M96 578h27M96 556h27M96 534h27M96 512h27M96 490h27M96 468h27M96 446h27M96 424h27M96 402h27M96 380h27M96 358h27M96 336h27M96 314h27M96 292h27M96 270h27M96 248h27"/>
+  </g>
+
+  <g>
+    <path d="M158 140v18" stroke="#2C2440" stroke-width="2.5"/>
+    <path d="M144 158h28l-5 14h-18z" fill="#F2B544"/>
+    <circle cx="158" cy="176" r="4" fill="#FFF7EA"/>
+  </g>
+
+  <g stroke="#2C2440" stroke-width="2" opacity="0.18" fill="none">
+    <path d="M180 200c14 4 28 4 42 0M180 300c14 4 28 4 42 0M180 430c14 4 28 4 42 0"/>
+  </g>
+
+  <path d="M30 640V110" stroke="#2C2440" stroke-opacity="0.18" stroke-width="3"/>
+  <path d="M330 640V110" stroke="#2C2440" stroke-opacity="0.18" stroke-width="3"/>
+  <g fill="#7BA889">
+    <circle cx="46" cy="98" r="14"/>
+    <circle cx="66" cy="88" r="12"/>
+    <circle cx="292" cy="92" r="16"/>
+    <circle cx="314" cy="104" r="11"/>
+  </g>`;
+  fs.writeFileSync(path.join(worldDir, "studio-scene.svg"), svgDoc(360, 680, s));
+}
+
+// Night hill for the Achievements chapter.
+{
+  const s = `
+  <defs>
+    <linearGradient id="nightHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7F9C86"/>
+      <stop offset="1" stop-color="#4F7C5D"/>
+    </linearGradient>
+    <linearGradient id="nightHillBack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9C7A9"/>
+      <stop offset="1" stop-color="#6E987B"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 300V216c52-34 104-38 154-16 42-46 104-62 158-28 52 32 96 30 148 8v120z" fill="url(#nightHillBack)" opacity="0.75"/>
+  <path d="M0 300V246c46-30 92-38 136-22 40-44 96-64 150-34 50 28 96 30 174 10v100z" fill="url(#nightHill)"/>
+  <path d="M6 292c52-62 102-92 154-86 48 6 82 40 122 46" fill="none" stroke="#F2DFC2" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity="0.75"/>
+  <g fill="#6E987B">
+    <circle cx="62" cy="232" r="22"/>
+    <circle cx="86" cy="222" r="16"/>
+    <rect x="72" y="244" width="8" height="26" rx="4" fill="#6B4B3A"/>
+    <circle cx="356" cy="240" r="20"/>
+    <circle cx="378" cy="230" r="14"/>
+    <rect x="366" y="250" width="8" height="24" rx="4" fill="#6B4B3A"/>
+  </g>
+  <g>
+    <rect x="238" y="150" width="5" height="76" rx="2.5" fill="#8A654A"/>
+    <path d="M202 226l40-72 40 72z" fill="#C9586F" opacity="0.9"/>
+    <path d="M242 154v72" stroke="#FFF7EA" stroke-width="3" opacity="0.55"/>
+    <circle cx="242" cy="142" r="5" fill="#F2B544"/>
+  </g>
+  <g fill="#F2B544" opacity="0.9">
+    <circle cx="140" cy="198" r="4"/>
+    <circle cx="182" cy="162" r="3"/>
+    <circle cx="302" cy="180" r="3.5"/>
+    <circle cx="332" cy="204" r="3"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="3" stroke-linecap="round" opacity="0.7">
+    <path d="M46 270v14M54 268v16M62 272v12"/>
+    <path d="M404 274v12M412 271v15M420 275v10"/>
+  </g>`;
+  fs.writeFileSync(path.join(worldDir, "hill-scene.svg"), svgDoc(460, 300, s));
+}
+
+// Final lookout cabin for the Contact chapter.
+{
+  const s = `
+  <defs>
+    <linearGradient id="lookWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF7EA"/>
+      <stop offset="1" stop-color="#F0DCBE"/>
+    </linearGradient>
+    <linearGradient id="lookRoof" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D9825F"/>
+      <stop offset="1" stop-color="#B0475C"/>
+    </linearGradient>
+    <linearGradient id="lookHill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#A9C7A9"/>
+      <stop offset="1" stop-color="#6E987B"/>
+    </linearGradient>
+  </defs>
+  <path d="M0 320V252c52-38 112-46 172-26 66-34 146-24 212 12 28 16 58 18 96 8v74z" fill="url(#lookHill)"/>
+  <g>
+    <rect x="238" y="158" width="118" height="92" rx="7" fill="url(#lookWall)" stroke="#2C2440" stroke-opacity="0.14" stroke-width="3"/>
+    <path d="M226 162l70-54 72 54z" fill="url(#lookRoof)"/>
+    <rect x="270" y="186" width="36" height="32" rx="3" fill="#F2B544"/>
+    <path d="M288 186v32M270 202h36" stroke="#2C2440" stroke-width="2" opacity="0.2"/>
+    <rect x="320" y="184" width="20" height="52" rx="8" fill="#2C2440"/>
+    <circle cx="334" cy="210" r="2.2" fill="#F2B544"/>
+    <path d="M292 158v-24" stroke="#2C2440" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M294 136c10-8 20-6 28 2l-30 8z" fill="#C9586F"/>
+  </g>
+  <g>
+    <rect x="118" y="236" width="14" height="48" rx="5" fill="#8A654A"/>
+    <rect x="104" y="220" width="42" height="26" rx="4" fill="#C9586F"/>
+    <path d="M110 226h30M110 234h20" stroke="#FFF7EA" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M96 268h58" stroke="#6B4B3A" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g stroke="#6B4B3A" stroke-width="5" stroke-linecap="round">
+    <path d="M36 284v-50M204 288v-38"/>
+    <path d="M20 258h184M192 266h52"/>
+  </g>
+  <g fill="#F2B544" opacity="0.9">
+    <circle cx="78" cy="240" r="5"/>
+    <circle cx="174" cy="246" r="4"/>
+    <circle cx="244" cy="132" r="4"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="3" stroke-linecap="round" opacity="0.75">
+    <path d="M52 290v14M60 287v17M68 292v12"/>
+    <path d="M366 278v14M374 275v17M382 280v12"/>
+  </g>
+  <circle cx="122" cy="94" r="20" fill="#F2B544" opacity="0.35"/>`;
+  fs.writeFileSync(path.join(worldDir, "lookout-scene.svg"), svgDoc(420, 320, s));
+}
+
+// Garden path for the Intro chapter.
+{
+  const s = `
+  <defs>
+    <linearGradient id="gardenHedge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BBE9F"/>
+      <stop offset="1" stop-color="#5F8A6E"/>
+    </linearGradient>
+    <linearGradient id="gardenTree" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#A9C7A9"/>
+      <stop offset="1" stop-color="#6E987B"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="#B7D0B2" opacity="0.72">
+    <circle cx="36" cy="154" r="34"/>
+    <circle cx="104" cy="146" r="44"/>
+    <circle cx="184" cy="150" r="38"/>
+    <circle cx="262" cy="144" r="46"/>
+    <circle cx="330" cy="152" r="34"/>
+  </g>
+
+  <g stroke="#FFF7EA" stroke-width="8" stroke-linecap="round">
+    <path d="M-2 152h364"/>
+    <path d="M-2 170h364"/>
+  </g>
+  <g fill="#FFF7EA" stroke="#2C2440" stroke-opacity="0.14" stroke-width="2">
+    <path d="M-4 146h11v52H-4zM36 146h11v52H36zM76 146h11v52H76zM116 146h11v52h-11zM156 146h11v52h-11zM196 146h11v52h-11zM236 146h11v52h-11zM276 146h11v52h-11zM316 146h11v52h-11zM356 146h11v52h-11z"/>
+    <path d="M-6 136l8-12 8 12zM34 136l8-12 8 12zM74 136l8-12 8 12zM114 136l8-12 8 12zM154 136l8-12 8 12zM194 136l8-12 8 12zM234 136l8-12 8 12zM274 136l8-12 8 12zM314 136l8-12 8 12zM354 136l8-12 8 12z"/>
+  </g>
+
+  <path d="M0 260v-54c18-16 42-20 66-12 18-18 48-22 70-6 20-14 46-12 62 6 24-16 56-14 74 6 24-12 52-8 68 10v50z" fill="url(#gardenHedge)"/>
+  <g fill="#4F7C5D" opacity="0.7">
+    <circle cx="22" cy="216" r="18"/>
+    <circle cx="92" cy="222" r="22"/>
+    <circle cx="166" cy="214" r="19"/>
+    <circle cx="238" cy="224" r="24"/>
+    <circle cx="310" cy="216" r="18"/>
+  </g>
+  <g fill="#C3DCC4" opacity="0.55">
+    <circle cx="52" cy="202" r="10"/>
+    <circle cx="132" cy="196" r="12"/>
+    <circle cx="206" cy="204" r="9"/>
+    <circle cx="282" cy="198" r="11"/>
+  </g>
+
+  <g>
+    <path d="M296 260c2-36 0-62 4-88 4-28 14-44 24-58l11 8c-9 16-17 32-19 56-3 24-2 56-4 82z" fill="#8A654A"/>
+    <g fill="url(#gardenTree)">
+      <circle cx="322" cy="92" r="34"/>
+      <circle cx="356" cy="112" r="26"/>
+      <circle cx="292" cy="116" r="25"/>
+    </g>
+    <g fill="#C3DCC4" opacity="0.55">
+      <circle cx="314" cy="80" r="12"/>
+      <circle cx="350" cy="102" r="9"/>
+      <circle cx="284" cy="108" r="8"/>
+    </g>
+  </g>
+
+  <g fill="#F2B544">
+    <circle cx="42" cy="234" r="5"/>
+    <circle cx="58" cy="228" r="3.5"/>
+    <circle cx="126" cy="236" r="4.5"/>
+    <circle cx="150" cy="230" r="3.5"/>
+    <circle cx="214" cy="234" r="5"/>
+    <circle cx="238" cy="228" r="3.5"/>
+  </g>
+  <g fill="#C9586F">
+    <circle cx="74" cy="238" r="4"/>
+    <circle cx="172" cy="232" r="4"/>
+    <circle cx="260" cy="236" r="4"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+    <path d="M42 240v9M126 242v8M214 240v9"/>
+  </g>
+
+  <g stroke="#2C2440" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round">
+    <path d="M72 78c8-12 18-12 24 0 6-12 16-12 24 0"/>
+  </g>
+  <circle cx="84" cy="76" r="3" fill="#C9586F" opacity="0.7"/>
+  <circle cx="108" cy="76" r="3" fill="#F2B544" opacity="0.8"/>`;
+  fs.writeFileSync(path.join(worldDir, "garden-scene.svg"), svgDoc(360, 260, s));
+}
+
+// Gallery alley for the Projects chapter.
+{
+  const s = `
+  <defs>
+    <linearGradient id="galleryStone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F3E4CB"/>
+      <stop offset="0.5" stop-color="#FFF7EA"/>
+      <stop offset="1" stop-color="#EBD6B4"/>
+    </linearGradient>
+    <linearGradient id="galleryArt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C9586F"/>
+      <stop offset="1" stop-color="#7B5AA6"/>
+    </linearGradient>
+  </defs>
+
+  <path d="M0 610V330A220 220 0 0 1 440 330V610" fill="none" stroke="url(#galleryStone)" stroke-width="28"/>
+  <path d="M22 610V332A198 198 0 0 1 418 332V610" fill="none" stroke="#2C2440" stroke-opacity="0.14" stroke-width="3"/>
+  <path d="M-12 610V330A232 232 0 0 1 220 98A232 232 0 0 1 452 330V610" fill="none" stroke="#2C2440" stroke-opacity="0.08" stroke-width="2"/>
+
+  <g fill="#FFF7EA" stroke="#2C2440" stroke-opacity="0.12" stroke-width="2">
+    <rect x="-6" y="300" width="34" height="310" rx="8"/>
+    <rect x="412" y="300" width="34" height="310" rx="8"/>
+  </g>
+  <g stroke="#2C2440" stroke-opacity="0.1" stroke-width="2">
+    <path d="M-2 350h26M-2 392h26M-2 434h26M-2 476h26M-2 518h26M-2 560h26"/>
+    <path d="M416 350h26M416 392h26M416 434h26M416 476h26M416 518h26M416 560h26"/>
+  </g>
+
+  <path d="M-2 214C96 262 344 262 442 214" fill="none" stroke="#2C2440" stroke-opacity="0.24" stroke-width="2.5"/>
+  <g fill="#F2B544">
+    <circle cx="58" cy="238" r="7"/>
+    <circle cx="146" cy="250" r="7"/>
+    <circle cx="234" cy="252" r="7"/>
+    <circle cx="322" cy="248" r="7"/>
+    <circle cx="404" cy="232" r="7"/>
+  </g>
+  <g fill="#FFF7EA" opacity="0.75">
+    <circle cx="56" cy="235" r="2.4"/>
+    <circle cx="144" cy="247" r="2.4"/>
+    <circle cx="232" cy="249" r="2.4"/>
+    <circle cx="320" cy="245" r="2.4"/>
+    <circle cx="402" cy="229" r="2.4"/>
+  </g>
+
+  <g>
+    <path d="M116 250v42M296 250v42" stroke="#2C2440" stroke-opacity="0.28" stroke-width="2"/>
+    <rect x="58" y="292" width="116" height="132" rx="5" fill="#FFF7EA" stroke="#2C2440" stroke-opacity="0.2" stroke-width="4"/>
+    <rect x="70" y="304" width="92" height="108" rx="2" fill="url(#galleryArt)" opacity="0.72"/>
+    <circle cx="104" cy="338" r="18" fill="#F2B544" opacity="0.9"/>
+    <path d="M70 396l30-30 26 24 20-14 16 20v12H70z" fill="#6E987B" opacity="0.9"/>
+    <path d="M96 292v-16M176 292v-16" stroke="#2C2440" stroke-opacity="0.2" stroke-width="2"/>
+  </g>
+  <g>
+    <rect x="272" y="310" width="98" height="112" rx="5" fill="#FFF7EA" stroke="#2C2440" stroke-opacity="0.2" stroke-width="4"/>
+    <rect x="282" y="320" width="78" height="92" rx="2" fill="#7BA889" opacity="0.55"/>
+    <path d="M286 384c18-22 30-24 44-8 10-12 20-12 30 0v36h-74z" fill="#2C2440" opacity="0.5"/>
+    <circle cx="344" cy="338" r="10" fill="#FFF7EA" opacity="0.8"/>
+  </g>
+
+  <g>
+    <rect x="44" y="498" width="122" height="12" rx="5" fill="#8A654A"/>
+    <path d="M54 510v52M156 510v52M54 534h102" stroke="#6B4B3A" stroke-width="7" stroke-linecap="round"/>
+    <path d="M66 498v-24M144 498v-24" stroke="#6B4B3A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M330 560v-52" stroke="#6B4B3A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M330 520c-22-16-38-6-38 6 10 10 26 10 38 2M330 530c18-18 36-10 38 2-8 12-24 14-38 6" fill="#6E987B"/>
+    <path d="M310 560h42l-6 34h-30z" fill="#C9586F"/>
+  </g>
+
+  <g fill="#F2B544" opacity="0.85">
+    <circle cx="220" cy="570" r="4"/>
+    <circle cx="240" cy="562" r="3"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="2.5" stroke-linecap="round" opacity="0.7">
+    <path d="M206 610v-28M214 610v-36M222 610v-26"/>
+  </g>`;
+  fs.writeFileSync(path.join(worldDir, "gallery-scene.svg"), svgDoc(440, 620, s));
 }
 
 /* ---------------------------------- icon ---------------------------------- */

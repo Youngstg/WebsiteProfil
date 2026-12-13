@@ -552,7 +552,7 @@ html[data-mode="game"] .skip-classic {
 }
 
 .level-finish {
-  width: 180vw;
+  width: 150vw;
 }
 
 .quest-ground-track {
@@ -572,12 +572,13 @@ html[data-mode="game"] .skip-classic {
 .quest-character {
   --char-size: clamp(132px, 24vh, 232px);
   position: absolute;
-  left: 24vw;
+  left: 18vw;
   bottom: 16vh;
-  z-index: 15;
+  z-index: 42;
   width: var(--char-size);
   height: var(--char-size);
   pointer-events: none;
+  will-change: left, bottom;
 }
 
 .quest-character__window {
@@ -592,24 +593,51 @@ html[data-mode="game"] .skip-classic {
 }
 
 .quest-character__img {
+  display: block;
   height: var(--char-size);
   width: calc(var(--char-size) * 4);
   max-width: none;
   animation: sprite-idle 2.4s steps(4) infinite;
 }
 
-.quest-character__img--walk {
+.quest-character .quest-character__img {
   display: none;
+  animation: none;
+}
+
+.quest-character[data-pose="idle"] .quest-character__img--idle {
+  display: block;
+  animation: sprite-idle 2.4s steps(4) infinite;
+}
+
+.quest-character[data-pose="walk"] .quest-character__img--walk {
+  display: block;
   width: calc(var(--char-size) * 6);
   animation: sprite-walk 0.72s steps(6) infinite;
 }
 
-.quest-character[data-walking="true"] .quest-character__img--idle {
-  display: none;
+.quest-character[data-pose="jump"] .quest-character__img--jump {
+  display: block;
+  width: calc(var(--char-size) * 2);
+  animation: sprite-jump 0.44s steps(2) infinite;
 }
 
-.quest-character[data-walking="true"] .quest-character__img--walk {
+.quest-character[data-pose="fall"] .quest-character__img--fall {
   display: block;
+  width: calc(var(--char-size) * 2);
+  animation: sprite-fall 0.5s steps(2) infinite;
+}
+
+.quest-character[data-pose="fly"] .quest-character__img--fly {
+  display: block;
+  width: calc(var(--char-size) * 4);
+  animation: sprite-fly 0.86s steps(4) infinite;
+}
+
+.quest-character[data-pose="climb"] .quest-character__img--climb {
+  display: block;
+  width: calc(var(--char-size) * 2);
+  animation: sprite-climb 0.52s steps(2) infinite;
 }
 
 .quest-character__tag {
@@ -645,6 +673,42 @@ html[data-mode="game"] .skip-classic {
   }
   to {
     transform: translateX(calc(var(--char-size) * -6));
+  }
+}
+
+@keyframes sprite-jump {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--char-size) * -2));
+  }
+}
+
+@keyframes sprite-fall {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--char-size) * -2));
+  }
+}
+
+@keyframes sprite-fly {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--char-size) * -4));
+  }
+}
+
+@keyframes sprite-climb {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(var(--char-size) * -2));
   }
 }
 
@@ -1156,7 +1220,7 @@ html[data-mode="game"] .skip-classic {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: 31vw;
+  width: 28vw;
   flex: 0 0 auto;
   border: 1px solid rgba(44, 36, 64, 0.12);
   border-radius: 26px;
@@ -2062,24 +2126,717 @@ html[data-mode="game"] .skip-classic {
   border: 0;
 }
 
+.quest-air {
+  position: absolute;
+  inset: 0;
+  z-index: 19;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+
+.quest-air span {
+  position: absolute;
+  left: 0;
+  width: clamp(90px, 12vw, 220px);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 247, 234, 0),
+    rgba(255, 247, 234, 0.68)
+  );
+  opacity: 0;
+}
+
+.quest-air span:nth-child(1) {
+  top: 23%;
+  animation-delay: -0.1s;
+}
+
+.quest-air span:nth-child(2) {
+  top: 36%;
+  width: clamp(120px, 16vw, 280px);
+  animation-delay: -0.55s;
+}
+
+.quest-air span:nth-child(3) {
+  top: 48%;
+  animation-delay: -0.9s;
+}
+
+.quest-air span:nth-child(4) {
+  top: 61%;
+  width: clamp(110px, 14vw, 250px);
+  animation-delay: -0.35s;
+}
+
+.quest-air span:nth-child(5) {
+  top: 31%;
+  animation-delay: -0.75s;
+}
+
+.quest-air span:nth-child(6) {
+  top: 70%;
+  animation-delay: -0.2s;
+}
+
+.quest-pin[data-pose="fly"] .quest-air {
+  opacity: 0.85;
+}
+
+.quest-pin[data-pose="fly"] .quest-air span {
+  animation: air-streak 1.1s linear infinite;
+}
+
+.quest-pin[data-pose="fall"] .quest-air {
+  opacity: 0.45;
+}
+
+.quest-pin[data-pose="fall"] .quest-air span {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 247, 234, 0),
+    rgba(255, 247, 234, 0.45)
+  );
+  animation: air-streak 0.7s linear infinite;
+}
+
+@keyframes air-streak {
+  0% {
+    transform: translateX(112vw);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-18vw);
+    opacity: 0;
+  }
+}
+
+/* ----------------------------- journey scenes ----------------------------- */
+
+.level-scene {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: left bottom;
+  opacity: 0.96;
+}
+
+.level-scene--skills {
+  bottom: 3vh;
+  height: 94vh;
+  background-image: url("/world/tree-scene.svg");
+  background-size: auto 100%;
+  background-position-x: -12vw;
+}
+
+.level-scene--intro {
+  bottom: 2vh;
+  height: 44vh;
+  background-image: url("/world/garden-scene.svg");
+  background-size: auto 100%;
+  background-position-x: -4vw;
+}
+
+.level-scene--projects {
+  bottom: 2vh;
+  height: 84vh;
+  background-image: url("/world/gallery-scene.svg");
+  background-size: auto 100%;
+  background-position-x: -8vw;
+  opacity: 0.55;
+}
+
+.level-scene--experience {
+  bottom: 3vh;
+  height: 94vh;
+  background-image: url("/world/studio-scene.svg");
+  background-size: auto 100%;
+  background-position-x: -14vw;
+}
+
+.level-scene--achievements {
+  bottom: 0;
+  height: 38vh;
+  background-image: url("/world/hill-scene.svg");
+  background-size: auto 100%;
+}
+
+.level-scene--finish {
+  bottom: 0;
+  height: 46vh;
+  background-image: url("/world/lookout-scene.svg");
+  background-size: auto 100%;
+  background-position-x: -8vw;
+}
+
+.level-achievements::after,
+.level-finish::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(24, 20, 46, 0.34),
+    rgba(24, 20, 46, 0.08) 58%,
+    rgba(24, 20, 46, 0) 100%
+  );
+}
+
+.level-balloons {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.level-balloon {
+  position: absolute;
+  width: clamp(70px, 8vw, 118px);
+  height: auto;
+  opacity: 0.94;
+  filter: drop-shadow(0 18px 20px rgba(24, 17, 40, 0.24));
+  animation: balloon-bob 7s ease-in-out infinite alternate;
+}
+
+.level-balloon--a {
+  left: 56vw;
+  bottom: 43vh;
+  animation-delay: -2s;
+}
+
+.level-balloon--b {
+  left: 99vw;
+  bottom: 52vh;
+  width: clamp(56px, 6.2vw, 94px);
+  animation-delay: -4.4s;
+}
+
+.level-balloon--c {
+  left: 143vw;
+  bottom: 39vh;
+  width: clamp(82px, 9vw, 132px);
+  animation-delay: -1.2s;
+}
+
+@keyframes balloon-bob {
+  from {
+    transform: translateY(0) rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(-2.4vh) rotate(1.6deg);
+  }
+}
+
+.level-scene-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--magenta);
+  font-family: var(--font-inter), ui-sans-serif, sans-serif;
+  font-size: 8.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.level-scene-label span {
+  color: rgba(44, 36, 64, 0.28);
+}
+
+.level-next {
+  position: absolute;
+  right: 4vw;
+  bottom: 27vh;
+  z-index: 46;
+  display: flex;
+  max-width: 17vw;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid rgba(255, 247, 234, 0.16);
+  border-radius: 18px;
+  background: rgba(38, 30, 58, 0.86);
+  padding: 12px 15px 13px;
+  color: var(--cream);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(8px);
+}
+
+.level-next__kicker {
+  color: var(--yellow);
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.level-next strong {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: clamp(15px, 1.35vw, 20px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.level-next em {
+  color: rgba(255, 247, 234, 0.68);
+  font-size: 9.5px;
+  font-style: normal;
+  line-height: 1.5;
+}
+
+.level-next::after {
+  content: "→";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: -13px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 6px 14px rgba(24, 17, 40, 0.28);
+}
+
+.level-next--up::after {
+  content: "↑";
+}
+
+.level-next--down::after {
+  content: "↓";
+}
+
+/* ----------------------------- chapter layouts ---------------------------- */
+
+.level-intro .level-content {
+  padding-top: 9vh;
+}
+
+.level-intro .intro-sign {
+  left: 35vw;
+  top: 9vh;
+  width: min(54vw, 880px);
+}
+
+.level-intro .intro-side {
+  left: 108vw;
+  bottom: 19vh;
+}
+
+.level-skills .level-content {
+  padding-left: 28vw;
+}
+
+.level-experience .level-content {
+  padding-left: 24vw;
+}
+
+.skills-track {
+  align-items: flex-start;
+  gap: 1.4vw;
+  position: relative;
+}
+
+.skills-track::before {
+  content: "";
+  position: absolute;
+  left: -2vw;
+  right: 1vw;
+  top: 1.4vh;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(44, 36, 64, 0) 0%,
+    rgba(44, 36, 64, 0.28) 6%,
+    rgba(44, 36, 64, 0.28) 94%,
+    rgba(44, 36, 64, 0) 100%
+  );
+}
+
+.skill-board {
+  position: relative;
+  width: 29vw;
+  flex: 0 0 auto;
+  overflow: visible;
+}
+
+.skill-board:nth-child(1) {
+  margin-top: 11vh;
+}
+
+.skill-board:nth-child(2) {
+  margin-top: 3vh;
+}
+
+.skill-board:nth-child(3) {
+  margin-top: 17vh;
+}
+
+.skill-board:nth-child(4) {
+  margin-top: 6vh;
+}
+
+.skill-board:nth-child(5) {
+  margin-top: 14vh;
+}
+
+.skill-board::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -12px;
+  width: 24px;
+  height: 12px;
+  transform: translateX(-50%);
+  border: 2px solid rgba(44, 36, 64, 0.24);
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+}
+
+.skill-board::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -19px;
+  width: 1px;
+  height: 8px;
+  background: rgba(44, 36, 64, 0.3);
+}
+
+.exp-board {
+  position: relative;
+  width: 30vw;
+  margin-top: 3vh;
+}
+
+.exp-board:nth-child(2n) {
+  margin-top: 12vh;
+}
+
+.exp-board:nth-child(3n) {
+  margin-top: 6vh;
+}
+
+.exp-board::before {
+  counter-increment: exp-floor;
+  content: "Floor 0" counter(exp-floor);
+  position: absolute;
+  left: 14px;
+  top: -25px;
+  border-radius: 999px;
+  background: rgba(38, 30, 58, 0.86);
+  color: var(--yellow);
+  padding: 3px 9px 4px;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.exp-board::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  top: calc(100% + 2px);
+  width: 2px;
+  height: 7vh;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(44, 36, 64, 0.24),
+    rgba(44, 36, 64, 0.02)
+  );
+}
+
+.experience-track {
+  counter-reset: exp-floor;
+  align-items: flex-start;
+}
+
+.level-header--offset {
+  margin-left: 2vw;
+}
+
+.edu-board {
+  position: relative;
+  width: 29vw;
+  margin-top: 14vh;
+}
+
+.edu-board::before {
+  content: "The rooftop";
+  position: absolute;
+  left: 14px;
+  top: -25px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  padding: 3px 9px 4px;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.projects-track {
+  align-items: flex-start;
+  padding-top: 8vh;
+  position: relative;
+}
+
+.projects-intro {
+  width: 22vw;
+  justify-content: flex-start;
+  padding-top: 7vh;
+}
+
+.preview-row {
+  align-items: flex-start;
+  padding-left: 3vw;
+}
+
+.preview-card:nth-child(1) {
+  margin-top: 3vh;
+}
+
+.preview-card:nth-child(2) {
+  margin-top: 11vh;
+}
+
+.preview-card:nth-child(3) {
+  margin-top: 6vh;
+}
+
+.preview-card:nth-child(4) {
+  margin-top: 12vh;
+}
+
+.preview-card:nth-child(5) {
+  margin-top: 2vh;
+}
+
+.preview-card:nth-child(6) {
+  margin-top: 8vh;
+}
+
+.preview-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -28px;
+  width: 1px;
+  height: 28px;
+  background: rgba(44, 36, 64, 0.3);
+}
+
+.preview-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -33px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--yellow);
+  box-shadow: 0 0 0 2px rgba(44, 36, 64, 0.16);
+}
+
+.projects-gate {
+  padding-top: 8vh;
+}
+
+.achievement-row {
+  align-items: flex-start;
+  padding-top: 8vh;
+  padding-left: 24vw;
+}
+
+.achievement-card {
+  position: relative;
+  width: 24vw;
+  margin-top: 4vh;
+}
+
+.achievement-card:nth-child(2n) {
+  margin-top: 14vh;
+}
+
+.achievement-card:nth-child(3n) {
+  margin-top: 8vh;
+}
+
+.achievement-card::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  width: 1px;
+  height: 31px;
+  background: linear-gradient(
+    180deg,
+    rgba(44, 36, 64, 0.05),
+    rgba(44, 36, 64, 0.36)
+  );
+}
+
+.achievement-card::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -36px;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(242, 181, 68, 0.18);
+}
+
+.finish-track {
+  align-items: flex-start;
+  padding-top: 5vh;
+  padding-left: 26vw;
+}
+
+.finish-castle {
+  width: 35vw;
+  margin-top: 8vh;
+}
+
+.finish-terminal {
+  width: 32vw;
+  margin-top: 17vh;
+}
+
+.finish-side {
+  width: 19vw;
+  margin-top: 3vh;
+}
+
+.finish-end {
+  width: 19vw;
+  margin-top: 18vh;
+}
+
+.castle-art {
+  height: 21vh;
+}
+
+/* ------------------------------- altimeter -------------------------------- */
+
+.quest-altimeter {
+  position: absolute;
+  right: 1.4vw;
+  top: 23vh;
+  z-index: 45;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 247, 234, 0.14);
+  border-radius: 999px;
+  background: rgba(38, 30, 58, 0.42);
+  padding: 9px 5px 8px;
+  color: var(--cream);
+  pointer-events: none;
+  opacity: 0.9;
+  backdrop-filter: blur(6px);
+}
+
+.quest-altimeter__label {
+  font-size: 7px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.18em;
+}
+
+.quest-altimeter__track {
+  position: relative;
+  width: 3px;
+  height: 30vh;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 247, 234, 0.14),
+    rgba(255, 247, 234, 0.46)
+  );
+}
+
+.quest-altimeter__dot {
+  position: absolute;
+  left: 50%;
+  bottom: var(--altitude, 25%);
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, 50%);
+  border: 2px solid rgba(38, 30, 58, 0.4);
+  border-radius: 50%;
+  background: var(--yellow);
+  box-shadow: 0 0 0 4px rgba(242, 181, 68, 0.18);
+  transition: bottom 140ms linear;
+}
+
+.quest-altimeter__value {
+  display: flex;
+  align-items: baseline;
+  gap: 1px;
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.quest-altimeter__value em {
+  font-family: var(--font-inter), ui-sans-serif, sans-serif;
+  font-size: 7px;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.65;
+}
+
 /* -------------------------------- responsive ------------------------------ */
 
 @media (max-width: 1100px) {
   .skill-board {
-    width: 34vw;
+    width: 30vw;
   }
 
   .preview-card {
-    width: 33vw;
+    width: 28vw;
   }
 
   .exp-board,
   .edu-board {
-    width: 36vw;
+    width: 30vw;
+  }
+
+  .level-experience .level-content {
+    padding-left: 22vw;
   }
 
   .achievement-card {
-    width: 27vw;
+    width: 26vw;
   }
 }
 
@@ -2394,6 +3151,7 @@ html[data-mode="game"] .skip-classic {
     grid-template-columns: repeat(2, 46vw);
     gap: 2vw;
     align-items: start;
+    padding-left: 0;
   }
 
   .preview-card {
@@ -2610,6 +3368,136 @@ html[data-mode="game"] .skip-classic {
   .boot-sub {
     font-size: 9.5px;
     letter-spacing: 0.12em;
+  }
+}
+
+@media (max-width: 767px) {
+  .level-scene {
+    opacity: 0.4;
+  }
+
+  .level-scene--skills {
+    height: 74vh;
+    background-position-x: -18vw;
+  }
+
+  .level-scene--intro {
+    height: 30vh;
+    background-position-x: -10vw;
+  }
+
+  .level-scene--projects {
+    height: 56vh;
+    background-position-x: -16vw;
+    opacity: 0.3;
+  }
+
+  .level-scene--experience {
+    height: 76vh;
+    background-position-x: -20vw;
+  }
+
+  .level-scene--achievements {
+    height: 28vh;
+  }
+
+  .level-scene--finish {
+    height: 34vh;
+  }
+
+  .level-balloons,
+  .level-next,
+  .quest-altimeter,
+  .skills-track::before,
+  .skill-board::before,
+  .skill-board::after,
+  .exp-board::before,
+  .exp-board::after,
+  .edu-board::before,
+  .preview-card::before,
+  .preview-card::after,
+  .achievement-card::before,
+  .achievement-card::after {
+    display: none;
+  }
+
+  .level-scene-label {
+    gap: 4px;
+    font-size: 7px;
+  }
+
+  .level-intro .level-content {
+    padding-top: 8.5vh;
+  }
+
+  .level-intro .intro-sign {
+    left: 4vw;
+    top: 12vh;
+    width: 86vw;
+    padding: 18px;
+  }
+
+  .level-intro .intro-side {
+    left: 122vw;
+    bottom: 20vh;
+  }
+
+  .level-skills .level-content,
+  .level-experience .level-content {
+    padding-left: 4vw;
+  }
+
+  .level-header--offset {
+    margin-left: 0;
+  }
+
+  .skill-board:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .exp-board:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .experience-track {
+    padding-top: 0;
+  }
+
+  .projects-track {
+    padding-top: 0;
+  }
+
+  .projects-intro {
+    padding-top: 0;
+  }
+
+  .preview-card:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .achievement-row {
+    padding-top: 0;
+    padding-left: 0;
+  }
+
+  .achievement-card:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .finish-track {
+    padding-top: 0;
+    padding-left: 0;
+  }
+
+  .finish-castle,
+  .finish-terminal,
+  .finish-side,
+  .finish-end {
+    margin-top: 0;
+  }
+
+  .castle-art {
+    height: 18vh;
   }
 }
 

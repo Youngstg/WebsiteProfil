@@ -58,6 +58,10 @@ function check(name, ok, detail = "") {
     .replace(/\s+/g, " ")
     .trim();
   check("ArrowRight advances to Skills", /SKILLS/i.test(active), active);
+  const pose = await page
+    .locator(".quest-character")
+    .getAttribute("data-pose");
+  check("Skills chapter starts with a climb", pose === "climb", pose ?? "missing");
   await context.close();
 }
 

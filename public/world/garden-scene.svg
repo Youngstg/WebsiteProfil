@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="260" viewBox="0 0 360 260">
+  <defs>
+    <linearGradient id="gardenHedge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9BBE9F"/>
+      <stop offset="1" stop-color="#5F8A6E"/>
+    </linearGradient>
+    <linearGradient id="gardenTree" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#A9C7A9"/>
+      <stop offset="1" stop-color="#6E987B"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="#B7D0B2" opacity="0.72">
+    <circle cx="36" cy="154" r="34"/>
+    <circle cx="104" cy="146" r="44"/>
+    <circle cx="184" cy="150" r="38"/>
+    <circle cx="262" cy="144" r="46"/>
+    <circle cx="330" cy="152" r="34"/>
+  </g>
+
+  <g stroke="#FFF7EA" stroke-width="8" stroke-linecap="round">
+    <path d="M-2 152h364"/>
+    <path d="M-2 170h364"/>
+  </g>
+  <g fill="#FFF7EA" stroke="#2C2440" stroke-opacity="0.14" stroke-width="2">
+    <path d="M-4 146h11v52H-4zM36 146h11v52H36zM76 146h11v52H76zM116 146h11v52h-11zM156 146h11v52h-11zM196 146h11v52h-11zM236 146h11v52h-11zM276 146h11v52h-11zM316 146h11v52h-11zM356 146h11v52h-11z"/>
+    <path d="M-6 136l8-12 8 12zM34 136l8-12 8 12zM74 136l8-12 8 12zM114 136l8-12 8 12zM154 136l8-12 8 12zM194 136l8-12 8 12zM234 136l8-12 8 12zM274 136l8-12 8 12zM314 136l8-12 8 12zM354 136l8-12 8 12z"/>
+  </g>
+
+  <path d="M0 260v-54c18-16 42-20 66-12 18-18 48-22 70-6 20-14 46-12 62 6 24-16 56-14 74 6 24-12 52-8 68 10v50z" fill="url(#gardenHedge)"/>
+  <g fill="#4F7C5D" opacity="0.7">
+    <circle cx="22" cy="216" r="18"/>
+    <circle cx="92" cy="222" r="22"/>
+    <circle cx="166" cy="214" r="19"/>
+    <circle cx="238" cy="224" r="24"/>
+    <circle cx="310" cy="216" r="18"/>
+  </g>
+  <g fill="#C3DCC4" opacity="0.55">
+    <circle cx="52" cy="202" r="10"/>
+    <circle cx="132" cy="196" r="12"/>
+    <circle cx="206" cy="204" r="9"/>
+    <circle cx="282" cy="198" r="11"/>
+  </g>
+
+  <g>
+    <path d="M296 260c2-36 0-62 4-88 4-28 14-44 24-58l11 8c-9 16-17 32-19 56-3 24-2 56-4 82z" fill="#8A654A"/>
+    <g fill="url(#gardenTree)">
+      <circle cx="322" cy="92" r="34"/>
+      <circle cx="356" cy="112" r="26"/>
+      <circle cx="292" cy="116" r="25"/>
+    </g>
+    <g fill="#C3DCC4" opacity="0.55">
+      <circle cx="314" cy="80" r="12"/>
+      <circle cx="350" cy="102" r="9"/>
+      <circle cx="284" cy="108" r="8"/>
+    </g>
+  </g>
+
+  <g fill="#F2B544">
+    <circle cx="42" cy="234" r="5"/>
+    <circle cx="58" cy="228" r="3.5"/>
+    <circle cx="126" cy="236" r="4.5"/>
+    <circle cx="150" cy="230" r="3.5"/>
+    <circle cx="214" cy="234" r="5"/>
+    <circle cx="238" cy="228" r="3.5"/>
+  </g>
+  <g fill="#C9586F">
+    <circle cx="74" cy="238" r="4"/>
+    <circle cx="172" cy="232" r="4"/>
+    <circle cx="260" cy="236" r="4"/>
+  </g>
+  <g stroke="#4F7C5D" stroke-width="2.5" stroke-linecap="round" opacity="0.8">
+    <path d="M42 240v9M126 242v8M214 240v9"/>
+  </g>
+
+  <g stroke="#2C2440" stroke-width="2" fill="none" opacity="0.45" stroke-linecap="round">
+    <path d="M72 78c8-12 18-12 24 0 6-12 16-12 24 0"/>
+  </g>
+  <circle cx="84" cy="76" r="3" fill="#C9586F" opacity="0.7"/>
+  <circle cx="108" cy="76" r="3" fill="#F2B544" opacity="0.8"/></svg>

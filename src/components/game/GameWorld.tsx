@@ -5,7 +5,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { Profile, Project } from "@/data/schema";
-import { questLevels, type QuestLevelId } from "@/lib/levels";
+import {
+  levelJourneys,
+  questLevels,
+  sampleJourney,
+  type QuestLevelId,
+} from "@/lib/levels";
 import { QuestHUD } from "@/components/game/QuestHUD";
 import {
   AchievementsLevel,
@@ -93,8 +98,9 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
   const characterRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
   const activeIndexRef = useRef(0);
-  const lastXRef = useRef(0);
-  const walkTimerRef = useRef<number | undefined>(undefined);
+  const lastJourneyXRef = useRef(18);
+  const altimeterRef = useRef<HTMLDivElement>(null);
+  const altimeterValueRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
@@ -143,6 +149,10 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
     gsap.registerPlugin(ScrollTrigger);
     ScrollTrigger.config({ ignoreMobileResize: true });
 
+    const stageEl: HTMLDivElement = stage;
+    const pinEl: HTMLDivElement = pin;
+    const worldEl: HTMLDivElement = world;
+
     const trigger = ScrollTrigger.create({
       trigger: stage,
       start: "top top",
@@ -155,92 +165,117 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
         x: () => -Math.max(1, world.scrollWidth - window.innerWidth),
         ease: "none",
       }),
-      onUpdate: (self) => {
-        const progress = self.progress;
-        const viewport = window.innerWidth;
-        const distance = Math.max(1, world.scrollWidth - viewport);
-        const x = progress * distance;
-        const palette = skyPalette(progress);
+      onUpdate: (self) => applyProgress(self.progress),
+    });
 
-        pin.style.setProperty("--sky-a", palette[0]);
-        pin.style.setProperty("--sky-b", palette[1]);
-        pin.style.setProperty("--sky-c", palette[2]);
-        stage.style.setProperty("--quest-progress", progress.toFixed(4));
+    function applyProgress(progress: number) {
+      const viewport = window.innerWidth;
+      const distance = Math.max(1, worldEl.scrollWidth - viewport);
+      const x = progress * distance;
+      const palette = skyPalette(progress);
 
-        const night = smoothstep(0.48, 0.82, progress);
-        if (starsRef.current) {
-          starsRef.current.style.opacity = (night * 0.92).toFixed(3);
-        }
-        if (sunRef.current) {
-          sunRef.current.style.opacity = (
-            1 - smoothstep(0.2, 0.62, progress)
-          ).toFixed(3);
-          sunRef.current.style.transform = `translate(-${(progress * 42).toFixed(
-            2,
-          )}vw, ${(progress * 16).toFixed(2)}vh)`;
-        }
-        if (moonRef.current) {
-          moonRef.current.style.opacity = smoothstep(0.42, 0.7, progress).toFixed(
-            3,
-          );
-          moonRef.current.style.transform = `translateY(${(
-            (1 - progress) * 24
-          ).toFixed(2)}vh)`;
-        }
-        if (cloudsRef.current) {
-          cloudsRef.current.style.backgroundPositionX = `${-x * 0.07}px`;
-          cloudsRef.current.style.opacity = (
-            0.88 - night * 0.5
-          ).toFixed(3);
-        }
-        if (farRef.current) {
-          farRef.current.style.backgroundPositionX = `${-x * 0.16}px`;
-        }
-        if (nearRef.current) {
-          nearRef.current.style.backgroundPositionX = `${-x * 0.34}px`;
-        }
-        if (groundRef.current) {
-          groundRef.current.style.backgroundPositionX = `${-x}px`;
-        }
+      pinEl.style.setProperty("--sky-a", palette[0]);
+      pinEl.style.setProperty("--sky-b", palette[1]);
+      pinEl.style.setProperty("--sky-c", palette[2]);
+      stageEl.style.setProperty("--quest-progress", progress.toFixed(4));
+
+      const night = smoothstep(0.48, 0.82, progress);
+      if (starsRef.current) {
+        starsRef.current.style.opacity = (night * 0.92).toFixed(3);
+      }
+      if (sunRef.current) {
+        sunRef.current.style.opacity = (
+          1 - smoothstep(0.2, 0.62, progress)
+        ).toFixed(3);
+        sunRef.current.style.transform = `translate(-${(progress * 42).toFixed(
+          2,
+        )}vw, ${(progress * 16).toFixed(2)}vh)`;
+      }
+      if (moonRef.current) {
+        moonRef.current.style.opacity = smoothstep(0.42, 0.7, progress).toFixed(
+          3,
+        );
+        moonRef.current.style.transform = `translateY(${(
+          (1 - progress) * 24
+        ).toFixed(2)}vh)`;
+      }
+      if (cloudsRef.current) {
+        cloudsRef.current.style.backgroundPositionX = `${-x * 0.07}px`;
+        cloudsRef.current.style.opacity = (0.88 - night * 0.5).toFixed(3);
+      }
+      if (farRef.current) {
+        farRef.current.style.backgroundPositionX = `${-x * 0.16}px`;
+      }
+      if (nearRef.current) {
+        nearRef.current.style.backgroundPositionX = `${-x * 0.34}px`;
+      }
+      if (groundRef.current) {
+        groundRef.current.style.backgroundPositionX = `${-x}px`;
+      }
+
+      const levels = Array.from(
+        worldEl.querySelectorAll<HTMLElement>(".quest-level"),
+      );
+      const anchor = x + viewport * 0.18;
+      let index = 0;
+      levels.forEach((level, levelIndex) => {
+        if (level.offsetLeft <= anchor) index = levelIndex;
+      });
+      const level = levels[index];
+      if (level) {
+        const nextLevel = levels[index + 1];
+        const startX =
+          index === 0 ? 0 : level.offsetLeft - viewport * 0.18;
+        const endX = nextLevel
+          ? nextLevel.offsetLeft - viewport * 0.18
+          : distance;
+        const local = clamp((x - startX) / Math.max(1, endX - startX));
+        const id = level.dataset.level as QuestLevelId;
+        const journey = sampleJourney(levelJourneys[id], local);
 
         if (characterRef.current) {
-          if (x > lastXRef.current + 0.5) {
+          characterRef.current.style.left = `${(
+            x +
+            (journey.x / 100) * viewport
+          ).toFixed(2)}px`;
+          characterRef.current.style.bottom = `${journey.y}vh`;
+          characterRef.current.dataset.pose = journey.pose;
+
+          const delta = journey.x - lastJourneyXRef.current;
+          if (journey.pose === "climb" || journey.pose === "fly") {
             characterRef.current.dataset.facing = "right";
-          } else if (x < lastXRef.current - 0.5) {
+          } else if (delta > 0.03) {
+            characterRef.current.dataset.facing = "right";
+          } else if (delta < -0.03) {
             characterRef.current.dataset.facing = "left";
           }
-          characterRef.current.dataset.walking = "true";
-          window.clearTimeout(walkTimerRef.current);
-          walkTimerRef.current = window.setTimeout(() => {
-            if (characterRef.current) {
-              characterRef.current.dataset.walking = "false";
-            }
-          }, 150);
+          lastJourneyXRef.current = journey.x;
         }
-        lastXRef.current = x;
 
-        const focal = x + viewport * 0.36;
-        const levels = Array.from(
-          world.querySelectorAll<HTMLElement>(".quest-level"),
-        );
-        let index = 0;
-        levels.forEach((level, levelIndex) => {
-          if (level.offsetLeft <= focal) index = levelIndex;
-        });
-
-        if (index !== activeIndexRef.current) {
-          activeIndexRef.current = index;
-          setActiveIndex(index);
-          setMaxSeen((current) => Math.max(current, index));
+        pinEl.dataset.pose = journey.pose;
+        if (altimeterRef.current) {
+          altimeterRef.current.style.setProperty(
+            "--altitude",
+            `${(clamp(journey.y / 64) * 100).toFixed(2)}%`,
+          );
         }
-      },
-    });
+        if (altimeterValueRef.current) {
+          altimeterValueRef.current.textContent = `${Math.round(journey.y)}`;
+        }
+      }
+
+      if (index !== activeIndexRef.current) {
+        activeIndexRef.current = index;
+        setActiveIndex(index);
+        setMaxSeen((current) => Math.max(current, index));
+      }
+    }
 
     triggerRef.current = trigger;
     ScrollTrigger.refresh();
+    applyProgress(trigger.progress);
 
     return () => {
-      window.clearTimeout(walkTimerRef.current);
       trigger.kill();
       triggerRef.current = null;
     };
@@ -359,6 +394,12 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
             aria-hidden="true"
           />
 
+          <div className="quest-air" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, index) => (
+              <span key={index} />
+            ))}
+          </div>
+
           <div ref={worldRef} className="quest-world">
             {questLevels.map((level, index) => {
               const Level = levelComponents[level.id];
@@ -378,37 +419,79 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
                 </section>
               );
             })}
+
+            <div
+              ref={characterRef}
+              className="quest-character"
+              data-facing="right"
+              data-pose="idle"
+              aria-hidden="true"
+            >
+              <span className="quest-character__tag">
+                {questLevels[activeIndex].title}
+              </span>
+              <div className="quest-character__window">
+                <img
+                  className="quest-character__img quest-character__img--idle"
+                  src="/sprites/hero-idle.svg"
+                  alt=""
+                  width={256}
+                  height={64}
+                  draggable={false}
+                />
+                <img
+                  className="quest-character__img quest-character__img--walk"
+                  src="/sprites/hero-walk.svg"
+                  alt=""
+                  width={384}
+                  height={64}
+                  draggable={false}
+                />
+                <img
+                  className="quest-character__img quest-character__img--jump"
+                  src="/sprites/hero-jump.svg"
+                  alt=""
+                  width={128}
+                  height={64}
+                  draggable={false}
+                />
+                <img
+                  className="quest-character__img quest-character__img--fall"
+                  src="/sprites/hero-fall.svg"
+                  alt=""
+                  width={128}
+                  height={64}
+                  draggable={false}
+                />
+                <img
+                  className="quest-character__img quest-character__img--fly"
+                  src="/sprites/hero-fly.svg"
+                  alt=""
+                  width={256}
+                  height={64}
+                  draggable={false}
+                />
+                <img
+                  className="quest-character__img quest-character__img--climb"
+                  src="/sprites/hero-climb.svg"
+                  alt=""
+                  width={128}
+                  height={64}
+                  draggable={false}
+                />
+              </div>
+            </div>
           </div>
 
-          <div
-            ref={characterRef}
-            className="quest-character"
-            data-facing="right"
-            data-walking="false"
-            aria-hidden="true"
-          >
-            <span className="quest-character__tag">
-              {questLevels[activeIndex].title}
+          <div ref={altimeterRef} className="quest-altimeter" aria-hidden="true">
+            <span className="quest-altimeter__label">ALT</span>
+            <span className="quest-altimeter__track">
+              <span className="quest-altimeter__dot" />
             </span>
-            <div className="quest-character__window">
-              <img
-                className="quest-character__img quest-character__img--idle"
-                src="/sprites/hero-idle.svg"
-                alt=""
-                width={256}
-                height={64}
-                draggable={false}
-              />
-              <img
-                className="quest-character__img quest-character__img--walk"
-                src="/sprites/hero-walk.svg"
-                alt=""
-                width={384}
-                height={64}
-                draggable={false}
-                loading="eager"
-              />
-            </div>
+            <span className="quest-altimeter__value">
+              <span ref={altimeterValueRef}>16</span>
+              <em>m</em>
+            </span>
           </div>
 
           <div ref={groundRef} className="quest-ground-track" />

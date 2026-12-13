@@ -31,13 +31,13 @@
 
   <!-- legs -->
   <g transform="translate(0 0)">
-    <g transform="rotate(0 26.5 41)">
+    <g transform="translate(0 0) rotate(0 26.5 41)">
     <rect x="23.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="25.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="23.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
     <rect x="23.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
   </g>
-    <g transform="rotate(0 36.5 41)">
+    <g transform="translate(0 0) rotate(0 36.5 41)">
     <rect x="33.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="35.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="33.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
@@ -66,6 +66,7 @@
     <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="#C9586F"/>
     <rect x="23" y="32.6" width="5.4" height="8.5" rx="2.4" fill="#C9586F" />
     <rect x="23" y="38.4" width="5.4" height="2.6" rx="1.3" fill="#A8445A" opacity="0.8"/>
+
 
     <!-- head -->
     <g>
@@ -149,13 +150,13 @@
 
   <!-- legs -->
   <g transform="translate(0 0)">
-    <g transform="rotate(0 26.5 41)">
+    <g transform="translate(0 0) rotate(0 26.5 41)">
     <rect x="23.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="25.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="23.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
     <rect x="23.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
   </g>
-    <g transform="rotate(0 36.5 41)">
+    <g transform="translate(0 0) rotate(0 36.5 41)">
     <rect x="33.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="35.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="33.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
@@ -184,6 +185,7 @@
     <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="#C9586F"/>
     <rect x="23" y="32.6" width="5.4" height="8.5" rx="2.4" fill="#C9586F" />
     <rect x="23" y="38.4" width="5.4" height="2.6" rx="1.3" fill="#A8445A" opacity="0.8"/>
+
 
     <!-- head -->
     <g>
@@ -267,13 +269,13 @@
 
   <!-- legs -->
   <g transform="translate(0 -1)">
-    <g transform="rotate(0 26.5 41)">
+    <g transform="translate(0 0) rotate(0 26.5 41)">
     <rect x="23.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="25.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="23.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
     <rect x="23.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
   </g>
-    <g transform="rotate(0 36.5 41)">
+    <g transform="translate(0 0) rotate(0 36.5 41)">
     <rect x="33.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="35.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="33.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
@@ -302,6 +304,7 @@
     <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="#C9586F"/>
     <rect x="23" y="32.6" width="5.4" height="8.5" rx="2.4" fill="#C9586F" />
     <rect x="23" y="38.4" width="5.4" height="2.6" rx="1.3" fill="#A8445A" opacity="0.8"/>
+
 
     <!-- head -->
     <g>
@@ -385,13 +388,13 @@
 
   <!-- legs -->
   <g transform="translate(0 0)">
-    <g transform="rotate(0 26.5 41)">
+    <g transform="translate(0 0) rotate(0 26.5 41)">
     <rect x="23.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="25.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="23.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
     <rect x="23.4" y="55.2" width="9.4" height="2" rx="1" fill="#C9586F" />
   </g>
-    <g transform="rotate(0 36.5 41)">
+    <g transform="translate(0 0) rotate(0 36.5 41)">
     <rect x="33.9" y="40" width="5.2" height="14" rx="2.6" fill="#3E426B" />
     <rect x="35.1" y="42" width="1.8" height="9" rx="0.9" fill="#2E3154" opacity="0.55"/>
     <rect x="33.4" y="52.4" width="9.4" height="4.8" rx="2.4" fill="#FFF7EA" />
@@ -420,6 +423,7 @@
     <path d="M22.4 27.6c3.4 3 17.8 3 20.8 0l1 4.2c-4 3.4-19 3.4-22.8 0z" fill="#C9586F"/>
     <rect x="23" y="32.6" width="5.4" height="8.5" rx="2.4" fill="#C9586F" />
     <rect x="23" y="38.4" width="5.4" height="2.6" rx="1.3" fill="#A8445A" opacity="0.8"/>
+
 
     <!-- head -->
     <g>
