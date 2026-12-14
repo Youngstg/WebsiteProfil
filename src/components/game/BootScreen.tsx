@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Lucky } from "@/components/game/Lucky";
 
-const STEPS = 16;
+const STEPS = 12;
 
 export function BootScreen({ onStart }: { onStart: () => void }) {
   const [filled, setFilled] = useState(0);
@@ -46,23 +46,16 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
       aria-labelledby="boot-title"
       aria-describedby="boot-desc"
     >
-      <span className="ij-boot__sun" aria-hidden="true" />
-      <span className="ij-boot__hill ij-boot__hill--back" aria-hidden="true" />
-      <span className="ij-boot__hill" aria-hidden="true" />
-      <span className="ij-boot__cloud ij-boot__cloud--a" aria-hidden="true" />
-      <span className="ij-boot__cloud ij-boot__cloud--b" aria-hidden="true" />
-      <span className="ij-boot__bird ij-boot__bird--a" aria-hidden="true" />
-
       <div className="ij-boot__card">
         <div className="ij-boot__lucky" aria-hidden="true">
-          <Lucky pose="wave" facing="right" />
+          <Lucky pose="idle" facing="right" />
         </div>
         <h1 id="boot-title">
           Lucky<span>.</span>
         </h1>
         <p id="boot-desc">
-          Sebuah resume interaktif bergambar: enam level, satu perjalanan dari
-          Jam Gadang sampai langit malam.
+          Resume interaktif: enam bab, satu perjalanan dari pagi di
+          Bukittinggi sampai malam.
         </p>
 
         <div className="ij-boot__bar" aria-hidden="true">
@@ -87,7 +80,7 @@ export function BootScreen({ onStart }: { onStart: () => void }) {
           onClick={onStart}
           disabled={!ready}
         >
-          Enter the studio
+          Mulai berjalan
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
               d="M5 12h14m0 0-6-6m6 6-6 6"

@@ -1,24 +1,19 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import type { Profile, Project } from "@/data/schema";
 import {
   chapters,
-  chapterById,
   chapterMeter,
   chapterStart,
   chapterWeights,
-  characterPaths,
-  cameraPaths,
   locateJourney,
-  samplePath,
   totalJourneyWeight,
   type CharacterPose,
 } from "@/lib/levels";
-import { buildProjectFloors } from "@/lib/world";
 import { MOTION_CSS_VARS } from "@/motion/tokens";
 import { Lucky } from "@/components/game/Lucky";
-import { Scene } from "@/components/game/Scene";
+import { Landmark } from "@/components/game/Landmark";
 import { InteractiveHUD } from "@/components/game/InteractiveHUD";
 import { ChapterContent } from "@/components/game/chapters";
 
@@ -32,71 +27,17 @@ type UiState = {
   displayIndex: number;
   progress: number;
   meter: string;
-  transition: boolean;
 };
 
 type CharState = {
   pose: CharacterPose;
-  facing: "left" | "right";
   moving: boolean;
 };
 
-const REST_POSE: Record<(typeof chapters)[number]["id"], CharacterPose> = {
-  hello: "idle",
-  skills: "swim",
-  work: "idle",
-  projects: "idle",
-  honors: "balloon",
-  contact: "idle",
-};
-
-const MOBILE_X: Record<(typeof chapters)[number]["id"], number> = {
-  hello: 16,
-  skills: 16,
-  work: 16,
-  projects: 16,
-  honors: 16,
-  contact: 16,
-};
-
-const MOBILE_Y: Record<(typeof chapters)[number]["id"], number> = {
-  hello: 17,
-  skills: 18,
-  work: 17,
-  projects: 17,
-  honors: 15,
-  contact: 16,
-};
-
-const SPOT_COPY: Record<string, string> = {
-  sun: "Matahari pagi menghangatkan alun-alun.",
-  cloud: "Awan bergeser pelan di atas Jam Gadang.",
-  birds: "Burung-burung terbang dari menara.",
-  clock: "Jam Gadang berdentang.",
-  fountain: "Air mancur memercik.",
-  flag: "Bendera berkibar.",
-  bubbles: "Gelembung-gelembung pecah.",
-  school: "Sekolah ikan berpencar.",
-  lantern: "Ikan lentera menyala.",
-  camera: "Ikan kamera memotret.",
-  wreck: "Kemudi kapal berputar.",
-  chest: "Peti harta terbuka.",
-  tent: "Tenda base camp terbuka.",
-  cabin: "Lampu kabin menyala.",
-  radio: "Menara radio mengirim sinyal.",
-  hand: "Tangan bionik melambai.",
-  mast: "Mast jaringan berdenyut.",
-  summit: "Bendera puncak berkibar.",
-  gate: "Gerbang arsip terbuka.",
-  lift: "Lift bergerak.",
-  crane: "Derek atap berputar.",
-  meteor: "Bintang jatuh melintas.",
-  balloon: "Balon bergoyang.",
-  telescope: "Teleskop menemukan bintang.",
-  mailbox: "Tutup kotak surat terbuka.",
-  lamp: "Lampu menyala hangat.",
-  cat: "Kucing meregang.",
-};
+/* The world is six viewports wide. At progress 1 the camera has travelled five
+   viewports, so the morning (left) has been replaced by the night (right). */
+const WORLD_SPAN = 600;
+const WORLD_TRAVEL = 500;
 
 function clamp(value: number, min = 0, max = 1) {
   return Math.min(max, Math.max(min, value));
@@ -130,15 +71,12 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
     displayIndex: 0,
     progress: 0,
     meter: chapterMeter(chapters[0], 0),
-    transition: false,
   });
   const [content, setContent] = useState({ index: 0, bucket: 0 });
   const [char, setChar] = useState<CharState>({
-    pose: "walk",
-    facing: "right",
-    moving: true,
+    pose: "idle",
+    moving: false,
   });
-  const [toast, setToast] = useState("");
   const [debug] = useState(
     () =>
       typeof window !== "undefined" &&
@@ -146,17 +84,13 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
   );
 
   const rootRef = useRef<HTMLDivElement>(null);
-  const characterRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(0);
   const contentRef = useRef(content);
   const charRef = useRef(char);
   const idleTimer = useRef(0);
-  const toastTimer = useRef(0);
   const frame = useRef(0);
   const lastUiUpdate = useRef(0);
   const restored = useRef(false);
-
-  const floors = useMemo(() => buildProjectFloors(projects), [projects]);
 
   useEffect(() => {
     contentRef.current = content;
@@ -183,7 +117,10 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
       if (!chapter) return;
       const raw = chapterStart(chapters.indexOf(chapter));
       const weight = chapterWeights[chapter.id] / totalJourneyWeight;
-      const target = (raw + weight * clamp(local)) * scrollRange();
+      /* Land just inside the chapter: smooth scrolling can stop a hair short of
+         an exact boundary, which would leave the previous chapter active. */
+      const safeLocal = Math.max(local, 0.012);
+      const target = (raw + weight * clamp(safeLocal)) * scrollRange();
       window.scrollTo({ top: target, behavior: "smooth" });
     },
     [scrollRange],
@@ -198,18 +135,11 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
     }
   }, []);
 
-  const showSpot = useCallback((spot: string) => {
-    setToast(SPOT_COPY[spot] ?? "Dunia bereaksi.");
-    window.clearTimeout(toastTimer.current);
-    toastTimer.current = window.setTimeout(() => setToast(""), 2200);
-  }, []);
-
   useEffect(() => {
     const stage = rootRef.current;
     if (!stage) return;
     const stageEl = stage as HTMLDivElement;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const params = new URLSearchParams(window.location.search);
     const returning = params.get("return") === "1";
     let saved: number | null = null;
@@ -246,70 +176,24 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
       const progress = clamp(window.scrollY / max);
       progressRef.current = progress;
       const location = locateJourney(progress);
-      const inTransition = location.transition !== null;
-      const displayIndex =
-        inTransition && location.transition! >= 0.5
-          ? Math.min(chapters.length - 1, location.index + 1)
-          : location.index;
+      const displayIndex = location.index;
       const displayChapter = chapters[displayIndex];
-      const displayLocal = inTransition
-        ? location.transition! >= 0.5
-          ? 0
-          : 1
-        : location.local;
-      const blend = inTransition ? clamp(location.transition!) : 0;
-      const nextChapter = inTransition
-        ? chapters[Math.min(chapters.length - 1, location.index + 1)]
-        : null;
+      const displayLocal = location.local;
 
       stageEl.dataset.chapter = displayChapter.id;
-      stageEl.dataset.transitionKind = inTransition
-        ? chapterById[nextChapter!.id].id
-        : "";
-      stageEl.style.setProperty("--scene-blend", blend.toFixed(4));
+      stageEl.dataset.theme = displayIndex >= 3 ? "dark" : "light";
+      stageEl.style.setProperty("--journey", progress.toFixed(4));
       stageEl.style.setProperty(
-        "--transition-mix",
-        (Math.sin(blend * Math.PI) * 0.94).toFixed(4),
+        "--world-x",
+        `${(-progress * (WORLD_TRAVEL / WORLD_SPAN) * 100).toFixed(4)}%`,
       );
 
-      const cameraKey = samplePath(characterPaths[displayChapter.id], displayLocal);
-      const cameraTrack = cameraPaths[displayChapter.id];
-      const cameraTravel = samplePath(cameraTrack, displayLocal);
-      const travelOrigin = cameraTrack[0];
-      const viewportWidth = window.innerWidth;
-      const mobile = viewportWidth < 768;
-      const x = mobile
-        ? MOBILE_X[displayChapter.id]
-        : viewportWidth < 900
-          ? Math.max(cameraKey.x, 88)
-          : cameraKey.x;
-      const y = mobile ? MOBILE_Y[displayChapter.id] : cameraKey.y;
-      if (characterRef.current) {
-        characterRef.current.style.left = `${x}vw`;
-        characterRef.current.style.top = `${y}vh`;
-        characterRef.current.dataset.facing = cameraKey.facing;
-      }
-      const travelScale = mobile ? 0.45 : 1;
-      stageEl.style.setProperty(
-        "--cam-x",
-        ((cameraTravel.x - travelOrigin.x) * travelScale).toFixed(2),
-      );
-      stageEl.style.setProperty(
-        "--cam-y",
-        ((cameraTravel.y - travelOrigin.y) * travelScale).toFixed(2),
-      );
-
-      const rest = REST_POSE[displayChapter.id];
-      const nextChar: CharState = {
-        pose: charRef.current.moving ? cameraKey.pose : rest,
-        facing: cameraKey.facing,
-        moving: charRef.current.moving,
-      };
-      if (
-        nextChar.pose !== charRef.current.pose ||
-        nextChar.facing !== charRef.current.facing ||
-        nextChar.moving !== charRef.current.moving
-      ) {
+      const nextPose: CharacterPose = charRef.current.moving ? "walk" : "idle";
+      if (nextPose !== charRef.current.pose) {
+        const nextChar: CharState = {
+          pose: nextPose,
+          moving: charRef.current.moving,
+        };
         charRef.current = nextChar;
         setChar(nextChar);
       }
@@ -325,24 +209,18 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
 
       const meter = chapterMeter(displayChapter, displayLocal);
       const now = performance.now();
-      if (
-        now - lastUiUpdate.current > 110 ||
-        displayIndex !== ui.baseIndex ||
-        inTransition !== ui.transition
-      ) {
+      if (now - lastUiUpdate.current > 110 || displayIndex !== ui.baseIndex) {
         lastUiUpdate.current = now;
         const nextUi: UiState = {
           baseIndex: location.index,
           displayIndex,
           progress,
           meter,
-          transition: inTransition,
         };
         setUi((previous) => {
           if (
             previous.baseIndex === nextUi.baseIndex &&
             previous.displayIndex === nextUi.displayIndex &&
-            previous.transition === nextUi.transition &&
             Math.abs(previous.progress - nextUi.progress) < 0.0005 &&
             previous.meter === nextUi.meter
           ) {
@@ -351,30 +229,25 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
           return nextUi;
         });
       }
-
-      if (!reduced) {
-        stageEl.style.setProperty("--char-bob", `${(Math.sin(progress * 40) * 1.4).toFixed(2)}px`);
-      }
     }
 
     const schedule = () => {
       window.clearTimeout(idleTimer.current);
       idleTimer.current = window.setTimeout(() => {
-        if (!characterRef.current) return;
-        const chapter = chapters[contentRef.current.index];
-        const rest = REST_POSE[chapter.id];
-        if (charRef.current.moving) {
-          const nextChar = { ...charRef.current, moving: false, pose: rest };
-          charRef.current = nextChar;
-          setChar(nextChar);
-        }
-      }, 300);
-      if (charRef.current.moving === false) {
-        const chapter = chapters[contentRef.current.index];
-        const nextChar = {
+        if (!charRef.current.moving) return;
+        const nextChar: CharState = {
+          ...charRef.current,
+          moving: false,
+          pose: "idle",
+        };
+        charRef.current = nextChar;
+        setChar(nextChar);
+      }, 320);
+      if (!charRef.current.moving) {
+        const nextChar: CharState = {
           ...charRef.current,
           moving: true,
-          pose: chapter.id === "skills" ? ("swim" as const) : ("walk" as const),
+          pose: "walk",
         };
         charRef.current = nextChar;
         setChar(nextChar);
@@ -431,29 +304,8 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [jumpTo]);
 
-  useEffect(() => {
-    return () => {
-      window.clearTimeout(toastTimer.current);
-    };
-  }, []);
-
   const activeChapter = chapters[content.index] ?? chapters[0];
-  const incomingIndex = ui.transition
-    ? Math.min(chapters.length - 1, ui.baseIndex + 1)
-    : null;
-  const sceneIndexes = (() => {
-    if (ui.transition && incomingIndex !== null) {
-      return [ui.baseIndex, incomingIndex];
-    }
-    const display = content.index;
-    const neighbor = display >= chapters.length - 1 ? display - 1 : display + 1;
-    return neighbor >= 0 ? [display, neighbor] : [display];
-  })();
-  const activeSceneChapter =
-    ui.transition && ui.baseIndex < (incomingIndex ?? 0)
-      ? chapters[ui.baseIndex]
-      : chapters[content.index];
-
+  const theme = content.index >= 3 ? "dark" : "light";
   const spacerHeight = `${(totalJourneyWeight + 1) * 100}svh`;
 
   return (
@@ -461,7 +313,8 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
       id="ij-top"
       ref={rootRef}
       className={`ij-root${debug ? " is-debug" : ""}`}
-      data-chapter="hello"
+      data-chapter={activeChapter.id}
+      data-theme={theme}
       data-pose={char.pose}
       style={
         {
@@ -471,57 +324,34 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
       }
     >
       <div className="ij-stage">
-        <div className="ij-sky" aria-hidden="true">
-          <span className="ij-sky__sun" />
-          <span className="ij-sky__moon" />
-          <span className="ij-sky__stars" />
-          <span className="ij-shooting-star ij-shooting-star--a" />
-          <span className="ij-shooting-star ij-shooting-star--b" />
-          <span className="ij-sky__haze" />
+        <div className="ij-world" aria-hidden="true">
+          <div className="ij-sky">
+            <span className="ij-sky__sun" />
+            <span className="ij-sky__moon" />
+            <span className="ij-sky__stars" />
+          </div>
         </div>
 
-        <div className="ij-scenes">
-          {sceneIndexes.map((index) => {
-            const chapter = chapters[index];
-            const role =
-              ui.transition && incomingIndex !== null
-                ? index === ui.baseIndex
-                  ? "current"
-                  : "next"
-                : index === content.index
-                  ? "current"
-                  : "next";
-            return (
-              <Scene
-                key={chapter.id}
-                id={chapter.id}
-                role={role}
-                active={role === "current" && !(ui.transition && index !== ui.baseIndex)}
-                label={`${chapter.sceneTitle} — ${chapter.title}`}
-                onSpot={showSpot}
-              />
-            );
-          })}
-        </div>
+        {chapters.map((chapter) => (
+          <Landmark
+            key={chapter.id}
+            id={chapter.id}
+            active={chapter.id === activeChapter.id}
+          />
+        ))}
 
         <div
           className="ij-character"
-          ref={characterRef}
           data-pose={char.pose}
           data-moving={char.moving ? "true" : "false"}
-          style={{ left: "12vw", top: "42vh" }}
         >
-          <span className="ij-character__bubble">
-            {activeSceneChapter.title}
-            <em>{activeSceneChapter.directionLabel}</em>
-          </span>
           <span className="ij-character__body">
-            <Lucky pose={char.pose} facing={char.facing} moving={char.moving} />
+            <Lucky pose={char.pose} moving={char.moving} />
           </span>
           <span className="ij-character__shadow" aria-hidden="true" />
         </div>
 
-        <div className="ij-content" key={`${activeChapter.id}-${content.bucket}`}>
+        <div className="ij-content" key={activeChapter.id}>
           <ChapterContent
             profile={profile}
             projects={projects}
@@ -531,25 +361,6 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
             onJumpStop={jumpTo}
             onSavePosition={savePosition}
           />
-        </div>
-
-        <div className="ij-transition" aria-hidden="true">
-          <span className="ij-transition__disc" />
-          <span className="ij-transition__ring" />
-          <span className="ij-transition__word" data-for="skills">Menyelam</span>
-          <span className="ij-transition__word" data-for="work">Naik ke permukaan</span>
-          <span className="ij-transition__word" data-for="projects">Naik lift</span>
-          <span className="ij-transition__word" data-for="honors">Terbang</span>
-          <span className="ij-transition__word" data-for="contact">Turun dengan parasut</span>
-          <span className="ij-transition__bubbles">
-            {Array.from({ length: 8 }, (_, index) => (
-              <i key={index} style={{ "--i": index } as CSSProperties} />
-            ))}
-          </span>
-        </div>
-
-        <div className="ij-toast" role="status" aria-live="polite">
-          {toast}
         </div>
 
         <p className="sr-only" aria-live="polite">
@@ -566,9 +377,6 @@ export function GameWorld({ profile, projects }: GameWorldProps) {
             <div><dt>progress</dt><dd>{ui.progress.toFixed(3)}</dd></div>
             <div><dt>meter</dt><dd>{ui.meter}</dd></div>
             <div><dt>pose</dt><dd>{char.pose}</dd></div>
-            <div><dt>transition</dt><dd>{ui.transition ? "yes" : "no"}</dd></div>
-            <div><dt>scenes</dt><dd>{sceneIndexes.length}</dd></div>
-            <div><dt>floors</dt><dd>{floors.length}</dd></div>
           </dl>
         </div>
       </div>

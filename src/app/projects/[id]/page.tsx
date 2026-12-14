@@ -1,8 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
 import { getProjectById, projects } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { absoluteUrl, siteConfig } from "@/lib/site";
@@ -114,7 +112,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   const problem = project.problem ?? project.challenge;
   const solution = project.solution ?? project.description;
   const results = project.results ?? project.impact;
-  const gallery = project.gallery.slice(0, 4);
   const offline = project.status === "offline";
   const hasLive = project.status === "online" && Boolean(project.liveUrl);
   const journeyHref = "/?mode=game&return=1";
@@ -203,7 +200,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="project-hero__copy">
               <p className="project-kicker">
                 <span>{project.category}</span>
-                {project.featured ? "Featured room" : "Project room"}
+                {project.featured ? "Proyek unggulan" : "Proyek"}
               </p>
               <h1>{project.title}</h1>
               <p className="project-tagline">{project.tagline}</p>
@@ -212,7 +209,6 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 <span>{project.year}</span>
                 <span>{project.role}</span>
                 <span>{statusLabel(project.status)}</span>
-                {offline ? <span className="is-offline">Offline</span> : null}
               </div>
 
               <div className="project-actions">
@@ -261,41 +257,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 ) : null}
 
                 <Link href="/projects" className="project-inline-link" prefetch>
-                  Lihat semua 28 proyek
+                  Lihat semua {projects.length} proyek
                 </Link>
               </div>
             </div>
-
-            <figure className="project-device">
-              <div className="project-device__chrome" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-                <em>luckystg.vercel.app/projects/{project.id}</em>
-              </div>
-              <ViewTransition
-                name={`project-${project.id}`}
-                share="morph"
-                default="none"
-              >
-                <div className="project-device__screen">
-                  <img
-                    src={project.thumbnail}
-                    alt={`Screenshot of ${project.title}`}
-                    width={960}
-                    height={600}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                  {offline ? <span className="project-device__badge">Offline</span> : null}
-                </div>
-              </ViewTransition>
-              <figcaption>
-                <span>{project.category}</span>
-                <span>{project.year}</span>
-              </figcaption>
-            </figure>
           </header>
 
           <div className="project-body">
@@ -325,26 +290,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               </Section>
             ) : null}
 
-            {gallery.length > 0 ? (
-              <Section index="05" title="Gallery">
-                <div className="project-gallery">
-                  {gallery.map((src, galleryIndex) => (
-                    <img
-                      key={src}
-                      src={src}
-                      alt={`${project.title} illustration ${galleryIndex + 1}`}
-                      width={960}
-                      height={600}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ))}
-                </div>
-              </Section>
-            ) : null}
-
             {project.links.length > 0 ? (
-              <Section index={gallery.length > 0 ? "06" : "05"} title="More material">
+              <Section index="05" title="More material">
                 <ul className="project-links">
                   {project.links.map((link) => (
                     <li key={`${link.label}-${link.url}`}>
