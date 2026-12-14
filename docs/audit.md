@@ -39,7 +39,7 @@ through every chapter and the final scroll position.
 
 | Check | Result |
 | --- | --- |
-| Opening splash | Flat cyan sky with ribbon, **LUCKY IMMANUEL** title, six trees, mountain, chevron ground, and a front-facing Lucky; walker/ground baseline within **2 px**; no horizontal overflow at 1440×900, 1366×768, 1024×1024, 844×390, 390×844, 360×800, or 320×568 |
+| Opening splash | Flat cyan sky with ribbon, **LUCKY IMMANUEL** title, six trees, mountain, chevron ground, and a front-facing Lucky; walker/ground baseline within **2 px**; title clears the walker by **16 px** at 1440×900; no horizontal overflow at 1440×900, 1366×768, 1024×1024, 844×390, 390×844, 360×800, or 320×568 |
 | Journey length | 8,145 px at 1440×900 = **9.05 screen heights** |
 | Sky | One continuous `600vw` gradient; stage measures exactly **6.00×** the viewport, no gaps or horizontal overflow |
 | Camera | 13 samples; `--world-x` travels **83.23%** of the sky (**500vw**); walker drift **0 px** |

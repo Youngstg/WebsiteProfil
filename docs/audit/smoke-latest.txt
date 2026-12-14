@@ -1,6 +1,6 @@
 PASS  no-JS visit renders Classic Mode ΓÇö LuckyImmanuelSitanggang
 PASS  reduced motion defaults to classic ΓÇö classic
-PASS  the opening splash introduces Lucky Immanuel and invites the walk ΓÇö Lucky Immanuel ┬╖ baseline -2px ┬╖ rgb(0, 191, 243)
+PASS  the opening splash introduces Lucky Immanuel and invites the walk ΓÇö Lucky Immanuel ┬╖ baseline -2px ┬╖ clearance 16px ┬╖ rgb(0, 191, 243)
 PASS  boot screen hands over to the walk ΓÇö skills ┬╖ Skills
 PASS  the character only walks or idles ΓÇö pose=idle moving=false
 PASS  scroll end lands on Contact ΓÇö contact

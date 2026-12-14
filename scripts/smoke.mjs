@@ -65,6 +65,7 @@ function gameContext(width, height) {
     const walker = box(".ij-intro__lucky");
     const ground = box(".ij-intro__ground");
     const prompt = box(".ij-intro__prompt");
+    const title = box(".ij-intro__name");
     return {
       name: `${text(".ij-intro__line--lucky")} ${text(".ij-intro__line--immanuel")}`,
       ribbon: text(".ij-intro__ribbon span"),
@@ -72,6 +73,8 @@ function gameContext(width, height) {
       promptVisible: Boolean(prompt && prompt.width > 0 && prompt.height > 0),
       baseline:
         walker && ground ? Math.round(ground.top - walker.bottom) : null,
+      clearance:
+        walker && title ? Math.round(walker.top - title.bottom) : null,
       sky: getComputedStyle(document.querySelector(".ij-intro")).backgroundColor,
       overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
     };
@@ -84,8 +87,10 @@ function gameContext(width, height) {
       intro.promptVisible &&
       intro.baseline !== null &&
       Math.abs(intro.baseline) <= 2 &&
+      intro.clearance !== null &&
+      intro.clearance >= -2 &&
       !intro.overflow,
-    `${intro.name} · baseline ${intro.baseline}px · ${intro.sky}`,
+    `${intro.name} · baseline ${intro.baseline}px · clearance ${intro.clearance}px · ${intro.sky}`,
   );
   await context.close();
 }

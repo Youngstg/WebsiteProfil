@@ -1843,9 +1843,9 @@ html[data-mode="game"] .skip-link {
 
 .ij-intro__name {
   position: absolute;
-  top: 52%;
+  top: 49.5%;
   left: 50%;
-  z-index: 2;
+  z-index: 6;
   width: max-content;
   max-width: calc(100vw - 20px);
   margin: 0;
@@ -1915,7 +1915,7 @@ html[data-mode="game"] .skip-link {
 
 .ij-intro__ribbon {
   position: absolute;
-  top: 17.5%;
+  top: 20%;
   left: 50%;
   z-index: 7;
   width: min(410px, 78vw);
@@ -2082,7 +2082,7 @@ html[data-mode="game"] .skip-link {
   left: 50%;
   bottom: calc(20% - 2px);
   z-index: 4;
-  width: clamp(104px, min(11vw, 26vh), 168px);
+  width: clamp(50px, 12.8vh, 130px);
   height: auto;
   transform: translateX(-50%);
   animation: ijIntroBreathe 4.2s ease-in-out infinite;
@@ -2213,6 +2213,7 @@ html[data-mode="game"] .skip-link {
 
 @media (max-width: 767px) {
   .ij-intro__name {
+    top: 52%;
     transform: translate(-50%, -62%);
   }
 
@@ -2289,7 +2290,7 @@ html[data-mode="game"] .skip-link {
   }
 
   .ij-intro__lucky {
-    width: clamp(94px, 25vw, 120px);
+    width: clamp(80px, 25vw, 120px);
   }
 
   .ij-intro__prompt {
@@ -2307,7 +2308,7 @@ html[data-mode="game"] .skip-link {
 
 @media (max-height: 680px) and (min-width: 768px) {
   .ij-intro__ribbon {
-    top: 7%;
+    top: 16%;
     width: min(390px, 48vw);
     height: 50px;
   }
@@ -2318,7 +2319,7 @@ html[data-mode="game"] .skip-link {
   }
 
   .ij-intro__name {
-    top: 52%;
+    top: 49.5%;
     transform: translate(-50%, -62%);
   }
 
@@ -2345,10 +2346,6 @@ html[data-mode="game"] .skip-link {
     height: 280px;
   }
 
-  .ij-intro__lucky {
-    width: 118px;
-  }
-
   .ij-intro__prompt {
     flex-direction: row;
     gap: 10px;
@@ -2361,6 +2358,16 @@ html[data-mode="game"] .skip-link {
 
   .ij-intro__prompt::after {
     display: none;
+  }
+}
+
+@media (max-height: 500px) and (min-width: 768px) {
+  .ij-intro__ribbon {
+    top: 5%;
+  }
+
+  .ij-intro__name {
+    top: 47.5%;
   }
 }
 
