@@ -1,20 +1,20 @@
 # Lucky Immanuel Sitanggang — Interactive Resume
 
-An original illustrated interactive resume for **Lucky Immanuel Sitanggang**, a software engineer working on AI, full-stack, and accessible products. The site turns the portfolio into a six-chapter illustrated walkthrough while keeping a fully server-rendered **Classic Mode** for search engines, reduced-motion visitors, low-end devices, and anyone who prefers a conventional page.
+An original interactive resume for **Lucky Immanuel Sitanggang**, a software engineer working on AI, full-stack, and accessible products. The site turns the portfolio into a six-chapter walk across one continuous sky — from a pale morning in Bukittinggi to Jam Gadang at night — while keeping a fully server-rendered **Classic Mode** for search engines, reduced-motion visitors, low-end devices, and anyone who prefers a conventional page.
 
-- **Interactive mode:** a six-level illustrated journey with a keyframed camera path, layered SVG scenes, an original mascot with twelve animated states, proximity reactions, an auto-hiding HUD, and scroll-driven parallax with a reduced-motion Classic Mode fallback.
-- **Chapters:** Hello (morning at Jam Gadang), Skills (five ocean depths), Work (a mountain where altitude is chronology), Projects (a seven-floor project tower), Honors (night-sky constellations), Contact (parachute descent to the lit plaza).
-- **All 28 projects:** six featured rooms plus 22 small world markers, a complete filterable archive at `/projects`, and a cream-toned detail page for every project with problem, solution, results, and gallery sections.
+- **Interactive mode:** one blue sky painted across six viewport widths, a walker who stays on screen while the world slides right, one illustrated landmark per chapter, and plain text/controls directly on the background.
+- **No panels or galleries:** content is text, lists, tabs, and a form. The Projects chapter shows short summaries only, and project detail pages are a single cream column without screenshots.
+- **Chapters:** Hello (morning at Jam Gadang), Skills (five tabs), Work (chronology), Projects (seven categories), Honors (six achievements), Contact (mailbox at night).
+- **All 28 projects:** reachable from the Projects chapter and the filterable archive at `/projects`, each with a text-first detail page containing Problem, Solution, Technology, and Results.
 - **Classic Mode:** server-rendered fallback with the same content and contact form. Default for `prefers-reduced-motion`, weak devices, and no-JS visitors.
 
 ## Tech stack
 
-- Next.js 16 App Router + React 19.3 + TypeScript (strict)
+- Next.js 16 App Router + React 19 + TypeScript (strict)
 - Tailwind CSS 4.2
-- GSAP for character poses, scene timeline accents, and scroll-scrubbed motion
-- React `<ViewTransition>` for the project-thumbnail-to-hero morph, with a 300 ms fade fallback
-- Zod for project/profile validation
-- Playwright + Sharp for thumbnail capture and QA screenshots
+- GSAP for the mascot's idle/walk loops and entrance accents
+- Zod for profile, project, and contact-form validation
+- Playwright + Sharp for QA screenshots and project thumbnails
 - Resend or Formspree through a Next.js Route Handler for contact messages
 
 ## Getting started
@@ -30,26 +30,22 @@ Open <http://localhost:3000>. Use `?mode=classic` to force Classic Mode and `?mo
 
 ## The journey
 
-Scroll position is the camera. [`src/lib/levels.ts`](src/lib/levels.ts) defines keyframed `(x, y)` camera paths in viewport units; the world samples them every animation frame and writes CSS variables, so each scene pans along its own path while its five SVG layers trail at different ratios (sky 0.1 · far 0.3 · mid 0.6 · main 1 · foreground 1.4). The path descends into Skills, climbs through Work, Projects, and Honors, then descends again for Contact. Total horizontal travel stays under three viewport widths.
+Scroll position is the camera. The stage is a single `600vw` sky whose horizontal gradient runs from morning blue to deep night without a seam. The camera travels five viewport widths (`--world-x`, from `0%` to `-83.3333%`) while the walker, the content column, and the HUD stay fixed. Sun, moon, and stars are painted into the same sky, so they appear and leave as the walk progresses.
 
-Each level owns one layered scene in `public/scenes/{id}.svg`, inlined from `src/scenes/{id}.ts` for animation and grouped as `sky | far | mid | near | fg`. Only the active scene and one neighbor are mounted; scenes lazy-load and are SVGO-optimized by `npm run scenes`.
+[`src/lib/levels.ts`](src/lib/levels.ts) defines the six chapters, their time-of-day meters (07:00 → 23:00), content weights, dwell stops, and the `locateJourney()` sampler. The world writes `--journey` every animation frame; `data-chapter` and `data-theme` switch the copy from ink-on-morning to cream-on-night. Dwell zones slow the camera near each tab stop.
 
-| Level | Scene | Camera & interactions | Mascot |
-| --- | --- | --- | --- |
-| Hello | Jam Gadang plaza at morning | panned plaza, birds/clouds, name board, dive/jump controls | walks, waves, jumps |
-| Skills | Five ocean depth zones | reef → cave → mid-sea school → AI deep → wreck; fish sized by skill level, legend stays visible | swims, dives |
-| Work | Career mountain | altitude is chronology: lab, automata, KM ITERA, Karla, network lab, Cum Laude summit; education base camp | climbs with a stick |
-| Projects | Seven-floor dollhouse tower | lift to Showcase, Web, Mobile, AI & Vision, Data Science, Game & Tools, Archive; all 28 projects are rooms | rides the lift |
-| Honors | Night sky | six achievement constellations connect when approached, shooting stars, count-up numbers | flies by balloon |
-| Contact | Lit Jam Gadang at night | parachute descent to the plaza, mailbox form, envelope flight, CV/social links | parachutes, celebrates |
+- **Landmarks:** a single illustration is active per chapter — Jam Gadang, a fish tank, a work desk, a tower, a telescope, and a mailbox. All landmarks share the walker's `--ij-ground` baseline.
+- **Character:** Lucky faces right and only idles or walks. The world moves under him, so scrolling reads as walking rather than teleporting through scenes.
+- **Navigation:** the desktop rail, mobile bottom bar, number keys `1–6`, arrow keys, and `Home`/`End` jump to a chapter. The rail collapses to dots until hovered or focused.
+- **Debug:** add `?debug=1` for a live overlay of chapter, progress, bucket, meter, and pose.
 
-Every duration and easing lives in [`src/motion/tokens.ts`](src/motion/tokens.ts). Scroll-scrubbed values (camera, layer parallax, character steps) are separate from triggered sequences (panel entrances, fish proximity, constellation links, count-ups), and triggered sequences settle into offset idle loops. Dwell zones slow the journey to roughly 35% near content stops; `?debug=1` opens a live overlay of the camera, progress, and scene roles.
+Every duration and easing lives in [`src/motion/tokens.ts`](src/motion/tokens.ts). GSAP runs the mascot's breathing, blinking, and walk cycle; the journey itself is plain scroll math, so it stays cheap on low-end devices.
 
 ## Project detail pages
 
-Project pages keep the world's cream `#FBF0DD`, ink, yellow, and coral palette in Inter with rounded display headings. The page opens with a device-framed hero, then renders **Problem → Solution → Technology → Results** and up to four gallery images; empty sections are hidden. Live Demo is a real button when the project is online, and a disabled control with an **Offline** badge otherwise. Source and “Kembali ke perjalanan” sit alongside it.
+Project pages use the Classic Mode cream `#FBF0DD`, ink, yellow, and coral palette with Inter for body copy and rounded display headings. The page opens with the project title, tagline, year, role, status, and links, then renders **Problem → Solution → Technology → Results**; empty sections are hidden and extra material is optional. There is no device frame, screenshot gallery, or embedded iframe.
 
-The thumbnail morphs into the hero through React `<ViewTransition>`; browsers without the View Transitions API get the 300 ms page fade instead. “Kembali ke perjalanan” returns to `/?mode=game&return=1`; the world restores the exact camera progress from `sessionStorage` (`ij-return-progress`), including browser Back, and clears the return parameter. Previous/Next links walk the project set without leaving the cream layout. The project archive and Classic Mode intentionally stay dark.
+“Kembali ke perjalanan” returns to `/?mode=game&return=1`; the world restores the saved camera progress from `sessionStorage` (`ij-return-progress`), including browser Back, and clears the return parameter. Previous/Next links walk the project set without leaving the cream layout. Live demos open in a new tab; offline demos show an **Offline** badge instead.
 
 ## Scripts
 
@@ -62,12 +58,11 @@ The thumbnail morphs into the hero through React `<ViewTransition>`; browsers wi
 | `npm run check:projects` | Render the project grid on the server and assert that every data entry produces a card. Fails if data and rendered output disagree, ids are duplicated, or a thumbnail is missing. |
 | `npm run thumbs` | Capture live screenshots for online projects into `public/thumbs/{id}.webp`; generate branded placeholders for projects without a public demo or when capture fails. Existing files are kept unless `--force` is passed. |
 | `npm run thumbs -- --only karla-aac --placeholders-only` | Regenerate selected thumbnails without opening a browser. |
-| `npm run qa` | With the production server running, capture Playwright screenshots of desktop/mobile Classic Mode, all six levels, the project archive, and a project detail page. Screenshots go to the OS temp folder. |
-| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, keyboard navigation and poses, camera movement, project search, offline badges, detail sections, mobile HUD, and the journey return flow. |
-| `npm run assets` | Regenerate the original character sprites, Classic Mode world layers, icon, and OG image from `scripts/make-assets.mjs`. |
-| `npm run scenes` | Regenerate the six layered Interactive Mode scenes and twelve featured-project gallery artworks from `scripts/make-scenes.mjs`, then optimize the SVGs with SVGO. |
+| `npm run qa` | With the production server running, capture Playwright screenshots of desktop/mobile Classic Mode, the six chapter states, the archive, and a project detail page into the OS temp folder. |
+| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, boot handover, keyboard navigation, the continuous world, text-only content, mobile fit, project search, offline badges, detail sections, and the journey return flow. |
+| `npm run assets` | Regenerate the original character sprites, Classic Mode world layers, icon, and OG image. |
 
-Two maintenance probes are kept alongside the smoke suite. `node scripts/layout-probe.mjs` checks panel fit, horizontal overflow, and character/text overlap at seven desktop and mobile viewports and writes `docs/audit/layout-probe.json`. `node scripts/camera-probe.mjs` samples camera variables, layer transforms, artwork coverage, and horizontal travel across the journey.
+Two maintenance probes sit alongside the smoke suite. `node scripts/layout-probe.mjs` checks chapter fit, tab wrapping, horizontal overflow, character/landmark overlap, and shared baselines at seven desktop and mobile viewports, writing `docs/audit/layout-probe.json`. `node scripts/camera-probe.mjs` samples `--world-x`, sky coverage, sun/moon visibility, walker drift, and baselines across the journey, writing `docs/audit/camera-probe.json`.
 
 The thumbnail script uses the Playwright Chromium browser. Install it once with:
 
@@ -84,19 +79,17 @@ All projects live in [`src/data/projects.ts`](src/data/projects.ts) and are vali
 3. Put the preview at `public/thumbs/my-new-project.webp`. Run `npm run thumbs -- --only my-new-project --force` to capture the live site, or `--placeholders-only` to generate a placeholder. The schema only accepts `/thumbs/<kebab-id>.webp`.
 4. Choose the correct `status`:
    - `"online"` — has a working public demo in `liveUrl`.
-   - `"offline"` — the demo is dead or intentionally removed. The UI shows an **Offline** badge and only the thumbnail; no iframe is created.
+   - `"offline"` — the demo is dead or intentionally removed. The UI shows an **Offline** badge; no iframe is created.
    - `"no-demo"` — repository or case-study only; no public demo exists.
-5. `embeddable` is kept for legacy data compatibility but is no longer used by the interface; project pages always link out or show the Offline badge instead of embedding a live site.
-6. Set `featured: true` only for the six featured projects. `check:projects` reports the count so the featured set stays intentional.
-7. Use `archive: true` for small coursework/learning builds that should appear in the full inventory without being promoted.
-8. Run `npm run build`. The prebuild checker verifies data/render parity and thumbnails before Next.js compiles.
+5. Set `featured: true` only for the six featured projects. `check:projects` reports the count so the featured set stays intentional.
+6. Set `archive: true` for small coursework/learning builds that should appear in the full inventory without being promoted.
+7. Run `npm run build`. The prebuild checker verifies data/render parity and thumbnails before Next.js compiles.
 
 Optional fields:
 
 - `problem`, `solution`, and `results` fill the ordered story sections on the detail page. `challenge`/`impact` remain supported as fallbacks for older entries.
-- `gallery` accepts up to four images under `/case-art/` or `/thumbs/`; featured projects use the original illustrated case art in `/case-art/{id}-1.svg` and `{id}-2.svg`.
 - `links` accepts extra `{ label, url }` entries (thesis, notebook, demo, etc.).
-- `thumbnail` is always required and must follow the webp path convention above.
+- `thumbnail` is required for the archive and social metadata and must follow the webp path convention above.
 - `year` must be between 2022 and 2035; `category` must be one of the values in `PROJECT_CATEGORIES`.
 
 Profile content, skills, experience, education, achievements, and social links live in [`src/data/profile.ts`](src/data/profile.ts).
@@ -107,7 +100,7 @@ The six featured builds in the Projects chapter are driven by `featured: true`:
 
 Karla AAC, SIBI Recognition, KosMatch, CareCircle, CuteSnaps, and KM ITERA.
 
-The other 22 entries, including the `coursework-archive` aggregate, remain reachable from the **All projects** card and `/projects`.
+The other 22 entries, including the `coursework-archive` aggregate, remain reachable from the **Archive** tab and `/projects`.
 
 ## Contact form
 
@@ -129,13 +122,13 @@ The route handler validates with Zod, silently accepts honeypot submissions, app
 
 ## Accessibility and performance
 
-- Classic Mode is the server-rendered HTML source. The game is a client-only enhancement and only loads after the visitor presses **Enter the studio**.
+- Classic Mode is the server-rendered HTML source. The game is a client-only enhancement and only loads after the visitor presses **Mulai berjalan**.
 - The pre-paint script selects Classic Mode for `prefers-reduced-motion: reduce` and low-memory / low-core devices. A visible toggle switches modes at any time.
-- Keyboard: arrow keys move one chapter; number keys jump to a chapter; the HUD rail and mobile bar jump between levels; all links, forms, project rooms, fish, and scene props are reachable by Tab. Scene props expose labelled buttons and the reactions are announced through a polite live region.
+- Keyboard: arrow keys move one chapter; number keys jump to a chapter; the HUD rail, mobile bar, and menu jump between levels; all links, tabs, and form fields are reachable by Tab. Chapter changes are announced through a polite live region.
+- The interactive stage never loads portfolio photos: content is text, and all artwork is inline SVG. Project thumbnails are used only by the archive and social metadata.
 - Project pages never embed third-party sites; live demos open in a new tab and dead demos show an **Offline** label.
-- Images are WebP; Interactive Mode scenes are original layered SVGs inlined for animation and optimized with SVGO. `og-image.png` stays PNG for broad social-card support.
-- Lighthouse mobile targets (production build, local `next start`): Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95. Re-run Lighthouse after changing scene artwork or fonts; the 3D-free flat SVG style keeps paint costs low.
-- Run `npm run qa` with the server running to capture every level and page at 1440×900 and 390×844, then `npm run smoke` for the functional checks. `scripts/layout-probe.mjs` and `scripts/camera-probe.mjs` cover layout fit and camera travel.
+- Lighthouse mobile targets (production build, local `next start`): Performance ≥ 85, Accessibility ≥ 95, SEO ≥ 95. Re-run Lighthouse after changing typography or the sky gradient.
+- Run `npm run qa` with the server running to capture every chapter and page at 1440×900 and 390×844, then `npm run smoke` for the functional checks. The layout and camera probes cover fit, baselines, and world travel.
 
 ## Deploying to Vercel
 
@@ -158,16 +151,15 @@ npx vercel --prod   # production deployment
 
 ```
 src/app/                 App Router pages, metadata, sitemap, robots, contact API, interactive CSS
-src/components/game/     Boot screen, world engine, HUD, six chapters, Lucky mascot, scenes
+src/components/game/     Boot screen, world engine, HUD, six chapters, Lucky mascot, landmarks
 src/components/classic/  Server-rendered Classic Mode
 src/components/projects/ Filterable archive and shared project cards
 src/components/sections/ Contact form and shared sections
 src/data/                Validated profile and project content
-src/lib/                 Site config, chapter/camera keyframes, world models
+src/lib/                 Site config, chapter/journey math, world models
 src/motion/              Motion tokens and proximity hook
-src/scenes/              Generated inline scene modules (SVG strings)
-scripts/                 Scene/asset generators, project checker, thumbnails, QA, probes
-public/                  Thumbnails, scene SVGs, case art, certificates, CV, notebooks
+scripts/                 Project checker, thumbnails, QA screenshots, layout/camera probes
+public/                  Thumbnails, Classic Mode art, certificates, CV, notebooks
 docs/                    Audit evidence and archived content references
 ```
 
