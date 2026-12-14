@@ -36,10 +36,11 @@ async function game(page, name) {
   });
   await page.waitForTimeout(1600);
   await shot(page, `${name}-boot`);
-  const start = page.getByRole("button", { name: /enter the studio/i });
+  const start = page.getByRole("button", { name: /mulai berjalan/i });
   if (await start.count()) {
     await start.click();
-    await page.waitForTimeout(1400);
+    await page.waitForSelector(".ij-boot", { state: "detached" });
+    await page.waitForTimeout(900);
   }
   await shot(page, `${name}-intro`);
   for (const [levelId, slug] of [
@@ -56,7 +57,7 @@ async function game(page, name) {
       .filter({ visible: true });
     if (await tab.count()) {
       await tab.first().click();
-      await page.waitForTimeout(1500);
+      await page.waitForTimeout(3000);
       await shot(page, `${name}-${slug}`);
     } else {
       errors.push(`missing HUD item ${levelId} at ${name}`);

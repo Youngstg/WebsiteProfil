@@ -1,0 +1,23 @@
+PASS  no-JS visit renders Classic Mode ΓÇö LuckyImmanuelSitanggang
+PASS  reduced motion defaults to classic ΓÇö classic
+PASS  boot screen hands over to the walk ΓÇö skills ┬╖ Skills
+PASS  the character only walks or idles ΓÇö pose=idle moving=false
+PASS  scroll end lands on Contact ΓÇö contact
+PASS  the stage has no scene panels or portfolio photos ΓÇö 0 scenes ┬╖ 0 panels ┬╖ 0 images
+PASS  one six-viewport sky ends under a moon with no horizontal overflow ΓÇö world 6.00├ù ┬╖ moon=true ┬╖ overflow=false
+PASS  search narrows the inventory ΓÇö 1 / 28 projects shown
+PASS  offline cards are badged, no iframe on load ΓÇö 2 offline badges, 0 iframes
+PASS  project detail renders the ordered story ΓÇö Problem / Solution / Technology / Results
+PASS  offline project disables the demo with one badge ΓÇö Offline
+PASS  project detail drops the photo gallery ΓÇö 0 media blocks
+PASS  back link returns to the saved journey ΓÇö /?mode=game&return=1
+PASS  mobile uses bottom bar and hides desktop HUD ΓÇö 6 bar items
+PASS  every mobile chapter fits with wrapped tabs ΓÇö hello ΓåÆ contact clean
+PASS  mobile project detail fits without photos ΓÇö overflow=false hero=true media=0
+PASS  scroll slides the world, not the walker ΓÇö world 0 ΓåÆ -796 ┬╖ walker 976 ΓåÆ 976
+PASS  the morning sun travels with the morning sky ΓÇö sun 562 ΓåÆ -234
+PASS  world row opens the matching project page ΓÇö Karla AAC ΓåÆ http://localhost:3000/projects/karla-aac
+PASS  return link restores the exact journey position ΓÇö progress 0.509 ΓåÆ 0.509
+PASS  skills tabs open the five plain-language levels ΓÇö 5 tabs ┬╖ Backend & Data ┬╖ 6 skills
+
+21/21 smoke checks passed.

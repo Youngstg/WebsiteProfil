@@ -1,66 +1,64 @@
 [
   {
-    "width": 1440,
-    "height": 900,
-    "level": "hello",
     "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0012",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 900,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
       "bottom": 900,
-      "right": 1440
+      "width": 1440,
+      "height": 900
     },
     "chapterBox": {
-      "x": 72,
-      "y": 81,
-      "width": 1180,
-      "height": 545,
-      "bottom": 626,
-      "right": 1252
+      "left": 101,
+      "top": 99,
+      "right": 721,
+      "bottom": 644,
+      "width": 620,
+      "height": 545
     },
     "character": {
-      "x": 1044,
-      "y": 123,
-      "width": 187,
-      "height": 255,
-      "bottom": 378,
-      "right": 1231
+      "left": 976,
+      "top": 520,
+      "right": 1156,
+      "bottom": 765,
+      "width": 180,
+      "height": 245
     },
-    "bubble": {
-      "x": 946,
-      "y": 128,
-      "width": 104,
-      "height": 44,
-      "bottom": 172,
-      "right": 1050
+    "landmark": {
+      "left": 1153,
+      "top": 548,
+      "right": 1353,
+      "bottom": 765,
+      "width": 200,
+      "height": 217
+    },
+    "world": {
+      "left": -9,
+      "top": 0,
+      "right": 8631,
+      "bottom": 900,
+      "width": 8640,
+      "height": 900
     },
     "rail": {
-      "x": 1378,
-      "y": 314,
-      "width": 48,
-      "height": 273,
-      "bottom": 587,
-      "right": 1426
+      "left": 1380,
+      "top": 335,
+      "right": 1420,
+      "bottom": 565,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1440,
-      "height": 76,
-      "bottom": 18,
-      "right": 1440
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -72,210 +70,79 @@
       "client": 545,
       "scroll": 545
     },
-    "panel": {
-      "x": 72,
-      "y": 81,
-      "width": 560,
-      "height": 545,
-      "bottom": 626,
-      "right": 632
-    },
-    "guide": {
-      "x": 688,
-      "y": 97,
-      "width": 292,
-      "height": 312,
-      "bottom": 409,
-      "right": 980
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 72,
-        "y": 86.5,
-        "width": 135.953125,
-        "height": 25
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 72,
-        "y": 121.5,
-        "width": 560,
-        "height": 217.734375
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 72,
-        "y": 355.234375,
-        "width": 560,
-        "height": 24.796875
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 72,
-        "y": 388.03125,
-        "width": 400.265625,
-        "height": 64.78125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 72,
-        "y": 606,
-        "width": 334,
-        "height": 17.59375
-      },
-      {
-        "tag": "P",
-        "text": "Cara menjelajah",
-        "x": 708,
-        "y": 99,
-        "width": 272,
-        "height": 15.75
-      },
-      {
-        "tag": "P",
-        "text": "Gulir untuk berjalan. Kamera mengikuti j",
-        "x": 708,
-        "y": 122.75,
-        "width": 272,
-        "height": 60
-      },
-      {
-        "tag": "LI",
-        "text": "01HelloBerjalan",
-        "x": 708,
-        "y": 196.75,
-        "width": 272,
-        "height": 27.1875
-      },
-      {
-        "tag": "LI",
-        "text": "02SkillsMenyelam",
-        "x": 708,
-        "y": 224.9375,
-        "width": 272,
-        "height": 27.1875
-      },
-      {
-        "tag": "LI",
-        "text": "03WorkMendaki",
-        "x": 708,
-        "y": 253.125,
-        "width": 272,
-        "height": 27.1875
-      },
-      {
-        "tag": "LI",
-        "text": "04ProjectsNaik",
-        "x": 708,
-        "y": 281.3125,
-        "width": 272,
-        "height": 27.1875
-      },
-      {
-        "tag": "LI",
-        "text": "05HonorsNaik",
-        "x": 708,
-        "y": 309.5,
-        "width": 272,
-        "height": 27.1875
-      },
-      {
-        "tag": "LI",
-        "text": "06ContactTurun",
-        "x": 708,
-        "y": 337.6875,
-        "width": 272,
-        "height": 27.1875
-      },
-      {
-        "tag": "P",
-        "text": "Panah untuk pindah level. Tekan M untuk ",
-        "x": 769,
-        "y": 378.875,
-        "width": 211,
-        "height": 28
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1440,
       "height": 900
     },
     "scrollWidth": 1440,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1231
-  },
-  {
     "width": 1440,
     "height": 900,
-    "level": "skills",
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
     "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1303",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 900,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
       "bottom": 900,
-      "right": 1440
+      "width": 1440,
+      "height": 900
     },
     "chapterBox": {
-      "x": 72,
-      "y": 81,
-      "width": 660,
-      "height": 551,
-      "bottom": 632,
-      "right": 732
+      "left": 101,
+      "top": 99,
+      "right": 721,
+      "bottom": 682,
+      "width": 620,
+      "height": 583
     },
     "character": {
-      "x": 1044,
-      "y": 51,
-      "width": 187,
-      "height": 255,
-      "bottom": 306,
-      "right": 1231
+      "left": 976,
+      "top": 520,
+      "right": 1156,
+      "bottom": 765,
+      "width": 180,
+      "height": 245
     },
-    "bubble": {
-      "x": 946,
-      "y": 56,
-      "width": 104,
-      "height": 44,
-      "bottom": 100,
-      "right": 1050
+    "landmark": {
+      "left": 1153,
+      "top": 548,
+      "right": 1353,
+      "bottom": 765,
+      "width": 200,
+      "height": 217
+    },
+    "world": {
+      "left": -938,
+      "top": 0,
+      "right": 7702,
+      "bottom": 900,
+      "width": 8640,
+      "height": 900
     },
     "rail": {
-      "x": 1378,
-      "y": 314,
-      "width": 48,
-      "height": 273,
-      "bottom": 587,
-      "right": 1426
+      "left": 1380,
+      "top": 335,
+      "right": 1420,
+      "bottom": 565,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1440,
-      "height": 76,
-      "bottom": 18,
-      "right": 1440
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -284,197 +151,82 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 551,
-      "scroll": 558
+      "client": 583,
+      "scroll": 583
     },
-    "panel": {
-      "x": 72,
-      "y": 81,
-      "width": 660,
-      "height": 551,
-      "bottom": 632,
-      "right": 732
-    },
-    "guide": null,
-    "fish": {
-      "x": 754,
-      "y": 77,
-      "width": 330,
-      "height": 558,
-      "bottom": 635,
-      "right": 1084
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 96,
-        "y": 104.5,
-        "width": 125.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 96,
-        "y": 133.5,
-        "width": 612,
-        "height": 58.875
-      },
-      {
-        "tag": "P",
-        "text": "Ukuran ikan adalah level: teri, buntal, ",
-        "x": 96,
-        "y": 202.375,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 96,
-        "y": 335.609375,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 96,
-        "y": 353.359375,
-        "width": 185.5,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 96,
-        "y": 381.359375,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 96,
-        "y": 411.75,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 96,
-        "y": 443.90625,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 96,
-        "y": 476.0625,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 96,
-        "y": 508.21875,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 96,
-        "y": 540.375,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "P",
-        "text": "Dekati ikan atau sentuh untuk membaca ca",
-        "x": 779,
-        "y": 606.75,
-        "width": 280,
-        "height": 32.6875
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1440,
       "height": 900
     },
     "scrollWidth": 1440,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1231
-  },
-  {
     "width": 1440,
     "height": 900,
-    "level": "work",
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
     "chapter": "work",
+    "theme": "light",
+    "progress": "0.3300",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 900,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
       "bottom": 900,
-      "right": 1440
+      "width": 1440,
+      "height": 900
     },
     "chapterBox": {
-      "x": 72,
-      "y": 81,
-      "width": 660,
-      "height": 495,
-      "bottom": 576,
-      "right": 732
+      "left": 101,
+      "top": 99,
+      "right": 721,
+      "bottom": 533,
+      "width": 620,
+      "height": 434
     },
     "character": {
-      "x": 1058,
-      "y": 195,
-      "width": 187,
-      "height": 255,
-      "bottom": 450,
-      "right": 1246
+      "left": 976,
+      "top": 520,
+      "right": 1156,
+      "bottom": 765,
+      "width": 180,
+      "height": 245
     },
-    "bubble": {
-      "x": 960,
-      "y": 200,
-      "width": 104,
-      "height": 44,
-      "bottom": 244,
-      "right": 1064
+    "landmark": {
+      "left": 1153,
+      "top": 548,
+      "right": 1353,
+      "bottom": 765,
+      "width": 200,
+      "height": 217
+    },
+    "world": {
+      "left": -2376,
+      "top": 0,
+      "right": 6264,
+      "bottom": 900,
+      "width": 8640,
+      "height": 900
     },
     "rail": {
-      "x": 1378,
-      "y": 314,
-      "width": 48,
-      "height": 273,
-      "bottom": 587,
-      "right": 1426
+      "left": 1380,
+      "top": 335,
+      "right": 1420,
+      "bottom": 565,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1440,
-      "height": 76,
-      "bottom": 18,
-      "right": 1440
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -483,206 +235,82 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 495,
-      "scroll": 507
+      "client": 434,
+      "scroll": 434
     },
-    "panel": {
-      "x": 72,
-      "y": 81,
-      "width": 660,
-      "height": 495,
-      "bottom": 576,
-      "right": 732
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 94,
-        "y": 102.50090789794922,
-        "width": 161.765625,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 94,
-        "y": 131.50091552734375,
-        "width": 616,
-        "height": 58.875
-      },
-      {
-        "tag": "P",
-        "text": "Base camp adalah ITERA. Setiap pos di at",
-        "x": 94,
-        "y": 200.37591552734375,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 94,
-        "y": 347.56341552734375,
-        "width": 112.359375,
-        "height": 18.59375
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 94,
-        "y": 371.15716552734375,
-        "width": 616,
-        "height": 31
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 94,
-        "y": 407.15716552734375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 94,
-        "y": 430.75091552734375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 94,
-        "y": 454.34466552734375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 94,
-        "y": 477.93841552734375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 94,
-        "y": 504.53216552734375,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 224.546875,
-        "y": 504.53216552734375,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 335.46875,
-        "y": 504.53216552734375,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 455.984375,
-        "y": 504.53216552734375,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 94,
-        "y": 535.2196655273438,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1440,
       "height": 900
     },
     "scrollWidth": 1440,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1245
-  },
-  {
     "width": 1440,
     "height": 900,
-    "level": "projects",
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
     "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5085",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 900,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
       "bottom": 900,
-      "right": 1440
+      "width": 1440,
+      "height": 900
     },
     "chapterBox": {
-      "x": 72,
-      "y": 81,
-      "width": 660,
-      "height": 714,
-      "bottom": 795,
-      "right": 732
+      "left": 101,
+      "top": 99,
+      "right": 721,
+      "bottom": 669,
+      "width": 620,
+      "height": 570
     },
     "character": {
-      "x": 1087,
-      "y": 168,
-      "width": 187,
-      "height": 255,
-      "bottom": 423,
-      "right": 1274
+      "left": 976,
+      "top": 520,
+      "right": 1156,
+      "bottom": 765,
+      "width": 180,
+      "height": 245
     },
-    "bubble": {
-      "x": 989,
-      "y": 173,
-      "width": 104,
-      "height": 44,
-      "bottom": 217,
-      "right": 1093
+    "landmark": {
+      "left": 1153,
+      "top": 548,
+      "right": 1353,
+      "bottom": 765,
+      "width": 200,
+      "height": 217
+    },
+    "world": {
+      "left": -3661,
+      "top": 0,
+      "right": 4979,
+      "bottom": 900,
+      "width": 8640,
+      "height": 900
     },
     "rail": {
-      "x": 1378,
-      "y": 314,
-      "width": 48,
-      "height": 273,
-      "bottom": 587,
-      "right": 1426
+      "left": 1380,
+      "top": 335,
+      "right": 1420,
+      "bottom": 565,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1440,
-      "height": 76,
-      "bottom": 18,
-      "right": 1440
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -691,142 +319,82 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 714,
-      "scroll": 714
+      "client": 570,
+      "scroll": 570
     },
-    "panel": {
-      "x": 72,
-      "y": 81,
-      "width": 660,
-      "height": 714,
-      "bottom": 795,
-      "right": 732
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 94,
-        "y": 101.5,
-        "width": 144.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 94,
-        "y": 130.5,
-        "width": 616,
-        "height": 58.875
-      },
-      {
-        "tag": "P",
-        "text": "Tujuh lantai, satu lift. Showcase di lan",
-        "x": 94,
-        "y": 199.375,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 94,
-        "y": 319.21875,
-        "width": 270.34375,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 94,
-        "y": 336.96875,
-        "width": 270.34375,
-        "height": 22
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 94,
-        "y": 361.96875,
-        "width": 270.34375,
-        "height": 15.390625
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1440,
       "height": 900
     },
     "scrollWidth": 1440,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1274
-  },
-  {
     "width": 1440,
     "height": 900,
-    "level": "honors",
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
     "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7407",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 900,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
       "bottom": 900,
-      "right": 1440
+      "width": 1440,
+      "height": 900
     },
     "chapterBox": {
-      "x": 72,
-      "y": 81,
-      "width": 700,
-      "height": 531,
-      "bottom": 612,
-      "right": 772
+      "left": 101,
+      "top": 99,
+      "right": 781,
+      "bottom": 508,
+      "width": 680,
+      "height": 409
     },
     "character": {
-      "x": 1073,
-      "y": 69,
-      "width": 187,
-      "height": 255,
-      "bottom": 324,
-      "right": 1260
+      "left": 976,
+      "top": 520,
+      "right": 1156,
+      "bottom": 765,
+      "width": 180,
+      "height": 245
     },
-    "bubble": {
-      "x": 975,
-      "y": 74,
-      "width": 104,
-      "height": 44,
-      "bottom": 118,
-      "right": 1079
+    "landmark": {
+      "left": 1153,
+      "top": 548,
+      "right": 1353,
+      "bottom": 765,
+      "width": 200,
+      "height": 217
+    },
+    "world": {
+      "left": -5333,
+      "top": 0,
+      "right": 3307,
+      "bottom": 900,
+      "width": 8640,
+      "height": 900
     },
     "rail": {
-      "x": 1378,
-      "y": 314,
-      "width": 48,
-      "height": 273,
-      "bottom": 587,
-      "right": 1426
+      "left": 1380,
+      "top": 335,
+      "right": 1420,
+      "bottom": 565,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1440,
-      "height": 76,
-      "bottom": 18,
-      "right": 1440
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -835,150 +403,82 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 531,
-      "scroll": 531
+      "client": 409,
+      "scroll": 409
     },
-    "panel": {
-      "x": 72,
-      "y": 81,
-      "width": 700,
-      "height": 531,
-      "bottom": 612,
-      "right": 772
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 72,
-        "y": 86.50003051757812,
-        "width": 98.359375,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 72,
-        "y": 115.50003051757812,
-        "width": 700,
-        "height": 58.875
-      },
-      {
-        "tag": "P",
-        "text": "Enam pencapaian sebagai rasi bintang. De",
-        "x": 72,
-        "y": 184.37503051757812,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 72,
-        "y": 498.1562805175781,
-        "width": 508,
-        "height": 17.250030517578125
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 72,
-        "y": 518.4063110351562,
-        "width": 508,
-        "height": 32
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 72,
-        "y": 555.4063110351562,
-        "width": 508,
-        "height": 17.25
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 72,
-        "y": 577.6563110351562,
-        "width": 508,
-        "height": 34.5
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1440,
       "height": 900
     },
     "scrollWidth": 1440,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1260
-  },
-  {
     "width": 1440,
     "height": 900,
-    "level": "contact",
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
     "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8909",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1440,
-      "height": 900,
+      "left": 0,
+      "top": 0,
+      "right": 1440,
       "bottom": 900,
-      "right": 1440
+      "width": 1440,
+      "height": 900
     },
     "chapterBox": {
-      "x": 72,
-      "y": 81,
-      "width": 700,
-      "height": 538,
-      "bottom": 619,
-      "right": 772
+      "left": 101,
+      "top": 99,
+      "right": 781,
+      "bottom": 542,
+      "width": 680,
+      "height": 443
     },
     "character": {
-      "x": 1073,
-      "y": 24,
-      "width": 187,
-      "height": 255,
-      "bottom": 279,
-      "right": 1260
+      "left": 976,
+      "top": 520,
+      "right": 1156,
+      "bottom": 765,
+      "width": 180,
+      "height": 245
     },
-    "bubble": {
-      "x": 975,
-      "y": 29,
-      "width": 104,
-      "height": 44,
-      "bottom": 73,
-      "right": 1079
+    "landmark": {
+      "left": 1153,
+      "top": 548,
+      "right": 1353,
+      "bottom": 765,
+      "width": 200,
+      "height": 217
+    },
+    "world": {
+      "left": -6414,
+      "top": 0,
+      "right": 2226,
+      "bottom": 900,
+      "width": 8640,
+      "height": 900
     },
     "rail": {
-      "x": 1378,
-      "y": 314,
-      "width": 48,
-      "height": 273,
-      "bottom": 587,
-      "right": 1426
+      "left": 1380,
+      "top": 335,
+      "right": 1420,
+      "bottom": 565,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1440,
-      "height": 76,
-      "bottom": 18,
-      "right": 1440
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -987,158 +487,82 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 538,
-      "scroll": 538
+      "client": 443,
+      "scroll": 443
     },
-    "panel": {
-      "x": 72,
-      "y": 81,
-      "width": 700,
-      "height": 538,
-      "bottom": 619,
-      "right": 772
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 72,
-        "y": 86.5,
-        "width": 140.125,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 72,
-        "y": 115.5,
-        "width": 700,
-        "height": 58.875
-      },
-      {
-        "tag": "P",
-        "text": "Parasut membawa perjalanan kembali ke Ja",
-        "x": 72,
-        "y": 184.375,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 283.328125,
-        "y": 292.21875,
-        "width": 256.671875,
-        "height": 16
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 86,
-        "y": 590.640625,
-        "width": 452,
-        "height": 15
-      },
-      {
-        "tag": "P",
-        "text": "Langsung",
-        "x": 572,
-        "y": 244.21875,
-        "width": 200,
-        "height": 15.75
-      },
-      {
-        "tag": "P",
-        "text": "Available immediately · Bukittinggi, Wes",
-        "x": 572,
-        "y": 292.96875,
-        "width": 200,
-        "height": 31.5
-      },
-      {
-        "tag": "P",
-        "text": "Suka halaman ini? Semua ilustrasi, kode,",
-        "x": 572,
-        "y": 482.46875,
-        "width": 200,
-        "height": 73
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1440,
       "height": 900
     },
     "scrollWidth": 1440,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1260
+    "width": 1440,
+    "height": 900,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
   },
   {
-    "width": 1280,
-    "height": 800,
-    "level": "hello",
     "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0012",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
+      "left": 0,
+      "top": 0,
+      "right": 1280,
       "bottom": 800,
-      "right": 1280
+      "width": 1280,
+      "height": 800
     },
     "chapterBox": {
-      "x": 64,
-      "y": 74,
-      "width": 1120,
-      "height": 460,
-      "bottom": 534,
-      "right": 1184
+      "left": 90,
+      "top": 88,
+      "right": 710,
+      "bottom": 614,
+      "width": 620,
+      "height": 526
     },
     "character": {
-      "x": 928,
-      "y": 109,
-      "width": 166,
-      "height": 227,
-      "bottom": 336,
-      "right": 1094
+      "left": 867,
+      "top": 462,
+      "right": 1027,
+      "bottom": 680,
+      "width": 160,
+      "height": 218
     },
-    "bubble": {
-      "x": 830,
-      "y": 114,
-      "width": 104,
-      "height": 44,
-      "bottom": 158,
-      "right": 934
+    "landmark": {
+      "left": 1024,
+      "top": 486,
+      "right": 1203,
+      "bottom": 680,
+      "width": 179,
+      "height": 194
+    },
+    "world": {
+      "left": -8,
+      "top": 0,
+      "right": 7672,
+      "bottom": 800,
+      "width": 7680,
+      "height": 800
     },
     "rail": {
-      "x": 1218,
-      "y": 264,
-      "width": 48,
-      "height": 273,
-      "bottom": 537,
-      "right": 1266
+      "left": 1220,
+      "top": 285,
+      "right": 1260,
+      "bottom": 515,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1280,
-      "height": 76,
-      "bottom": 18,
-      "right": 1280
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -1147,141 +571,82 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 460,
-      "scroll": 460
+      "client": 526,
+      "scroll": 526
     },
-    "panel": {
-      "x": 64,
-      "y": 74,
-      "width": 560,
-      "height": 460,
-      "bottom": 534,
-      "right": 624
-    },
-    "guide": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 64,
-        "y": 79.5,
-        "width": 135.953125,
-        "height": 25
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 64,
-        "y": 114.5,
-        "width": 560,
-        "height": 133.3125
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 64,
-        "y": 263.8125,
-        "width": 560,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 64,
-        "y": 295.8125,
-        "width": 400.265625,
-        "height": 64.78125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 64,
-        "y": 513.78125,
-        "width": 334,
-        "height": 17.59375
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 1280,
       "height": 800
     },
     "scrollWidth": 1280,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1094
-  },
-  {
     "width": 1280,
     "height": 800,
-    "level": "skills",
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
     "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1302",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
+      "left": 0,
+      "top": 0,
+      "right": 1280,
       "bottom": 800,
-      "right": 1280
+      "width": 1280,
+      "height": 800
     },
     "chapterBox": {
-      "x": 64,
-      "y": 74,
-      "width": 660,
-      "height": 546,
-      "bottom": 620,
-      "right": 724
+      "left": 90,
+      "top": 88,
+      "right": 710,
+      "bottom": 660,
+      "width": 620,
+      "height": 572
     },
     "character": {
-      "x": 928,
-      "y": 45,
-      "width": 166,
-      "height": 227,
-      "bottom": 272,
-      "right": 1094
+      "left": 867,
+      "top": 462,
+      "right": 1027,
+      "bottom": 680,
+      "width": 160,
+      "height": 218
     },
-    "bubble": {
-      "x": 830,
-      "y": 50,
-      "width": 104,
-      "height": 44,
-      "bottom": 94,
-      "right": 934
+    "landmark": {
+      "left": 1024,
+      "top": 486,
+      "right": 1203,
+      "bottom": 680,
+      "width": 179,
+      "height": 194
+    },
+    "world": {
+      "left": -834,
+      "top": 0,
+      "right": 6846,
+      "bottom": 800,
+      "width": 7680,
+      "height": 800
     },
     "rail": {
-      "x": 1218,
-      "y": 264,
-      "width": 48,
-      "height": 273,
-      "bottom": 537,
-      "right": 1266
+      "left": 1220,
+      "top": 285,
+      "right": 1260,
+      "bottom": 515,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1280,
-      "height": 76,
-      "bottom": 18,
-      "right": 1280
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
@@ -1290,5463 +655,2434 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 546,
-      "scroll": 546
+      "client": 572,
+      "scroll": 572
     },
-    "panel": {
-      "x": 64,
-      "y": 74,
-      "width": 660,
-      "height": 546,
-      "bottom": 620,
-      "right": 724
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1280,
+      "height": 800
     },
-    "guide": null,
-    "fish": {
-      "x": 746,
-      "y": 99,
-      "width": 300,
-      "height": 496,
+    "scrollWidth": 1280,
+    "width": 1280,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "work",
+    "theme": "light",
+    "progress": "0.3300",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1280,
+      "bottom": 800,
+      "width": 1280,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 90,
+      "top": 88,
+      "right": 710,
+      "bottom": 511,
+      "width": 620,
+      "height": 423
+    },
+    "character": {
+      "left": 867,
+      "top": 462,
+      "right": 1027,
+      "bottom": 680,
+      "width": 160,
+      "height": 218
+    },
+    "landmark": {
+      "left": 1024,
+      "top": 486,
+      "right": 1203,
+      "bottom": 680,
+      "width": 179,
+      "height": 194
+    },
+    "world": {
+      "left": -2112,
+      "top": 0,
+      "right": 5568,
+      "bottom": 800,
+      "width": 7680,
+      "height": 800
+    },
+    "rail": {
+      "left": 1220,
+      "top": 285,
+      "right": 1260,
+      "bottom": 515,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 423,
+      "scroll": 423
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scrollWidth": 1280,
+    "width": 1280,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5086",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1280,
+      "bottom": 800,
+      "width": 1280,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 90,
+      "top": 88,
+      "right": 710,
+      "bottom": 648,
+      "width": 620,
+      "height": 560
+    },
+    "character": {
+      "left": 867,
+      "top": 462,
+      "right": 1027,
+      "bottom": 680,
+      "width": 160,
+      "height": 218
+    },
+    "landmark": {
+      "left": 1024,
+      "top": 486,
+      "right": 1203,
+      "bottom": 680,
+      "width": 179,
+      "height": 194
+    },
+    "world": {
+      "left": -3255,
+      "top": 0,
+      "right": 4425,
+      "bottom": 800,
+      "width": 7680,
+      "height": 800
+    },
+    "rail": {
+      "left": 1220,
+      "top": 285,
+      "right": 1260,
+      "bottom": 515,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 560,
+      "scroll": 560
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scrollWidth": 1280,
+    "width": 1280,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7407",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1280,
+      "bottom": 800,
+      "width": 1280,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 90,
+      "top": 88,
+      "right": 770,
+      "bottom": 486,
+      "width": 680,
+      "height": 398
+    },
+    "character": {
+      "left": 867,
+      "top": 462,
+      "right": 1027,
+      "bottom": 680,
+      "width": 160,
+      "height": 218
+    },
+    "landmark": {
+      "left": 1024,
+      "top": 486,
+      "right": 1203,
+      "bottom": 680,
+      "width": 179,
+      "height": 194
+    },
+    "world": {
+      "left": -4741,
+      "top": 0,
+      "right": 2939,
+      "bottom": 800,
+      "width": 7680,
+      "height": 800
+    },
+    "rail": {
+      "left": 1220,
+      "top": 285,
+      "right": 1260,
+      "bottom": 515,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 398,
+      "scroll": 398
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scrollWidth": 1280,
+    "width": 1280,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8909",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1280,
+      "bottom": 800,
+      "width": 1280,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 90,
+      "top": 88,
+      "right": 770,
+      "bottom": 521,
+      "width": 680,
+      "height": 433
+    },
+    "character": {
+      "left": 867,
+      "top": 462,
+      "right": 1027,
+      "bottom": 680,
+      "width": 160,
+      "height": 218
+    },
+    "landmark": {
+      "left": 1024,
+      "top": 486,
+      "right": 1203,
+      "bottom": 680,
+      "width": 179,
+      "height": 194
+    },
+    "world": {
+      "left": -5702,
+      "top": 0,
+      "right": 1978,
+      "bottom": 800,
+      "width": 7680,
+      "height": 800
+    },
+    "rail": {
+      "left": 1220,
+      "top": 285,
+      "right": 1260,
+      "bottom": 515,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 433,
+      "scroll": 433
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "scrollWidth": 1280,
+    "width": 1280,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0012",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1024,
+      "bottom": 768,
+      "width": 1024,
+      "height": 768
+    },
+    "chapterBox": {
+      "left": 72,
+      "top": 88,
+      "right": 572,
+      "bottom": 586,
+      "width": 500,
+      "height": 498
+    },
+    "character": {
+      "left": 673,
+      "top": 478,
+      "right": 801,
+      "bottom": 653,
+      "width": 128,
+      "height": 175
+    },
+    "landmark": {
+      "left": 840,
+      "top": 498,
+      "right": 983,
+      "bottom": 653,
+      "width": 143,
+      "height": 155
+    },
+    "world": {
+      "left": -6,
+      "top": 0,
+      "right": 6138,
+      "bottom": 768,
+      "width": 6144,
+      "height": 768
+    },
+    "rail": {
+      "left": 964,
+      "top": 269,
+      "right": 1004,
+      "bottom": 499,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 498,
+      "scroll": 498
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "scrollWidth": 1024,
+    "width": 1024,
+    "height": 768,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1302",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1024,
+      "bottom": 768,
+      "width": 1024,
+      "height": 768
+    },
+    "chapterBox": {
+      "left": 72,
+      "top": 88,
+      "right": 572,
+      "bottom": 688,
+      "width": 500,
+      "height": 600
+    },
+    "character": {
+      "left": 673,
+      "top": 478,
+      "right": 801,
+      "bottom": 653,
+      "width": 128,
+      "height": 175
+    },
+    "landmark": {
+      "left": 840,
+      "top": 498,
+      "right": 983,
+      "bottom": 653,
+      "width": 143,
+      "height": 155
+    },
+    "world": {
+      "left": -667,
+      "top": 0,
+      "right": 5477,
+      "bottom": 768,
+      "width": 6144,
+      "height": 768
+    },
+    "rail": {
+      "left": 964,
+      "top": 269,
+      "right": 1004,
+      "bottom": 499,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 600,
+      "scroll": 600
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "scrollWidth": 1024,
+    "width": 1024,
+    "height": 768,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "work",
+    "theme": "light",
+    "progress": "0.3299",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1024,
+      "bottom": 768,
+      "width": 1024,
+      "height": 768
+    },
+    "chapterBox": {
+      "left": 72,
+      "top": 88,
+      "right": 572,
+      "bottom": 539,
+      "width": 500,
+      "height": 451
+    },
+    "character": {
+      "left": 673,
+      "top": 478,
+      "right": 801,
+      "bottom": 653,
+      "width": 128,
+      "height": 175
+    },
+    "landmark": {
+      "left": 840,
+      "top": 498,
+      "right": 983,
+      "bottom": 653,
+      "width": 143,
+      "height": 155
+    },
+    "world": {
+      "left": -1689,
+      "top": 0,
+      "right": 4455,
+      "bottom": 768,
+      "width": 6144,
+      "height": 768
+    },
+    "rail": {
+      "left": 964,
+      "top": 269,
+      "right": 1004,
+      "bottom": 499,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 451,
+      "scroll": 451
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "scrollWidth": 1024,
+    "width": 1024,
+    "height": 768,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5085",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1024,
+      "bottom": 768,
+      "width": 1024,
+      "height": 768
+    },
+    "chapterBox": {
+      "left": 72,
+      "top": 88,
+      "right": 572,
+      "bottom": 676,
+      "width": 500,
+      "height": 588
+    },
+    "character": {
+      "left": 673,
+      "top": 478,
+      "right": 801,
+      "bottom": 653,
+      "width": 128,
+      "height": 175
+    },
+    "landmark": {
+      "left": 840,
+      "top": 498,
+      "right": 983,
+      "bottom": 653,
+      "width": 143,
+      "height": 155
+    },
+    "world": {
+      "left": -2603,
+      "top": 0,
+      "right": 3541,
+      "bottom": 768,
+      "width": 6144,
+      "height": 768
+    },
+    "rail": {
+      "left": 964,
+      "top": 269,
+      "right": 1004,
+      "bottom": 499,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 588,
+      "scroll": 588
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "scrollWidth": 1024,
+    "width": 1024,
+    "height": 768,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7407",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1024,
+      "bottom": 768,
+      "width": 1024,
+      "height": 768
+    },
+    "chapterBox": {
+      "left": 72,
+      "top": 88,
+      "right": 572,
+      "bottom": 474,
+      "width": 500,
+      "height": 386
+    },
+    "character": {
+      "left": 673,
+      "top": 478,
+      "right": 801,
+      "bottom": 653,
+      "width": 128,
+      "height": 175
+    },
+    "landmark": {
+      "left": 840,
+      "top": 498,
+      "right": 983,
+      "bottom": 653,
+      "width": 143,
+      "height": 155
+    },
+    "world": {
+      "left": -3792,
+      "top": 0,
+      "right": 2352,
+      "bottom": 768,
+      "width": 6144,
+      "height": 768
+    },
+    "rail": {
+      "left": 964,
+      "top": 269,
+      "right": 1004,
+      "bottom": 499,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 386,
+      "scroll": 386
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "scrollWidth": 1024,
+    "width": 1024,
+    "height": 768,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8908",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 1024,
+      "bottom": 768,
+      "width": 1024,
+      "height": 768
+    },
+    "chapterBox": {
+      "left": 72,
+      "top": 88,
+      "right": 572,
+      "bottom": 511,
+      "width": 500,
+      "height": 423
+    },
+    "character": {
+      "left": 673,
+      "top": 478,
+      "right": 801,
+      "bottom": 653,
+      "width": 128,
+      "height": 175
+    },
+    "landmark": {
+      "left": 840,
+      "top": 498,
+      "right": 983,
+      "bottom": 653,
+      "width": 143,
+      "height": 155
+    },
+    "world": {
+      "left": -4561,
+      "top": 0,
+      "right": 1583,
+      "bottom": 768,
+      "width": 6144,
+      "height": 768
+    },
+    "rail": {
+      "left": 964,
+      "top": 269,
+      "right": 1004,
+      "bottom": 499,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 768,
+      "scroll": 768,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 423,
+      "scroll": 423
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "scrollWidth": 1024,
+    "width": 1024,
+    "height": 768,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0013",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 900,
+      "bottom": 700,
+      "width": 900,
+      "height": 700
+    },
+    "chapterBox": {
+      "left": 63,
+      "top": 88,
+      "right": 563,
+      "bottom": 574,
+      "width": 500,
+      "height": 486
+    },
+    "character": {
+      "left": 601,
+      "top": 442,
+      "right": 713,
       "bottom": 595,
-      "right": 1046
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 88,
-        "y": 97.5,
-        "width": 125.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 88,
-        "y": 126.5,
-        "width": 612,
-        "height": 54.15625
-      },
-      {
-        "tag": "P",
-        "text": "Ukuran ikan adalah level: teri, buntal, ",
-        "x": 88,
-        "y": 190.65625,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 88,
-        "y": 323.890625,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 88,
-        "y": 341.640625,
-        "width": 185.5,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 88,
-        "y": 369.640625,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 88,
-        "y": 400.03125,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 88,
-        "y": 432.1875,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 88,
-        "y": 464.34375,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 88,
-        "y": 496.5,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 88,
-        "y": 528.65625,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "P",
-        "text": "Dekati ikan atau sentuh untuk membaca ca",
-        "x": 756,
-        "y": 566.390625,
-        "width": 280,
-        "height": 32.6875
-      }
-    ],
-    "viewport": {
-      "width": 1280,
-      "height": 800
-    },
-    "scrollWidth": 1280,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1094
-  },
-  {
-    "width": 1280,
-    "height": 800,
-    "level": "work",
-    "chapter": "work",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "bottom": 800,
-      "right": 1280
-    },
-    "chapterBox": {
-      "x": 64,
-      "y": 74,
-      "width": 660,
-      "height": 488,
-      "bottom": 562,
-      "right": 724
-    },
-    "character": {
-      "x": 941,
-      "y": 173,
-      "width": 166,
-      "height": 227,
-      "bottom": 400,
-      "right": 1107
-    },
-    "bubble": {
-      "x": 843,
-      "y": 178,
-      "width": 104,
-      "height": 44,
-      "bottom": 222,
-      "right": 947
-    },
-    "rail": {
-      "x": 1218,
-      "y": 264,
-      "width": 48,
-      "height": 273,
-      "bottom": 537,
-      "right": 1266
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1280,
-      "height": 76,
-      "bottom": 18,
-      "right": 1280
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 488,
-      "scroll": 488
-    },
-    "panel": {
-      "x": 64,
-      "y": 74,
-      "width": 660,
-      "height": 488,
-      "bottom": 562,
-      "right": 724
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 86,
-        "y": 95.5,
-        "width": 161.765625,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 86,
-        "y": 124.5,
-        "width": 616,
-        "height": 54.15625
-      },
-      {
-        "tag": "P",
-        "text": "Base camp adalah ITERA. Setiap pos di at",
-        "x": 86,
-        "y": 188.65625,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 86,
-        "y": 335.84375,
-        "width": 112.359375,
-        "height": 18.59375
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 86,
-        "y": 359.4375,
-        "width": 616,
-        "height": 28.71875
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 86,
-        "y": 393.15625,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 86,
-        "y": 416.75,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 86,
-        "y": 440.34375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 86,
-        "y": 463.9375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 86,
-        "y": 490.53125,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 216.546875,
-        "y": 490.53125,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 327.46875,
-        "y": 490.53125,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 447.984375,
-        "y": 490.53125,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 86,
-        "y": 521.21875,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
-    "viewport": {
-      "width": 1280,
-      "height": 800
-    },
-    "scrollWidth": 1280,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1107
-  },
-  {
-    "width": 1280,
-    "height": 800,
-    "level": "projects",
-    "chapter": "projects",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "bottom": 800,
-      "right": 1280
-    },
-    "chapterBox": {
-      "x": 64,
-      "y": 74,
-      "width": 660,
-      "height": 678,
-      "bottom": 752,
-      "right": 724
-    },
-    "character": {
-      "x": 966,
-      "y": 149,
-      "width": 166,
-      "height": 227,
-      "bottom": 376,
-      "right": 1133
-    },
-    "bubble": {
-      "x": 868,
-      "y": 154,
-      "width": 104,
-      "height": 44,
-      "bottom": 198,
-      "right": 972
-    },
-    "rail": {
-      "x": 1218,
-      "y": 264,
-      "width": 48,
-      "height": 273,
-      "bottom": 537,
-      "right": 1266
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1280,
-      "height": 76,
-      "bottom": 18,
-      "right": 1280
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 678,
-      "scroll": 709
-    },
-    "panel": {
-      "x": 64,
-      "y": 74,
-      "width": 660,
-      "height": 709,
-      "bottom": 783,
-      "right": 724
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 86,
-        "y": 94.5,
-        "width": 144.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 86,
-        "y": 123.5,
-        "width": 616,
-        "height": 54.15625
-      },
-      {
-        "tag": "P",
-        "text": "Tujuh lantai, satu lift. Showcase di lan",
-        "x": 86,
-        "y": 187.65625,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 86,
-        "y": 307.5,
-        "width": 270.34375,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 86,
-        "y": 325.25,
-        "width": 270.34375,
-        "height": 22
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 86,
-        "y": 350.25,
-        "width": 270.34375,
-        "height": 15.390625
-      }
-    ],
-    "viewport": {
-      "width": 1280,
-      "height": 800
-    },
-    "scrollWidth": 1280,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1132
-  },
-  {
-    "width": 1280,
-    "height": 800,
-    "level": "honors",
-    "chapter": "honors",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "bottom": 800,
-      "right": 1280
-    },
-    "chapterBox": {
-      "x": 64,
-      "y": 74,
-      "width": 700,
-      "height": 525,
-      "bottom": 599,
-      "right": 764
-    },
-    "character": {
-      "x": 954,
-      "y": 61,
-      "width": 166,
-      "height": 227,
-      "bottom": 288,
-      "right": 1120
-    },
-    "bubble": {
-      "x": 856,
-      "y": 66,
-      "width": 104,
-      "height": 44,
-      "bottom": 110,
-      "right": 960
-    },
-    "rail": {
-      "x": 1218,
-      "y": 264,
-      "width": 48,
-      "height": 273,
-      "bottom": 537,
-      "right": 1266
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1280,
-      "height": 76,
-      "bottom": 18,
-      "right": 1280
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 525,
-      "scroll": 525
-    },
-    "panel": {
-      "x": 64,
-      "y": 74,
-      "width": 700,
-      "height": 525,
-      "bottom": 599,
-      "right": 764
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 64,
-        "y": 79.5,
-        "width": 98.359375,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 64,
-        "y": 108.5,
-        "width": 700,
-        "height": 54.15625
-      },
-      {
-        "tag": "P",
-        "text": "Enam pencapaian sebagai rasi bintang. De",
-        "x": 64,
-        "y": 172.65625,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 64,
-        "y": 486.4375,
-        "width": 508,
-        "height": 17.25
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 64,
-        "y": 506.6875,
-        "width": 508,
-        "height": 30.71875
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 64,
-        "y": 542.40625,
-        "width": 508,
-        "height": 17.25
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 64,
-        "y": 564.65625,
-        "width": 508,
-        "height": 34.5
-      }
-    ],
-    "viewport": {
-      "width": 1280,
-      "height": 800
-    },
-    "scrollWidth": 1280,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1120
-  },
-  {
-    "width": 1280,
-    "height": 800,
-    "level": "contact",
-    "chapter": "contact",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1280,
-      "height": 800,
-      "bottom": 800,
-      "right": 1280
-    },
-    "chapterBox": {
-      "x": 64,
-      "y": 74,
-      "width": 700,
-      "height": 533,
-      "bottom": 607,
-      "right": 764
-    },
-    "character": {
-      "x": 954,
-      "y": 21,
-      "width": 166,
-      "height": 227,
-      "bottom": 248,
-      "right": 1120
-    },
-    "bubble": {
-      "x": 856,
-      "y": 26,
-      "width": 104,
-      "height": 44,
-      "bottom": 70,
-      "right": 960
-    },
-    "rail": {
-      "x": 1218,
-      "y": 264,
-      "width": 48,
-      "height": 273,
-      "bottom": 537,
-      "right": 1266
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1280,
-      "height": 76,
-      "bottom": 18,
-      "right": 1280
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 533,
-      "scroll": 533
-    },
-    "panel": {
-      "x": 64,
-      "y": 74,
-      "width": 700,
-      "height": 533,
-      "bottom": 607,
-      "right": 764
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 64,
-        "y": 79.5,
-        "width": 140.125,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 64,
-        "y": 108.5,
-        "width": 700,
-        "height": 54.15625
-      },
-      {
-        "tag": "P",
-        "text": "Parasut membawa perjalanan kembali ke Ja",
-        "x": 64,
-        "y": 172.65625,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 275.328125,
-        "y": 280.5,
-        "width": 256.671875,
-        "height": 16
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 78,
-        "y": 578.921875,
-        "width": 452,
-        "height": 15
-      },
-      {
-        "tag": "P",
-        "text": "Langsung",
-        "x": 564,
-        "y": 232.5,
-        "width": 200,
-        "height": 15.75
-      },
-      {
-        "tag": "P",
-        "text": "Available immediately · Bukittinggi, Wes",
-        "x": 564,
-        "y": 281.25,
-        "width": 200,
-        "height": 31.5
-      },
-      {
-        "tag": "P",
-        "text": "Suka halaman ini? Semua ilustrasi, kode,",
-        "x": 564,
-        "y": 470.75,
-        "width": 200,
-        "height": 73
-      }
-    ],
-    "viewport": {
-      "width": 1280,
-      "height": 800
-    },
-    "scrollWidth": 1280,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 1120
-  },
-  {
-    "width": 1024,
-    "height": 768,
-    "level": "hello",
-    "chapter": "hello",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1024,
-      "height": 768,
-      "bottom": 768,
-      "right": 1024
-    },
-    "chapterBox": {
-      "x": 51,
-      "y": 70,
-      "width": 877,
-      "height": 429,
-      "bottom": 499,
-      "right": 928
-    },
-    "character": {
-      "x": 742,
-      "y": 141,
-      "width": 133,
-      "height": 182,
-      "bottom": 323,
-      "right": 876
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 962,
-      "y": 248,
-      "width": 48,
-      "height": 273,
-      "bottom": 521,
-      "right": 1010
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1024,
-      "height": 76,
-      "bottom": 18,
-      "right": 1024
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 768,
-      "scroll": 768,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 429,
-      "scroll": 429
-    },
-    "panel": {
-      "x": 51,
-      "y": 70,
-      "width": 560,
-      "height": 429,
-      "bottom": 499,
-      "right": 611
-    },
-    "guide": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 51.1875,
-        "y": 75.5,
-        "width": 135.953125,
-        "height": 25
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 51.1875,
-        "y": 110.5,
-        "width": 560,
-        "height": 106.625
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 51.1875,
-        "y": 233.125,
-        "width": 560,
-        "height": 20
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 51.1875,
-        "y": 261.125,
-        "width": 400.265625,
-        "height": 64.78125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 51.1875,
-        "y": 479.09375,
-        "width": 334,
-        "height": 17.59375
-      }
-    ],
-    "viewport": {
-      "width": 1024,
-      "height": 768
-    },
-    "scrollWidth": 1024,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 875
-  },
-  {
-    "width": 1024,
-    "height": 768,
-    "level": "skills",
-    "chapter": "skills",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1024,
-      "height": 768,
-      "bottom": 768,
-      "right": 1024
-    },
-    "chapterBox": {
-      "x": 51,
-      "y": 70,
-      "width": 660,
-      "height": 535,
-      "bottom": 605,
-      "right": 711
-    },
-    "character": {
-      "x": 742,
-      "y": 80,
-      "width": 133,
-      "height": 182,
-      "bottom": 261,
-      "right": 876
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 962,
-      "y": 248,
-      "width": 48,
-      "height": 273,
-      "bottom": 521,
-      "right": 1010
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1024,
-      "height": 76,
-      "bottom": 18,
-      "right": 1024
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 768,
-      "scroll": 768,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 535,
-      "scroll": 535
-    },
-    "panel": {
-      "x": 51,
-      "y": 70,
-      "width": 660,
-      "height": 535,
-      "bottom": 605,
-      "right": 711
-    },
-    "guide": null,
-    "fish": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 75.1875,
-        "y": 93.5,
-        "width": 125.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 75.1875,
-        "y": 122.5,
-        "width": 612,
-        "height": 43.328125
-      },
-      {
-        "tag": "P",
-        "text": "Ukuran ikan adalah level: teri, buntal, ",
-        "x": 75.1875,
-        "y": 175.828125,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 75.1875,
-        "y": 309.0625,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 75.1875,
-        "y": 326.8125,
-        "width": 185.5,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 75.1875,
-        "y": 354.8125,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 75.1875,
-        "y": 385.203125,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 75.1875,
-        "y": 417.359375,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 75.1875,
-        "y": 449.515625,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 75.1875,
-        "y": 481.671875,
-        "width": 612,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 75.1875,
-        "y": 513.828125,
-        "width": 612,
-        "height": 30.15625
-      }
-    ],
-    "viewport": {
-      "width": 1024,
-      "height": 768
-    },
-    "scrollWidth": 1024,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 875
-  },
-  {
-    "width": 1024,
-    "height": 768,
-    "level": "work",
-    "chapter": "work",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1024,
-      "height": 768,
-      "bottom": 768,
-      "right": 1024
-    },
-    "chapterBox": {
-      "x": 51,
-      "y": 70,
-      "width": 660,
-      "height": 471,
-      "bottom": 541,
-      "right": 711
-    },
-    "character": {
-      "x": 753,
-      "y": 202,
-      "width": 133,
-      "height": 182,
-      "bottom": 384,
-      "right": 886
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 962,
-      "y": 248,
-      "width": 48,
-      "height": 273,
-      "bottom": 521,
-      "right": 1010
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1024,
-      "height": 76,
-      "bottom": 18,
-      "right": 1024
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 768,
-      "scroll": 768,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 471,
-      "scroll": 471
-    },
-    "panel": {
-      "x": 51,
-      "y": 70,
-      "width": 660,
-      "height": 471,
-      "bottom": 541,
-      "right": 711
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 73.1875,
-        "y": 91.5,
-        "width": 161.765625,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 73.1875,
-        "y": 120.5,
-        "width": 616,
-        "height": 43.328125
-      },
-      {
-        "tag": "P",
-        "text": "Base camp adalah ITERA. Setiap pos di at",
-        "x": 73.1875,
-        "y": 173.828125,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 73.1875,
-        "y": 321.015625,
-        "width": 112.359375,
-        "height": 18.59375
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 73.1875,
-        "y": 344.609375,
-        "width": 616,
-        "height": 22.96875
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 73.1875,
-        "y": 372.578125,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 73.1875,
-        "y": 396.171875,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 73.1875,
-        "y": 419.765625,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 73.1875,
-        "y": 443.359375,
-        "width": 616,
-        "height": 18.59375
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 73.1875,
-        "y": 469.953125,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 203.734375,
-        "y": 469.953125,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 314.65625,
-        "y": 469.953125,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 435.171875,
-        "y": 469.953125,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 73.1875,
-        "y": 500.640625,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
-    "viewport": {
-      "width": 1024,
-      "height": 768
-    },
-    "scrollWidth": 1024,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 886
-  },
-  {
-    "width": 1024,
-    "height": 768,
-    "level": "projects",
-    "chapter": "projects",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1024,
-      "height": 768,
-      "bottom": 768,
-      "right": 1024
-    },
-    "chapterBox": {
-      "x": 51,
-      "y": 70,
-      "width": 660,
-      "height": 650,
-      "bottom": 720,
-      "right": 711
-    },
-    "character": {
-      "x": 773,
-      "y": 179,
-      "width": 133,
-      "height": 182,
-      "bottom": 361,
-      "right": 906
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 962,
-      "y": 248,
-      "width": 48,
-      "height": 273,
-      "bottom": 521,
-      "right": 1010
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1024,
-      "height": 76,
-      "bottom": 18,
-      "right": 1024
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 768,
-      "scroll": 768,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 650,
-      "scroll": 698
-    },
-    "panel": {
-      "x": 51,
-      "y": 70,
-      "width": 660,
-      "height": 698,
-      "bottom": 768,
-      "right": 711
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 73.1875,
-        "y": 90.5,
-        "width": 144.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 73.1875,
-        "y": 119.5,
-        "width": 616,
-        "height": 43.328125
-      },
-      {
-        "tag": "P",
-        "text": "Tujuh lantai, satu lift. Showcase di lan",
-        "x": 73.1875,
-        "y": 172.828125,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 73.1875,
-        "y": 292.671875,
-        "width": 270.34375,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 73.1875,
-        "y": 310.421875,
-        "width": 270.34375,
-        "height": 22
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 73.1875,
-        "y": 335.421875,
-        "width": 270.34375,
-        "height": 15.390625
-      }
-    ],
-    "viewport": {
-      "width": 1024,
-      "height": 768
-    },
-    "scrollWidth": 1024,
-    "sceneCount": 2,
-    "stageTransition": "0.0035",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 906
-  },
-  {
-    "width": 1024,
-    "height": 768,
-    "level": "honors",
-    "chapter": "honors",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1024,
-      "height": 768,
-      "bottom": 768,
-      "right": 1024
-    },
-    "chapterBox": {
-      "x": 51,
-      "y": 70,
-      "width": 700,
-      "height": 508,
-      "bottom": 578,
-      "right": 751
-    },
-    "character": {
-      "x": 763,
-      "y": 95,
-      "width": 133,
-      "height": 182,
-      "bottom": 276,
-      "right": 896
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 962,
-      "y": 248,
-      "width": 48,
-      "height": 273,
-      "bottom": 521,
-      "right": 1010
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1024,
-      "height": 76,
-      "bottom": 18,
-      "right": 1024
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 768,
-      "scroll": 768,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 508,
-      "scroll": 508
-    },
-    "panel": {
-      "x": 51,
-      "y": 70,
-      "width": 700,
-      "height": 508,
-      "bottom": 578,
-      "right": 751
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 51.1875,
-        "y": 75.5,
-        "width": 98.359375,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 51.1875,
-        "y": 104.5,
-        "width": 700,
-        "height": 43.328125
-      },
-      {
-        "tag": "P",
-        "text": "Enam pencapaian sebagai rasi bintang. De",
-        "x": 51.1875,
-        "y": 157.828125,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 51.1875,
-        "y": 471.609375,
-        "width": 508,
-        "height": 17.25
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 51.1875,
-        "y": 491.859375,
-        "width": 508,
-        "height": 24.578125
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 51.1875,
-        "y": 521.4375,
-        "width": 508,
-        "height": 17.25
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 51.1875,
-        "y": 543.6875,
-        "width": 508,
-        "height": 34.5
-      }
-    ],
-    "viewport": {
-      "width": 1024,
-      "height": 768
-    },
-    "scrollWidth": 1024,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 896
-  },
-  {
-    "width": 1024,
-    "height": 768,
-    "level": "contact",
-    "chapter": "contact",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 1024,
-      "height": 768,
-      "bottom": 768,
-      "right": 1024
-    },
-    "chapterBox": {
-      "x": 51,
-      "y": 70,
-      "width": 700,
-      "height": 522,
-      "bottom": 592,
-      "right": 751
-    },
-    "character": {
-      "x": 763,
-      "y": 57,
-      "width": 133,
-      "height": 182,
-      "bottom": 238,
-      "right": 896
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 962,
-      "y": 248,
-      "width": 48,
-      "height": 273,
-      "bottom": 521,
-      "right": 1010
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 1024,
-      "height": 76,
-      "bottom": 18,
-      "right": 1024
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 768,
-      "scroll": 768,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 522,
-      "scroll": 522
-    },
-    "panel": {
-      "x": 51,
-      "y": 70,
-      "width": 700,
-      "height": 522,
-      "bottom": 592,
-      "right": 751
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 51.1875,
-        "y": 75.5,
-        "width": 140.125,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 51.1875,
-        "y": 104.5,
-        "width": 700,
-        "height": 43.328125
-      },
-      {
-        "tag": "P",
-        "text": "Parasut membawa perjalanan kembali ke Ja",
-        "x": 51.1875,
-        "y": 157.828125,
-        "width": 442.859375,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 262.515625,
-        "y": 265.671875,
-        "width": 256.671875,
-        "height": 16
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 65.1875,
-        "y": 564.09375,
-        "width": 452,
-        "height": 15
-      },
-      {
-        "tag": "P",
-        "text": "Langsung",
-        "x": 551.1875,
-        "y": 217.671875,
-        "width": 200,
-        "height": 15.75
-      },
-      {
-        "tag": "P",
-        "text": "Available immediately · Bukittinggi, Wes",
-        "x": 551.1875,
-        "y": 266.421875,
-        "width": 200,
-        "height": 31.5
-      },
-      {
-        "tag": "P",
-        "text": "Suka halaman ini? Semua ilustrasi, kode,",
-        "x": 551.1875,
-        "y": 455.921875,
-        "width": 200,
-        "height": 73
-      }
-    ],
-    "viewport": {
-      "width": 1024,
-      "height": 768
-    },
-    "scrollWidth": 1024,
-    "sceneCount": 2,
-    "stageTransition": "0.0007",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 896
-  },
-  {
-    "width": 900,
-    "height": 700,
-    "level": "hello",
-    "chapter": "hello",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 900,
-      "height": 700,
+      "width": 113,
+      "height": 153
+    },
+    "landmark": {
+      "left": 738,
+      "top": 459,
+      "right": 864,
+      "bottom": 595,
+      "width": 126,
+      "height": 137
+    },
+    "world": {
+      "left": -6,
+      "top": 0,
+      "right": 5394,
       "bottom": 700,
-      "right": 900
-    },
-    "chapterBox": {
-      "x": 45,
-      "y": 58,
-      "width": 773,
-      "height": 417,
-      "bottom": 475,
-      "right": 818
-    },
-    "character": {
-      "x": 653,
-      "y": 134,
-      "width": 117,
-      "height": 160,
-      "bottom": 294,
-      "right": 770
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "width": 5400,
+      "height": 700
     },
     "rail": {
-      "x": 838,
-      "y": 214,
-      "width": 48,
-      "height": 273,
-      "bottom": 487,
-      "right": 886
+      "left": 840,
+      "top": 235,
+      "right": 880,
+      "bottom": 465,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
+      "width": 0,
+      "height": 0
     },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 900,
-      "height": 76,
-      "bottom": 18,
-      "right": 900
-    },
-    "headerVisible": true,
     "railVisible": true,
     "mobileBarVisible": false,
     "contentScroll": {
       "client": 700,
       "scroll": 700,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 417,
-      "scroll": 417
-    },
-    "panel": {
-      "x": 45,
-      "y": 58,
-      "width": 560,
-      "height": 417,
-      "bottom": 475,
-      "right": 605
-    },
-    "guide": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 45,
-        "y": 63.5,
-        "width": 135.953125,
-        "height": 25
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 45,
-        "y": 98.5,
-        "width": 560,
-        "height": 93.71875
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 45,
-        "y": 208.21875,
-        "width": 560,
-        "height": 20
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 45,
-        "y": 236.21875,
-        "width": 400.265625,
-        "height": 64.78125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 45,
-        "y": 454.1875,
-        "width": 334,
-        "height": 17.59375
-      }
-    ],
-    "viewport": {
-      "width": 900,
-      "height": 700
-    },
-    "scrollWidth": 900,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 770
-  },
-  {
-    "width": 900,
-    "height": 700,
-    "level": "skills",
-    "chapter": "skills",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 900,
-      "height": 700,
-      "bottom": 700,
-      "right": 900
-    },
-    "chapterBox": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 478,
-      "bottom": 536,
-      "right": 549
-    },
-    "character": {
-      "x": 653,
-      "y": 78,
-      "width": 117,
-      "height": 160,
-      "bottom": 238,
-      "right": 770
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 838,
-      "y": 214,
-      "width": 48,
-      "height": 273,
-      "bottom": 487,
-      "right": 886
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 900,
-      "height": 76,
-      "bottom": 18,
-      "right": 900
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 700,
-      "scroll": 700,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 478,
-      "scroll": 478
-    },
-    "panel": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 478,
-      "bottom": 536,
-      "right": 549
-    },
-    "guide": null,
-    "fish": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 69,
-        "y": 81.5,
-        "width": 125.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 69,
-        "y": 110.5,
-        "width": 456,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 69,
-        "y": 240.15625,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 69,
-        "y": 257.90625,
-        "width": 185.5,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 69,
-        "y": 285.90625,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 69,
-        "y": 316.296875,
-        "width": 456,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 69,
-        "y": 348.453125,
-        "width": 456,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 69,
-        "y": 380.609375,
-        "width": 456,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 69,
-        "y": 412.765625,
-        "width": 456,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 69,
-        "y": 444.921875,
-        "width": 456,
-        "height": 30.15625
-      }
-    ],
-    "viewport": {
-      "width": 900,
-      "height": 700
-    },
-    "scrollWidth": 900,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 770
-  },
-  {
-    "width": 900,
-    "height": 700,
-    "level": "work",
-    "chapter": "work",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 900,
-      "height": 700,
-      "bottom": 700,
-      "right": 900
-    },
-    "chapterBox": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 413,
-      "bottom": 471,
-      "right": 549
-    },
-    "character": {
-      "x": 662,
-      "y": 190,
-      "width": 117,
-      "height": 160,
-      "bottom": 350,
-      "right": 779
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 838,
-      "y": 214,
-      "width": 48,
-      "height": 273,
-      "bottom": 487,
-      "right": 886
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 900,
-      "height": 76,
-      "bottom": 18,
-      "right": 900
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 700,
-      "scroll": 700,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 413,
-      "scroll": 413
-    },
-    "panel": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 413,
-      "bottom": 471,
-      "right": 549
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 67,
-        "y": 79.5,
-        "width": 161.765625,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 67,
-        "y": 108.5,
-        "width": 460,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 67,
-        "y": 252.109375,
-        "width": 112.359375,
-        "height": 18.59375
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 67,
-        "y": 275.703125,
-        "width": 460,
-        "height": 22.015625
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 67,
-        "y": 302.71875,
-        "width": 460,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 67,
-        "y": 326.3125,
-        "width": 460,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 67,
-        "y": 349.90625,
-        "width": 460,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 67,
-        "y": 373.5,
-        "width": 460,
-        "height": 18.59375
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 67,
-        "y": 400.09375,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 197.546875,
-        "y": 400.09375,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 308.46875,
-        "y": 400.09375,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 67,
-        "y": 430.78125,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 195.40625,
-        "y": 430.78125,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
-    "viewport": {
-      "width": 900,
-      "height": 700
-    },
-    "scrollWidth": 900,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 779
-  },
-  {
-    "width": 900,
-    "height": 700,
-    "level": "projects",
-    "chapter": "projects",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 900,
-      "height": 700,
-      "bottom": 700,
-      "right": 900
-    },
-    "chapterBox": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 576,
-      "bottom": 634,
-      "right": 549
-    },
-    "character": {
-      "x": 680,
-      "y": 169,
-      "width": 117,
-      "height": 160,
-      "bottom": 329,
-      "right": 797
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 838,
-      "y": 214,
-      "width": 48,
-      "height": 273,
-      "bottom": 487,
-      "right": 886
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 900,
-      "height": 76,
-      "bottom": 18,
-      "right": 900
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 700,
-      "scroll": 700,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 576,
-      "scroll": 576
-    },
-    "panel": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 576,
-      "bottom": 634,
-      "right": 549
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 67,
-        "y": 78.5,
-        "width": 144.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 67,
-        "y": 107.5,
-        "width": 460,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 67,
-        "y": 223.765625,
-        "width": 270.34375,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 67,
-        "y": 241.515625,
-        "width": 270.34375,
-        "height": 22
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 67,
-        "y": 266.515625,
-        "width": 270.34375,
-        "height": 15.390625
-      }
-    ],
-    "viewport": {
-      "width": 900,
-      "height": 700
-    },
-    "scrollWidth": 900,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 797
-  },
-  {
-    "width": 900,
-    "height": 700,
-    "level": "honors",
-    "chapter": "honors",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 900,
-      "height": 700,
-      "bottom": 700,
-      "right": 900
-    },
-    "chapterBox": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 558,
-      "bottom": 616,
-      "right": 549
-    },
-    "character": {
-      "x": 671,
-      "y": 92,
-      "width": 117,
-      "height": 160,
-      "bottom": 252,
-      "right": 788
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 838,
-      "y": 214,
-      "width": 48,
-      "height": 273,
-      "bottom": 487,
-      "right": 886
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 900,
-      "height": 76,
-      "bottom": 18,
-      "right": 900
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 700,
-      "scroll": 700,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 558,
-      "scroll": 558
-    },
-    "panel": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 558,
-      "bottom": 616,
-      "right": 549
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 45,
-        "y": 63.5,
-        "width": 98.359375,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 45,
-        "y": 92.5,
-        "width": 504,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 45,
-        "y": 486.171875,
-        "width": 312,
-        "height": 17.25
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 45,
-        "y": 506.421875,
-        "width": 312,
-        "height": 48
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 45,
-        "y": 559.421875,
-        "width": 312,
-        "height": 17.25
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 45,
-        "y": 581.671875,
-        "width": 312,
-        "height": 34.5
-      }
-    ],
-    "viewport": {
-      "width": 900,
-      "height": 700
-    },
-    "scrollWidth": 900,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 788
-  },
-  {
-    "width": 900,
-    "height": 700,
-    "level": "contact",
-    "chapter": "contact",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 900,
-      "height": 700,
-      "bottom": 700,
-      "right": 900
-    },
-    "chapterBox": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 465,
-      "bottom": 523,
-      "right": 549
-    },
-    "character": {
-      "x": 671,
-      "y": 57,
-      "width": 117,
-      "height": 160,
-      "bottom": 217,
-      "right": 788
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 838,
-      "y": 214,
-      "width": 48,
-      "height": 273,
-      "bottom": 487,
-      "right": 886
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 900,
-      "height": 76,
-      "bottom": 18,
-      "right": 900
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 700,
-      "scroll": 700,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 465,
-      "scroll": 465
-    },
-    "panel": {
-      "x": 45,
-      "y": 58,
-      "width": 504,
-      "height": 465,
-      "bottom": 523,
-      "right": 549
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 45,
-        "y": 63.5,
-        "width": 140.125,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 45,
-        "y": 92.5,
-        "width": 504,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 267,
-        "y": 196.765625,
-        "width": 270,
-        "height": 16
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 59,
-        "y": 495.1875,
-        "width": 476,
-        "height": 15
-      }
-    ],
-    "viewport": {
-      "width": 900,
-      "height": 700
-    },
-    "scrollWidth": 900,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 788
-  },
-  {
-    "width": 768,
-    "height": 1024,
-    "level": "hello",
-    "chapter": "hello",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 768,
-      "height": 1024,
-      "bottom": 1024,
-      "right": 768
-    },
-    "chapterBox": {
-      "x": 38,
-      "y": 70,
-      "width": 648,
-      "height": 403,
-      "bottom": 473,
-      "right": 686
-    },
-    "character": {
-      "x": 626,
-      "y": 294,
-      "width": 100,
-      "height": 136,
-      "bottom": 430,
-      "right": 726
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 706,
-      "y": 376,
-      "width": 48,
-      "height": 273,
-      "bottom": 649,
-      "right": 754
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 768,
-      "height": 76,
-      "bottom": 18,
-      "right": 768
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 1024,
-      "scroll": 1024,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 403,
-      "scroll": 403
-    },
-    "panel": {
-      "x": 38,
-      "y": 70,
-      "width": 560,
-      "height": 403,
-      "bottom": 473,
-      "right": 598
-    },
-    "guide": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 38.390625,
-        "y": 75.5,
-        "width": 135.953125,
-        "height": 25
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 38.390625,
-        "y": 110.5,
-        "width": 560,
-        "height": 80.625
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 38.390625,
-        "y": 207.125,
-        "width": 560,
-        "height": 20
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 38.390625,
-        "y": 235.125,
-        "width": 400.265625,
-        "height": 64.78125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 38.390625,
-        "y": 453.09375,
-        "width": 334,
-        "height": 17.59375
-      }
-    ],
-    "viewport": {
-      "width": 768,
-      "height": 1024
-    },
-    "scrollWidth": 768,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 726
-  },
-  {
-    "width": 768,
-    "height": 1024,
-    "level": "skills",
-    "chapter": "skills",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 768,
-      "height": 1024,
-      "bottom": 1024,
-      "right": 768
-    },
-    "chapterBox": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 550,
-      "bottom": 620,
-      "right": 468
-    },
-    "character": {
-      "x": 626,
-      "y": 212,
-      "width": 100,
-      "height": 136,
-      "bottom": 348,
-      "right": 726
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 706,
-      "y": 376,
-      "width": 48,
-      "height": 273,
-      "bottom": 649,
-      "right": 754
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 768,
-      "height": 76,
-      "bottom": 18,
-      "right": 768
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 1024,
-      "scroll": 1024,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 550,
-      "scroll": 550
-    },
-    "panel": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 550,
-      "bottom": 620,
-      "right": 468
-    },
-    "guide": null,
-    "fish": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 62.390625,
-        "y": 93.5,
-        "width": 125.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 62.390625,
-        "y": 122.5,
-        "width": 382.078125,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Ukuran ikan adalah level: teri, buntal, ",
-        "x": 62.390625,
-        "y": 170.765625,
-        "width": 382.078125,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 62.390625,
-        "y": 304,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 62.390625,
-        "y": 321.75,
-        "width": 185.5,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 62.390625,
-        "y": 349.75,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 62.390625,
-        "y": 380.140625,
-        "width": 382.078125,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 62.390625,
-        "y": 412.296875,
-        "width": 382.078125,
-        "height": 50
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 62.390625,
-        "y": 464.296875,
-        "width": 382.078125,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 62.390625,
-        "y": 496.453125,
-        "width": 382.078125,
-        "height": 30.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 62.390625,
-        "y": 528.609375,
-        "width": 382.078125,
-        "height": 30.15625
-      }
-    ],
-    "viewport": {
-      "width": 768,
-      "height": 1024
-    },
-    "scrollWidth": 768,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 726
-  },
-  {
-    "width": 768,
-    "height": 1024,
-    "level": "work",
-    "chapter": "work",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 768,
-      "height": 1024,
-      "bottom": 1024,
-      "right": 768
-    },
-    "chapterBox": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 486,
-      "bottom": 556,
-      "right": 468
-    },
-    "character": {
-      "x": 626,
-      "y": 376,
-      "width": 100,
-      "height": 136,
-      "bottom": 512,
-      "right": 726
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 706,
-      "y": 376,
-      "width": 48,
-      "height": 273,
-      "bottom": 649,
-      "right": 754
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 768,
-      "height": 76,
-      "bottom": 18,
-      "right": 768
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 1024,
-      "scroll": 1024,
       "top": 0
     },
     "chapterScroll": {
       "client": 486,
       "scroll": 486
     },
-    "panel": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 486,
-      "bottom": 556,
-      "right": 468
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 60.390625,
-        "y": 91.5,
-        "width": 161.765625,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 60.390625,
-        "y": 120.5,
-        "width": 386.078125,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Base camp adalah ITERA. Setiap pos di at",
-        "x": 60.390625,
-        "y": 168.765625,
-        "width": 386.078125,
-        "height": 62.765625
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 60.390625,
-        "y": 336.875,
-        "width": 112.359375,
-        "height": 18.59375
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 60.390625,
-        "y": 360.46875,
-        "width": 386.078125,
-        "height": 22.015625
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 60.390625,
-        "y": 387.484375,
-        "width": 386.078125,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 60.390625,
-        "y": 411.078125,
-        "width": 386.078125,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 60.390625,
-        "y": 434.671875,
-        "width": 386.078125,
-        "height": 18.59375
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 60.390625,
-        "y": 458.265625,
-        "width": 386.078125,
-        "height": 18.59375
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 60.390625,
-        "y": 484.859375,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 190.9375,
-        "y": 484.859375,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 301.859375,
-        "y": 484.859375,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 60.390625,
-        "y": 515.546875,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 188.796875,
-        "y": 515.546875,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
-      "width": 768,
-      "height": 1024
+      "width": 900,
+      "height": 700
     },
-    "scrollWidth": 768,
-    "sceneCount": 2,
-    "stageTransition": "0.0024",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 726
+    "scrollWidth": 900,
+    "width": 900,
+    "height": 700,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
   },
   {
-    "width": 768,
-    "height": 1024,
-    "level": "projects",
-    "chapter": "projects",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 768,
-      "height": 1024,
-      "bottom": 1024,
-      "right": 768
-    },
-    "chapterBox": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 597,
-      "bottom": 667,
-      "right": 468
-    },
-    "character": {
-      "x": 626,
-      "y": 345,
-      "width": 100,
-      "height": 136,
-      "bottom": 481,
-      "right": 726
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 706,
-      "y": 376,
-      "width": 48,
-      "height": 273,
-      "bottom": 649,
-      "right": 754
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 768,
-      "height": 76,
-      "bottom": 18,
-      "right": 768
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 1024,
-      "scroll": 1024,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 597,
-      "scroll": 597
-    },
-    "panel": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 597,
-      "bottom": 667,
-      "right": 468
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 60.390625,
-        "y": 90.5,
-        "width": 144.46875,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 60.390625,
-        "y": 119.5,
-        "width": 386.078125,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Tujuh lantai, satu lift. Showcase di lan",
-        "x": 60.390625,
-        "y": 167.765625,
-        "width": 386.078125,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 60.390625,
-        "y": 287.609375,
-        "width": 270.34375,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 60.390625,
-        "y": 305.359375,
-        "width": 270.34375,
-        "height": 22
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 60.390625,
-        "y": 330.359375,
-        "width": 270.34375,
-        "height": 15.390625
-      }
-    ],
-    "viewport": {
-      "width": 768,
-      "height": 1024
-    },
-    "scrollWidth": 768,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 726
-  },
-  {
-    "width": 768,
-    "height": 1024,
-    "level": "honors",
-    "chapter": "honors",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 768,
-      "height": 1024,
-      "bottom": 1024,
-      "right": 768
-    },
-    "chapterBox": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 659,
-      "bottom": 729,
-      "right": 468
-    },
-    "character": {
-      "x": 626,
-      "y": 233,
-      "width": 100,
-      "height": 136,
-      "bottom": 369,
-      "right": 726
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 706,
-      "y": 376,
-      "width": 48,
-      "height": 273,
-      "bottom": 649,
-      "right": 754
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 768,
-      "height": 76,
-      "bottom": 18,
-      "right": 768
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 1024,
-      "scroll": 1024,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 659,
-      "scroll": 659
-    },
-    "panel": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 659,
-      "bottom": 729,
-      "right": 468
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 38.390625,
-        "y": 75.5,
-        "width": 98.359375,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 38.390625,
-        "y": 104.5,
-        "width": 430.078125,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Enam pencapaian sebagai rasi bintang. De",
-        "x": 38.390625,
-        "y": 152.765625,
-        "width": 430.078125,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 38.390625,
-        "y": 582.015625,
-        "width": 238.078125,
-        "height": 17.25
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 38.390625,
-        "y": 602.265625,
-        "width": 238.078125,
-        "height": 48
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 38.390625,
-        "y": 655.265625,
-        "width": 238.078125,
-        "height": 17.25
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 38.390625,
-        "y": 677.515625,
-        "width": 238.078125,
-        "height": 51.75
-      }
-    ],
-    "viewport": {
-      "width": 768,
-      "height": 1024
-    },
-    "scrollWidth": 768,
-    "sceneCount": 2,
-    "stageTransition": "0.0046",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 726
-  },
-  {
-    "width": 768,
-    "height": 1024,
-    "level": "contact",
-    "chapter": "contact",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 768,
-      "height": 1024,
-      "bottom": 1024,
-      "right": 768
-    },
-    "chapterBox": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 517,
-      "bottom": 587,
-      "right": 468
-    },
-    "character": {
-      "x": 626,
-      "y": 181,
-      "width": 100,
-      "height": 136,
-      "bottom": 317,
-      "right": 726
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 706,
-      "y": 376,
-      "width": 48,
-      "height": 273,
-      "bottom": 649,
-      "right": 754
-    },
-    "mobileBar": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "header": {
-      "x": 0,
-      "y": -58,
-      "width": 768,
-      "height": 76,
-      "bottom": 18,
-      "right": 768
-    },
-    "headerVisible": true,
-    "railVisible": true,
-    "mobileBarVisible": false,
-    "contentScroll": {
-      "client": 1024,
-      "scroll": 1024,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 517,
-      "scroll": 517
-    },
-    "panel": {
-      "x": 38,
-      "y": 70,
-      "width": 430,
-      "height": 517,
-      "bottom": 587,
-      "right": 468
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 38.390625,
-        "y": 75.5,
-        "width": 140.125,
-        "height": 25
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 38.390625,
-        "y": 104.5,
-        "width": 430.078125,
-        "height": 38.265625
-      },
-      {
-        "tag": "P",
-        "text": "Parasut membawa perjalanan kembali ke Ja",
-        "x": 38.390625,
-        "y": 152.765625,
-        "width": 430.078125,
-        "height": 41.84375
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 227.53125,
-        "y": 260.609375,
-        "width": 228.9375,
-        "height": 16
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 52.390625,
-        "y": 559.03125,
-        "width": 402.078125,
-        "height": 15
-      }
-    ],
-    "viewport": {
-      "width": 768,
-      "height": 1024
-    },
-    "scrollWidth": 768,
-    "sceneCount": 2,
-    "stageTransition": "0.0002",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 726
-  },
-  {
-    "width": 390,
-    "height": 844,
-    "level": "hello",
-    "chapter": "hello",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 390,
-      "height": 844,
-      "bottom": 844,
-      "right": 390
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 385,
-      "bottom": 579,
-      "right": 376
-    },
-    "character": {
-      "x": 29,
-      "y": 53,
-      "width": 66,
-      "height": 90,
-      "bottom": 143,
-      "right": 96
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "mobileBar": {
-      "x": 76,
-      "y": 792,
-      "width": 238,
-      "height": 44,
-      "bottom": 836,
-      "right": 314
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 844,
-      "scroll": 844,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 385,
-      "scroll": 385
-    },
-    "panel": {
-      "x": 14,
-      "y": 196,
-      "width": 362,
-      "height": 383,
-      "bottom": 579,
-      "right": 376
-    },
-    "guide": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 14,
-        "y": 205.5625,
-        "width": 114.234375,
-        "height": 21
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 14,
-        "y": 236.5625,
-        "width": 311.3125,
-        "height": 74.125
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 14,
-        "y": 320.6875,
-        "width": 362,
-        "height": 16.25
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 14,
-        "y": 344.9375,
-        "width": 249.59375,
-        "height": 91.953125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 14,
-        "y": 559.6875,
-        "width": 290.3125,
-        "height": 16
-      }
-    ],
-    "viewport": {
-      "width": 390,
-      "height": 844
-    },
-    "scrollWidth": 390,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 95
-  },
-  {
-    "width": 390,
-    "height": 844,
-    "level": "skills",
     "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1302",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 390,
-      "height": 844,
-      "bottom": 844,
-      "right": 390
+      "left": 0,
+      "top": 0,
+      "right": 900,
+      "bottom": 700,
+      "width": 900,
+      "height": 700
     },
     "chapterBox": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 476,
-      "bottom": 670,
-      "right": 376
+      "left": 63,
+      "top": 88,
+      "right": 563,
+      "bottom": 636,
+      "width": 500,
+      "height": 548
     },
     "character": {
-      "x": 29,
-      "y": 62,
-      "width": 66,
-      "height": 90,
-      "bottom": 152,
-      "right": 96
+      "left": 601,
+      "top": 442,
+      "right": 713,
+      "bottom": 595,
+      "width": 113,
+      "height": 153
     },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+    "landmark": {
+      "left": 738,
+      "top": 459,
+      "right": 864,
+      "bottom": 595,
+      "width": 126,
+      "height": 137
+    },
+    "world": {
+      "left": -586,
+      "top": 0,
+      "right": 4814,
+      "bottom": 700,
+      "width": 5400,
+      "height": 700
     },
     "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "left": 840,
+      "top": 235,
+      "right": 880,
+      "bottom": 465,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 76,
-      "y": 792,
-      "width": 238,
-      "height": 44,
-      "bottom": 836,
-      "right": 314
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
     },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
+    "railVisible": true,
+    "mobileBarVisible": false,
     "contentScroll": {
-      "client": 844,
-      "scroll": 844,
+      "client": 700,
+      "scroll": 700,
       "top": 0
     },
     "chapterScroll": {
-      "client": 476,
-      "scroll": 476
+      "client": 548,
+      "scroll": 593
     },
-    "panel": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 476,
-      "bottom": 670,
-      "right": 376
-    },
-    "guide": null,
-    "fish": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 27,
-        "y": 212.5625,
-        "width": 105.5625,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 27,
-        "y": 237.5625,
-        "width": 336,
-        "height": 35.875
-      },
-      {
-        "tag": "P",
-        "text": "Ukuran ikan adalah level: teri, buntal, ",
-        "x": 27,
-        "y": 279.4375,
-        "width": 280.796875,
-        "height": 45.65625
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 27,
-        "y": 402.75,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 27,
-        "y": 420.5,
-        "width": 185.5,
-        "height": 19
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 27,
-        "y": 443.5,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 27,
-        "y": 473.890625,
-        "width": 336,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 27,
-        "y": 504.046875,
-        "width": 336,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 27,
-        "y": 534.203125,
-        "width": 336,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 27,
-        "y": 564.359375,
-        "width": 336,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 27,
-        "y": 594.515625,
-        "width": 336,
-        "height": 28.15625
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
-      "width": 390,
-      "height": 844
+      "width": 900,
+      "height": 700
     },
-    "scrollWidth": 390,
-    "sceneCount": 2,
-    "stageTransition": "0.0002",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 95
+    "scrollWidth": 900,
+    "width": 900,
+    "height": 700,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": false
   },
   {
-    "width": 390,
-    "height": 844,
-    "level": "work",
     "chapter": "work",
+    "theme": "light",
+    "progress": "0.3299",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 390,
-      "height": 844,
-      "bottom": 844,
-      "right": 390
+      "left": 0,
+      "top": 0,
+      "right": 900,
+      "bottom": 700,
+      "width": 900,
+      "height": 700
     },
     "chapterBox": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 444,
-      "bottom": 638,
-      "right": 376
+      "left": 63,
+      "top": 88,
+      "right": 563,
+      "bottom": 531,
+      "width": 500,
+      "height": 443
     },
     "character": {
-      "x": 29,
-      "y": 53,
-      "width": 66,
-      "height": 90,
-      "bottom": 143,
-      "right": 96
+      "left": 601,
+      "top": 442,
+      "right": 713,
+      "bottom": 595,
+      "width": 113,
+      "height": 153
     },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+    "landmark": {
+      "left": 738,
+      "top": 459,
+      "right": 864,
+      "bottom": 595,
+      "width": 126,
+      "height": 137
+    },
+    "world": {
+      "left": -1485,
+      "top": 0,
+      "right": 3915,
+      "bottom": 700,
+      "width": 5400,
+      "height": 700
     },
     "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "left": 840,
+      "top": 235,
+      "right": 880,
+      "bottom": 465,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 76,
-      "y": 792,
-      "width": 238,
-      "height": 44,
-      "bottom": 836,
-      "right": 314
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
     },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
+    "railVisible": true,
+    "mobileBarVisible": false,
     "contentScroll": {
-      "client": 844,
-      "scroll": 844,
+      "client": 700,
+      "scroll": 700,
       "top": 0
     },
     "chapterScroll": {
-      "client": 444,
-      "scroll": 444
+      "client": 443,
+      "scroll": 443
     },
-    "panel": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 444,
-      "bottom": 638,
-      "right": 376
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 27,
-        "y": 212.5625,
-        "width": 135.546875,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 27,
-        "y": 237.5625,
-        "width": 336,
-        "height": 35.875
-      },
-      {
-        "tag": "P",
-        "text": "Base camp adalah ITERA. Setiap pos di at",
-        "x": 27,
-        "y": 279.4375,
-        "width": 280.796875,
-        "height": 45.65625
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 27,
-        "y": 408.640625,
-        "width": 98.328125,
-        "height": 16.265625
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 27,
-        "y": 429.90625,
-        "width": 336,
-        "height": 18.359375
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 27,
-        "y": 453.265625,
-        "width": 336,
-        "height": 16.265625
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 27,
-        "y": 474.53125,
-        "width": 336,
-        "height": 16.265625
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 27,
-        "y": 495.796875,
-        "width": 336,
-        "height": 16.265625
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 27,
-        "y": 517.0625,
-        "width": 336,
-        "height": 16.265625
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 27,
-        "y": 541.328125,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 157.546875,
-        "y": 541.328125,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 27,
-        "y": 572.015625,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 147.515625,
-        "y": 572.015625,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 27,
-        "y": 602.703125,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
-      "width": 390,
-      "height": 844
+      "width": 900,
+      "height": 700
     },
-    "scrollWidth": 390,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 95
+    "scrollWidth": 900,
+    "width": 900,
+    "height": 700,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
   },
   {
-    "width": 390,
-    "height": 844,
-    "level": "projects",
     "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5086",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 390,
-      "height": 844,
-      "bottom": 844,
-      "right": 390
+      "left": 0,
+      "top": 0,
+      "right": 900,
+      "bottom": 700,
+      "width": 900,
+      "height": 700
     },
     "chapterBox": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 521,
-      "bottom": 715,
-      "right": 376
+      "left": 63,
+      "top": 88,
+      "right": 563,
+      "bottom": 636,
+      "width": 500,
+      "height": 548
     },
     "character": {
-      "x": 29,
-      "y": 53,
-      "width": 66,
-      "height": 90,
-      "bottom": 143,
-      "right": 96
+      "left": 601,
+      "top": 442,
+      "right": 713,
+      "bottom": 595,
+      "width": 113,
+      "height": 153
     },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+    "landmark": {
+      "left": 738,
+      "top": 459,
+      "right": 864,
+      "bottom": 595,
+      "width": 126,
+      "height": 137
+    },
+    "world": {
+      "left": -2289,
+      "top": 0,
+      "right": 3111,
+      "bottom": 700,
+      "width": 5400,
+      "height": 700
     },
     "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "left": 840,
+      "top": 235,
+      "right": 880,
+      "bottom": 465,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 76,
-      "y": 792,
-      "width": 238,
-      "height": 44,
-      "bottom": 836,
-      "right": 314
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
     },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
+    "railVisible": true,
+    "mobileBarVisible": false,
     "contentScroll": {
-      "client": 844,
-      "scroll": 844,
+      "client": 700,
+      "scroll": 700,
       "top": 0
     },
     "chapterScroll": {
-      "client": 521,
-      "scroll": 521
+      "client": 548,
+      "scroll": 581
     },
-    "panel": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 521,
-      "bottom": 715,
-      "right": 376
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 27,
-        "y": 212.5625,
-        "width": 121.265625,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 27,
-        "y": 237.5625,
-        "width": 336,
-        "height": 35.875
-      },
-      {
-        "tag": "P",
-        "text": "Tujuh lantai, satu lift. Showcase di lan",
-        "x": 27,
-        "y": 279.4375,
-        "width": 280.796875,
-        "height": 30.4375
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 27,
-        "y": 379.875,
-        "width": 270.34375,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 27,
-        "y": 397.625,
-        "width": 270.34375,
-        "height": 18
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 27,
-        "y": 418.625,
-        "width": 270.34375,
-        "height": 15.390625
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
-      "width": 390,
-      "height": 844
+      "width": 900,
+      "height": 700
     },
-    "scrollWidth": 390,
-    "sceneCount": 2,
-    "stageTransition": "0.0056",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 95
+    "scrollWidth": 900,
+    "width": 900,
+    "height": 700,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": false
   },
   {
-    "width": 390,
-    "height": 844,
-    "level": "honors",
     "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7406",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 390,
-      "height": 844,
-      "bottom": 844,
-      "right": 390
+      "left": 0,
+      "top": 0,
+      "right": 900,
+      "bottom": 700,
+      "width": 900,
+      "height": 700
     },
     "chapterBox": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 584,
-      "bottom": 778,
-      "right": 376
+      "left": 63,
+      "top": 88,
+      "right": 563,
+      "bottom": 467,
+      "width": 500,
+      "height": 379
     },
     "character": {
-      "x": 29,
-      "y": 36,
-      "width": 66,
-      "height": 90,
-      "bottom": 127,
-      "right": 96
+      "left": 601,
+      "top": 442,
+      "right": 713,
+      "bottom": 595,
+      "width": 113,
+      "height": 153
     },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+    "landmark": {
+      "left": 738,
+      "top": 459,
+      "right": 864,
+      "bottom": 595,
+      "width": 126,
+      "height": 137
     },
-    "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "mobileBar": {
-      "x": 76,
-      "y": 792,
-      "width": 238,
-      "height": 44,
-      "bottom": 836,
-      "right": 314
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 844,
-      "scroll": 844,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 584,
-      "scroll": 584
-    },
-    "panel": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 584,
-      "bottom": 778,
-      "right": 376
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 14,
-        "y": 203.5625,
-        "width": 83.171875,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 14,
-        "y": 228.5625,
-        "width": 362,
-        "height": 35.875
-      },
-      {
-        "tag": "P",
-        "text": "Enam pencapaian sebagai rasi bintang. De",
-        "x": 14,
-        "y": 270.4375,
-        "width": 280.796875,
-        "height": 45.65625
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 14,
-        "y": 625,
-        "width": 362,
-        "height": 15
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 14,
-        "y": 643,
-        "width": 362,
-        "height": 24
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 14,
-        "y": 672,
-        "width": 362,
-        "height": 15
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 14,
-        "y": 692,
-        "width": 362,
-        "height": 30
-      }
-    ],
-    "viewport": {
-      "width": 390,
-      "height": 844
-    },
-    "scrollWidth": 390,
-    "sceneCount": 2,
-    "stageTransition": "0.0029",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 95
-  },
-  {
-    "width": 390,
-    "height": 844,
-    "level": "contact",
-    "chapter": "contact",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 390,
-      "height": 844,
-      "bottom": 844,
-      "right": 390
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 442,
-      "bottom": 636,
-      "right": 376
-    },
-    "character": {
-      "x": 29,
-      "y": 45,
-      "width": 66,
-      "height": 90,
-      "bottom": 135,
-      "right": 96
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+    "world": {
+      "left": -3333,
+      "top": 0,
+      "right": 2067,
+      "bottom": 700,
+      "width": 5400,
+      "height": 700
     },
     "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "left": 840,
+      "top": 235,
+      "right": 880,
+      "bottom": 465,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 76,
-      "y": 792,
-      "width": 238,
-      "height": 44,
-      "bottom": 836,
-      "right": 314
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 844,
-      "scroll": 844,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 442,
-      "scroll": 442
-    },
-    "panel": {
-      "x": 14,
-      "y": 194,
-      "width": 362,
-      "height": 442,
-      "bottom": 636,
-      "right": 376
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 14,
-        "y": 203.5625,
-        "width": 117.671875,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 14,
-        "y": 228.5625,
-        "width": 362,
-        "height": 35.875
-      },
-      {
-        "tag": "P",
-        "text": "Parasut membawa perjalanan kembali ke Ja",
-        "x": 14,
-        "y": 270.4375,
-        "width": 280.796875,
-        "height": 30.4375
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 120,
-        "y": 340.921875,
-        "width": 246,
-        "height": 14.390625
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 25,
-        "y": 610.1875,
-        "width": 340,
-        "height": 15
-      }
-    ],
-    "viewport": {
-      "width": 390,
-      "height": 844
-    },
-    "scrollWidth": 390,
-    "sceneCount": 2,
-    "stageTransition": "0.0003",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 95
-  },
-  {
-    "width": 360,
-    "height": 800,
-    "level": "hello",
-    "chapter": "hello",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 360,
-      "height": 800,
-      "bottom": 800,
-      "right": 360
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 379,
-      "bottom": 563,
-      "right": 346
-    },
-    "character": {
-      "x": 27,
-      "y": 51,
-      "width": 62,
-      "height": 85,
-      "bottom": 136,
-      "right": 89
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
+      "left": 0,
+      "top": 0,
+      "right": 0,
       "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 0,
-      "y": 0,
       "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "height": 0
     },
-    "mobileBar": {
-      "x": 61,
-      "y": 748,
-      "width": 238,
-      "height": 44,
-      "bottom": 792,
-      "right": 299
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
+    "railVisible": true,
+    "mobileBarVisible": false,
     "contentScroll": {
-      "client": 800,
-      "scroll": 800,
+      "client": 700,
+      "scroll": 700,
       "top": 0
     },
     "chapterScroll": {
       "client": 379,
       "scroll": 379
     },
-    "panel": {
-      "x": 14,
-      "y": 186,
-      "width": 332,
-      "height": 377,
-      "bottom": 563,
-      "right": 346
-    },
-    "guide": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "01 Pagi di Bukittinggi",
-        "x": 14,
-        "y": 195.453125,
-        "width": 114.234375,
-        "height": 21
-      },
-      {
-        "tag": "H1",
-        "text": "Lucky ImmanuelSitanggang",
-        "x": 14,
-        "y": 226.453125,
-        "width": 285.515625,
-        "height": 68.40625
-      },
-      {
-        "tag": "P",
-        "text": "Software Engineer · AI & Full-stack",
-        "x": 14,
-        "y": 304.859375,
-        "width": 332,
-        "height": 16.25
-      },
-      {
-        "tag": "P",
-        "text": "I build AI and full-stack apps with acce",
-        "x": 14,
-        "y": 329.109375,
-        "width": 208.796875,
-        "height": 91.953125
-      },
-      {
-        "tag": "P",
-        "text": "●Available immediately · Bukittinggi, We",
-        "x": 14,
-        "y": 543.859375,
-        "width": 290.3125,
-        "height": 16
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
-      "width": 360,
-      "height": 800
+      "width": 900,
+      "height": 700
     },
-    "scrollWidth": 360,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 89
+    "scrollWidth": 900,
+    "width": 900,
+    "height": 700,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
   },
   {
-    "width": 360,
-    "height": 800,
-    "level": "skills",
-    "chapter": "skills",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 360,
-      "height": 800,
-      "bottom": 800,
-      "right": 360
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 422,
-      "bottom": 606,
-      "right": 346
-    },
-    "character": {
-      "x": 27,
-      "y": 59,
-      "width": 62,
-      "height": 85,
-      "bottom": 144,
-      "right": 89
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "mobileBar": {
-      "x": 61,
-      "y": 748,
-      "width": 238,
-      "height": 44,
-      "bottom": 792,
-      "right": 299
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 422,
-      "scroll": 422
-    },
-    "panel": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 422,
-      "bottom": 606,
-      "right": 346
-    },
-    "guide": null,
-    "fish": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "texts": [
-      {
-        "tag": "P",
-        "text": "02Lima kedalaman",
-        "x": 27,
-        "y": 202.453125,
-        "width": 105.5625,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Skills",
-        "x": 27,
-        "y": 227.453125,
-        "width": 306,
-        "height": 33.109375
-      },
-      {
-        "tag": "P",
-        "text": "Shallow reef",
-        "x": 27,
-        "y": 338.21875,
-        "width": 185.5,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Frontend",
-        "x": 27,
-        "y": 355.96875,
-        "width": 185.5,
-        "height": 19
-      },
-      {
-        "tag": "P",
-        "text": "Interfaces that stay out of the way",
-        "x": 27,
-        "y": 378.96875,
-        "width": 185.5,
-        "height": 18.390625
-      },
-      {
-        "tag": "LI",
-        "text": "React / Next.jsAdvancedKosMatch, CareCir",
-        "x": 27,
-        "y": 409.359375,
-        "width": 306,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "TypeScript / JavaScriptAdvancedSIBI demo",
-        "x": 27,
-        "y": 439.515625,
-        "width": 306,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Tailwind CSSAdvancedKosMatch, KM ITERA, ",
-        "x": 27,
-        "y": 469.671875,
-        "width": 306,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "HTML & CSSAdvancedAllAround, coursework ",
-        "x": 27,
-        "y": 499.828125,
-        "width": 306,
-        "height": 28.15625
-      },
-      {
-        "tag": "LI",
-        "text": "Laravel BladeIntermediateKM ITERA",
-        "x": 27,
-        "y": 529.984375,
-        "width": 306,
-        "height": 28.15625
-      }
-    ],
-    "viewport": {
-      "width": 360,
-      "height": 800
-    },
-    "scrollWidth": 360,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 89
-  },
-  {
-    "width": 360,
-    "height": 800,
-    "level": "work",
-    "chapter": "work",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 360,
-      "height": 800,
-      "bottom": 800,
-      "right": 360
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 390,
-      "bottom": 574,
-      "right": 346
-    },
-    "character": {
-      "x": 27,
-      "y": 51,
-      "width": 62,
-      "height": 85,
-      "bottom": 136,
-      "right": 89
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "mobileBar": {
-      "x": 61,
-      "y": 748,
-      "width": 238,
-      "height": 44,
-      "bottom": 792,
-      "right": 299
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 390,
-      "scroll": 390
-    },
-    "panel": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 390,
-      "bottom": 574,
-      "right": 346
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "03Ketinggian = kronologi",
-        "x": 27,
-        "y": 202.453125,
-        "width": 135.546875,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Work",
-        "x": 27,
-        "y": 227.453125,
-        "width": 306,
-        "height": 33.109375
-      },
-      {
-        "tag": "P",
-        "text": "Base camp · 120 m",
-        "x": 27,
-        "y": 344.109375,
-        "width": 98.328125,
-        "height": 16.265625
-      },
-      {
-        "tag": "H3",
-        "text": "Institut Teknologi Sumatera (ITERA)",
-        "x": 27,
-        "y": 365.375,
-        "width": 306,
-        "height": 18.359375
-      },
-      {
-        "tag": "P",
-        "text": "Bachelor of Informatics Engineering",
-        "x": 27,
-        "y": 388.734375,
-        "width": 306,
-        "height": 16.265625
-      },
-      {
-        "tag": "P",
-        "text": "Aug 2022 — Jun 2026 · GPA 3.77 / 4.00 · ",
-        "x": 27,
-        "y": 410,
-        "width": 306,
-        "height": 16.265625
-      },
-      {
-        "tag": "P",
-        "text": "Everything above this camp was climbed w",
-        "x": 27,
-        "y": 431.265625,
-        "width": 306,
-        "height": 16.265625
-      },
-      {
-        "tag": "P",
-        "text": "Coursework",
-        "x": 27,
-        "y": 452.53125,
-        "width": 306,
-        "height": 16.265625
-      },
-      {
-        "tag": "LI",
-        "text": "Artificial Intelligence",
-        "x": 27,
-        "y": 476.796875,
-        "width": 124.546875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Vision",
-        "x": 157.546875,
-        "y": 476.796875,
-        "width": 104.921875,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Database Systems",
-        "x": 27,
-        "y": 507.484375,
-        "width": 114.515625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Computer Networks",
-        "x": 147.515625,
-        "y": 507.484375,
-        "width": 122.40625,
-        "height": 24.6875
-      },
-      {
-        "tag": "LI",
-        "text": "Object-Oriented Software Engineering",
-        "x": 27,
-        "y": 538.171875,
-        "width": 214.140625,
-        "height": 24.6875
-      }
-    ],
-    "viewport": {
-      "width": 360,
-      "height": 800
-    },
-    "scrollWidth": 360,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 89
-  },
-  {
-    "width": 360,
-    "height": 800,
-    "level": "projects",
-    "chapter": "projects",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 360,
-      "height": 800,
-      "bottom": 800,
-      "right": 360
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 485,
-      "bottom": 669,
-      "right": 346
-    },
-    "character": {
-      "x": 27,
-      "y": 51,
-      "width": 62,
-      "height": 85,
-      "bottom": 136,
-      "right": 89
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "mobileBar": {
-      "x": 61,
-      "y": 748,
-      "width": 238,
-      "height": 44,
-      "bottom": 792,
-      "right": 299
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 485,
-      "scroll": 485
-    },
-    "panel": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 485,
-      "bottom": 669,
-      "right": 346
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "04Menara 28 ruangan",
-        "x": 27,
-        "y": 202.453125,
-        "width": 121.265625,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Projects",
-        "x": 27,
-        "y": 227.453125,
-        "width": 306,
-        "height": 33.109375
-      },
-      {
-        "tag": "P",
-        "text": "Lantai 1 · Featured",
-        "x": 27,
-        "y": 330.5625,
-        "width": 240.578125,
-        "height": 15.75
-      },
-      {
-        "tag": "H3",
-        "text": "Showcase",
-        "x": 27,
-        "y": 348.3125,
-        "width": 240.578125,
-        "height": 18
-      },
-      {
-        "tag": "P",
-        "text": "Six rooms with the builds that best expl",
-        "x": 27,
-        "y": 369.3125,
-        "width": 240.578125,
-        "height": 30.78125
-      }
-    ],
-    "viewport": {
-      "width": 360,
-      "height": 800
-    },
-    "scrollWidth": 360,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 89
-  },
-  {
-    "width": 360,
-    "height": 800,
-    "level": "honors",
-    "chapter": "honors",
-    "content": {
-      "x": 0,
-      "y": 0,
-      "width": 360,
-      "height": 800,
-      "bottom": 800,
-      "right": 360
-    },
-    "chapterBox": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 553,
-      "bottom": 737,
-      "right": 346
-    },
-    "character": {
-      "x": 27,
-      "y": 35,
-      "width": 62,
-      "height": 85,
-      "bottom": 120,
-      "right": 89
-    },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
-    },
-    "mobileBar": {
-      "x": 61,
-      "y": 748,
-      "width": 238,
-      "height": 44,
-      "bottom": 792,
-      "right": 299
-    },
-    "header": null,
-    "headerVisible": null,
-    "railVisible": false,
-    "mobileBarVisible": true,
-    "contentScroll": {
-      "client": 800,
-      "scroll": 800,
-      "top": 0
-    },
-    "chapterScroll": {
-      "client": 553,
-      "scroll": 553
-    },
-    "panel": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 553,
-      "bottom": 737,
-      "right": 346
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "05Rasi malam",
-        "x": 14,
-        "y": 193.453125,
-        "width": 83.171875,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Honors",
-        "x": 14,
-        "y": 218.453125,
-        "width": 332,
-        "height": 33.109375
-      },
-      {
-        "tag": "P",
-        "text": "Certificate",
-        "x": 14,
-        "y": 560.46875,
-        "width": 332,
-        "height": 15
-      },
-      {
-        "tag": "H3",
-        "text": "AWS Certified Cloud Practitioner",
-        "x": 14,
-        "y": 578.46875,
-        "width": 332,
-        "height": 48
-      },
-      {
-        "tag": "P",
-        "text": "Amazon Web Services",
-        "x": 14,
-        "y": 631.46875,
-        "width": 332,
-        "height": 15
-      },
-      {
-        "tag": "P",
-        "text": "Foundational certification covering clou",
-        "x": 14,
-        "y": 651.46875,
-        "width": 332,
-        "height": 30
-      }
-    ],
-    "viewport": {
-      "width": 360,
-      "height": 800
-    },
-    "scrollWidth": 360,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 89
-  },
-  {
-    "width": 360,
-    "height": 800,
-    "level": "contact",
     "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8908",
     "content": {
-      "x": 0,
-      "y": 0,
-      "width": 360,
-      "height": 800,
-      "bottom": 800,
-      "right": 360
+      "left": 0,
+      "top": 0,
+      "right": 900,
+      "bottom": 700,
+      "width": 900,
+      "height": 700
     },
     "chapterBox": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 403,
-      "bottom": 587,
-      "right": 346
+      "left": 63,
+      "top": 88,
+      "right": 563,
+      "bottom": 633,
+      "width": 500,
+      "height": 545
     },
     "character": {
-      "x": 27,
-      "y": 43,
-      "width": 62,
-      "height": 85,
-      "bottom": 128,
-      "right": 89
+      "left": 601,
+      "top": 442,
+      "right": 713,
+      "bottom": 595,
+      "width": 113,
+      "height": 153
     },
-    "bubble": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+    "landmark": {
+      "left": 738,
+      "top": 459,
+      "right": 864,
+      "bottom": 595,
+      "width": 126,
+      "height": 137
+    },
+    "world": {
+      "left": -4008,
+      "top": 0,
+      "right": 1392,
+      "bottom": 700,
+      "width": 5400,
+      "height": 700
     },
     "rail": {
-      "x": 0,
-      "y": 0,
-      "width": 0,
-      "height": 0,
-      "bottom": 0,
-      "right": 0
+      "left": 840,
+      "top": 235,
+      "right": 880,
+      "bottom": 465,
+      "width": 40,
+      "height": 230
     },
     "mobileBar": {
-      "x": 61,
-      "y": 748,
-      "width": 238,
-      "height": 44,
-      "bottom": 792,
-      "right": 299
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
     },
-    "header": null,
-    "headerVisible": null,
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 700,
+      "scroll": 700,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 545,
+      "scroll": 545
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 900,
+      "height": 700
+    },
+    "scrollWidth": 900,
+    "width": 900,
+    "height": 700,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0012",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 768,
+      "bottom": 1024,
+      "width": 768,
+      "height": 1024
+    },
+    "chapterBox": {
+      "left": 54,
+      "top": 113,
+      "right": 554,
+      "bottom": 589,
+      "width": 500,
+      "height": 476
+    },
+    "character": {
+      "left": 507,
+      "top": 723,
+      "right": 615,
+      "bottom": 870,
+      "width": 108,
+      "height": 147
+    },
+    "landmark": {
+      "left": 624,
+      "top": 740,
+      "right": 744,
+      "bottom": 870,
+      "width": 120,
+      "height": 130
+    },
+    "world": {
+      "left": -5,
+      "top": 0,
+      "right": 4603,
+      "bottom": 1024,
+      "width": 4608,
+      "height": 1024
+    },
+    "rail": {
+      "left": 708,
+      "top": 397,
+      "right": 748,
+      "bottom": 627,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 1024,
+      "scroll": 1024,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 476,
+      "scroll": 476
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "width": 768,
+    "height": 1024,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1302",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 768,
+      "bottom": 1024,
+      "width": 768,
+      "height": 1024
+    },
+    "chapterBox": {
+      "left": 54,
+      "top": 113,
+      "right": 554,
+      "bottom": 706,
+      "width": 500,
+      "height": 593
+    },
+    "character": {
+      "left": 507,
+      "top": 723,
+      "right": 615,
+      "bottom": 870,
+      "width": 108,
+      "height": 147
+    },
+    "landmark": {
+      "left": 624,
+      "top": 740,
+      "right": 744,
+      "bottom": 870,
+      "width": 120,
+      "height": 130
+    },
+    "world": {
+      "left": -500,
+      "top": 0,
+      "right": 4108,
+      "bottom": 1024,
+      "width": 4608,
+      "height": 1024
+    },
+    "rail": {
+      "left": 708,
+      "top": 397,
+      "right": 748,
+      "bottom": 627,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 1024,
+      "scroll": 1024,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 593,
+      "scroll": 593
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "width": 768,
+    "height": 1024,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "work",
+    "theme": "light",
+    "progress": "0.3300",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 768,
+      "bottom": 1024,
+      "width": 768,
+      "height": 1024
+    },
+    "chapterBox": {
+      "left": 54,
+      "top": 113,
+      "right": 554,
+      "bottom": 556,
+      "width": 500,
+      "height": 443
+    },
+    "character": {
+      "left": 507,
+      "top": 723,
+      "right": 615,
+      "bottom": 870,
+      "width": 108,
+      "height": 147
+    },
+    "landmark": {
+      "left": 624,
+      "top": 740,
+      "right": 744,
+      "bottom": 870,
+      "width": 120,
+      "height": 130
+    },
+    "world": {
+      "left": -1267,
+      "top": 0,
+      "right": 3341,
+      "bottom": 1024,
+      "width": 4608,
+      "height": 1024
+    },
+    "rail": {
+      "left": 708,
+      "top": 397,
+      "right": 748,
+      "bottom": 627,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 1024,
+      "scroll": 1024,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 443,
+      "scroll": 443
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "width": 768,
+    "height": 1024,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5086",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 768,
+      "bottom": 1024,
+      "width": 768,
+      "height": 1024
+    },
+    "chapterBox": {
+      "left": 54,
+      "top": 113,
+      "right": 554,
+      "bottom": 693,
+      "width": 500,
+      "height": 581
+    },
+    "character": {
+      "left": 507,
+      "top": 723,
+      "right": 615,
+      "bottom": 870,
+      "width": 108,
+      "height": 147
+    },
+    "landmark": {
+      "left": 624,
+      "top": 740,
+      "right": 744,
+      "bottom": 870,
+      "width": 120,
+      "height": 130
+    },
+    "world": {
+      "left": -1953,
+      "top": 0,
+      "right": 2655,
+      "bottom": 1024,
+      "width": 4608,
+      "height": 1024
+    },
+    "rail": {
+      "left": 708,
+      "top": 397,
+      "right": 748,
+      "bottom": 627,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 1024,
+      "scroll": 1024,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 581,
+      "scroll": 581
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "width": 768,
+    "height": 1024,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7407",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 768,
+      "bottom": 1024,
+      "width": 768,
+      "height": 1024
+    },
+    "chapterBox": {
+      "left": 54,
+      "top": 113,
+      "right": 554,
+      "bottom": 492,
+      "width": 500,
+      "height": 379
+    },
+    "character": {
+      "left": 507,
+      "top": 723,
+      "right": 615,
+      "bottom": 870,
+      "width": 108,
+      "height": 147
+    },
+    "landmark": {
+      "left": 624,
+      "top": 740,
+      "right": 744,
+      "bottom": 870,
+      "width": 120,
+      "height": 130
+    },
+    "world": {
+      "left": -2844,
+      "top": 0,
+      "right": 1764,
+      "bottom": 1024,
+      "width": 4608,
+      "height": 1024
+    },
+    "rail": {
+      "left": 708,
+      "top": 397,
+      "right": 748,
+      "bottom": 627,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 1024,
+      "scroll": 1024,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 379,
+      "scroll": 379
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "width": 768,
+    "height": 1024,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8908",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 768,
+      "bottom": 1024,
+      "width": 768,
+      "height": 1024
+    },
+    "chapterBox": {
+      "left": 54,
+      "top": 113,
+      "right": 554,
+      "bottom": 657,
+      "width": 500,
+      "height": 545
+    },
+    "character": {
+      "left": 507,
+      "top": 723,
+      "right": 615,
+      "bottom": 870,
+      "width": 108,
+      "height": 147
+    },
+    "landmark": {
+      "left": 624,
+      "top": 740,
+      "right": 744,
+      "bottom": 870,
+      "width": 120,
+      "height": 130
+    },
+    "world": {
+      "left": -3421,
+      "top": 0,
+      "right": 1187,
+      "bottom": 1024,
+      "width": 4608,
+      "height": 1024
+    },
+    "rail": {
+      "left": 708,
+      "top": 397,
+      "right": 748,
+      "bottom": 627,
+      "width": 40,
+      "height": 230
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "railVisible": true,
+    "mobileBarVisible": false,
+    "contentScroll": {
+      "client": 1024,
+      "scroll": 1024,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 545,
+      "scroll": 545
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "scrollWidth": 768,
+    "width": 768,
+    "height": 1024,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0012",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 372,
+      "bottom": 443,
+      "width": 354,
+      "height": 375
+    },
+    "character": {
+      "left": 219,
+      "top": 603,
+      "right": 303,
+      "bottom": 717,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 310,
+      "top": 637,
+      "right": 384,
+      "bottom": 717,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -2,
+      "top": 0,
+      "right": 2338,
+      "bottom": 844,
+      "width": 2340,
+      "height": 844
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 786,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 844,
+      "scroll": 844,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 375,
+      "scroll": 375
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "height": 844,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1303",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 372,
+      "bottom": 538,
+      "width": 354,
+      "height": 470
+    },
+    "character": {
+      "left": 219,
+      "top": 603,
+      "right": 303,
+      "bottom": 717,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 310,
+      "top": 637,
+      "right": 384,
+      "bottom": 717,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -254,
+      "top": 0,
+      "right": 2086,
+      "bottom": 844,
+      "width": 2340,
+      "height": 844
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 786,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 844,
+      "scroll": 844,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 470,
+      "scroll": 470
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "height": 844,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "work",
+    "theme": "light",
+    "progress": "0.3299",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 372,
+      "bottom": 413,
+      "width": 354,
+      "height": 345
+    },
+    "character": {
+      "left": 219,
+      "top": 603,
+      "right": 303,
+      "bottom": 717,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 310,
+      "top": 637,
+      "right": 384,
+      "bottom": 717,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -643,
+      "top": 0,
+      "right": 1697,
+      "bottom": 844,
+      "width": 2340,
+      "height": 844
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 786,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 844,
+      "scroll": 844,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 345,
+      "scroll": 345
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "height": 844,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5085",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 372,
+      "bottom": 542,
+      "width": 354,
+      "height": 474
+    },
+    "character": {
+      "left": 219,
+      "top": 603,
+      "right": 303,
+      "bottom": 717,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 310,
+      "top": 637,
+      "right": 384,
+      "bottom": 717,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -992,
+      "top": 0,
+      "right": 1348,
+      "bottom": 844,
+      "width": 2340,
+      "height": 844
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 786,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 844,
+      "scroll": 844,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 474,
+      "scroll": 474
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "height": 844,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7406",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 372,
+      "bottom": 387,
+      "width": 354,
+      "height": 319
+    },
+    "character": {
+      "left": 219,
+      "top": 603,
+      "right": 303,
+      "bottom": 717,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 310,
+      "top": 637,
+      "right": 384,
+      "bottom": 717,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -1444,
+      "top": 0,
+      "right": 896,
+      "bottom": 844,
+      "width": 2340,
+      "height": 844
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 786,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 844,
+      "scroll": 844,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 319,
+      "scroll": 325
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "height": 844,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": false
+  },
+  {
+    "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8908",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 844
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 372,
+      "bottom": 532,
+      "width": 354,
+      "height": 464
+    },
+    "character": {
+      "left": 219,
+      "top": 603,
+      "right": 303,
+      "bottom": 717,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 310,
+      "top": 637,
+      "right": 384,
+      "bottom": 717,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -1737,
+      "top": 0,
+      "right": 603,
+      "bottom": 844,
+      "width": 2340,
+      "height": 844
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 786,
+      "right": 390,
+      "bottom": 844,
+      "width": 390,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 844,
+      "scroll": 844,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 464,
+      "scroll": 464
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "scrollWidth": 390,
+    "width": 390,
+    "height": 844,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "hello",
+    "theme": "light",
+    "progress": "0.0012",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 342,
+      "bottom": 480,
+      "width": 324,
+      "height": 412
+    },
+    "character": {
+      "left": 199,
+      "top": 565,
+      "right": 283,
+      "bottom": 680,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 283,
+      "top": 600,
+      "right": 357,
+      "bottom": 680,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -2,
+      "top": 0,
+      "right": 2158,
+      "bottom": 800,
+      "width": 2160,
+      "height": 800
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 742,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 58
+    },
     "railVisible": false,
     "mobileBarVisible": true,
     "contentScroll": {
@@ -6755,62 +3091,440 @@
       "top": 0
     },
     "chapterScroll": {
-      "client": 403,
-      "scroll": 403
+      "client": 412,
+      "scroll": 412
     },
-    "panel": {
-      "x": 14,
-      "y": 184,
-      "width": 332,
-      "height": 403,
-      "bottom": 587,
-      "right": 346
-    },
-    "guide": null,
-    "fish": null,
-    "texts": [
-      {
-        "tag": "P",
-        "text": "06Turun ke alun-alun",
-        "x": 14,
-        "y": 193.453125,
-        "width": 117.671875,
-        "height": 21
-      },
-      {
-        "tag": "H2",
-        "text": "Contact",
-        "x": 14,
-        "y": 218.453125,
-        "width": 332,
-        "height": 33.109375
-      },
-      {
-        "tag": "P",
-        "text": "Bukittinggi · 2026",
-        "x": 120,
-        "y": 291.609375,
-        "width": 216,
-        "height": 14.390625
-      },
-      {
-        "tag": "P",
-        "text": "",
-        "x": 25,
-        "y": 560.875,
-        "width": 310,
-        "height": 15
-      }
-    ],
+    "clippedTabs": 0,
     "viewport": {
       "width": 360,
       "height": 800
     },
     "scrollWidth": 360,
-    "sceneCount": 2,
-    "stageTransition": "0.0000",
-    "textOverlap": [],
-    "panelOverlap": 0,
-    "charRight": 89
+    "width": 360,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "skills",
+    "theme": "light",
+    "progress": "0.1302",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 342,
+      "bottom": 538,
+      "width": 324,
+      "height": 470
+    },
+    "character": {
+      "left": 199,
+      "top": 565,
+      "right": 283,
+      "bottom": 680,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 283,
+      "top": 600,
+      "right": 357,
+      "bottom": 680,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -234,
+      "top": 0,
+      "right": 1926,
+      "bottom": 800,
+      "width": 2160,
+      "height": 800
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 742,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 470,
+      "scroll": 470
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "scrollWidth": 360,
+    "width": 360,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "work",
+    "theme": "light",
+    "progress": "0.3300",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 342,
+      "bottom": 488,
+      "width": 324,
+      "height": 420
+    },
+    "character": {
+      "left": 199,
+      "top": 565,
+      "right": 283,
+      "bottom": 680,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 283,
+      "top": 600,
+      "right": 357,
+      "bottom": 680,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -594,
+      "top": 0,
+      "right": 1566,
+      "bottom": 800,
+      "width": 2160,
+      "height": 800
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 742,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 420,
+      "scroll": 420
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "scrollWidth": 360,
+    "width": 360,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "projects",
+    "theme": "dark",
+    "progress": "0.5086",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 342,
+      "bottom": 542,
+      "width": 324,
+      "height": 474
+    },
+    "character": {
+      "left": 199,
+      "top": 565,
+      "right": 283,
+      "bottom": 680,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 283,
+      "top": 600,
+      "right": 357,
+      "bottom": 680,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -915,
+      "top": 0,
+      "right": 1245,
+      "bottom": 800,
+      "width": 2160,
+      "height": 800
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 742,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 474,
+      "scroll": 474
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "scrollWidth": 360,
+    "width": 360,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
+  },
+  {
+    "chapter": "honors",
+    "theme": "dark",
+    "progress": "0.7407",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 342,
+      "bottom": 387,
+      "width": 324,
+      "height": 319
+    },
+    "character": {
+      "left": 199,
+      "top": 565,
+      "right": 283,
+      "bottom": 680,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 283,
+      "top": 600,
+      "right": 357,
+      "bottom": 680,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -1333,
+      "top": 0,
+      "right": 827,
+      "bottom": 800,
+      "width": 2160,
+      "height": 800
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 742,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 319,
+      "scroll": 325
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "scrollWidth": 360,
+    "width": 360,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": false
+  },
+  {
+    "chapter": "contact",
+    "theme": "dark",
+    "progress": "0.8909",
+    "content": {
+      "left": 0,
+      "top": 0,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 800
+    },
+    "chapterBox": {
+      "left": 18,
+      "top": 68,
+      "right": 342,
+      "bottom": 532,
+      "width": 324,
+      "height": 464
+    },
+    "character": {
+      "left": 199,
+      "top": 565,
+      "right": 283,
+      "bottom": 680,
+      "width": 84,
+      "height": 115
+    },
+    "landmark": {
+      "left": 283,
+      "top": 600,
+      "right": 357,
+      "bottom": 680,
+      "width": 74,
+      "height": 80
+    },
+    "world": {
+      "left": -1604,
+      "top": 0,
+      "right": 556,
+      "bottom": 800,
+      "width": 2160,
+      "height": 800
+    },
+    "rail": {
+      "left": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "width": 0,
+      "height": 0
+    },
+    "mobileBar": {
+      "left": 0,
+      "top": 742,
+      "right": 360,
+      "bottom": 800,
+      "width": 360,
+      "height": 58
+    },
+    "railVisible": false,
+    "mobileBarVisible": true,
+    "contentScroll": {
+      "client": 800,
+      "scroll": 800,
+      "top": 0
+    },
+    "chapterScroll": {
+      "client": 464,
+      "scroll": 464
+    },
+    "clippedTabs": 0,
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "scrollWidth": 360,
+    "width": 360,
+    "height": 800,
+    "characterOverlap": 0,
+    "landmarkOverlap": 0,
+    "baselineDelta": 0,
+    "chapterFits": true
   }
 ]

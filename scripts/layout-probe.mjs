@@ -6,10 +6,10 @@ const browser = await chromium.launch();
 const out = [];
 const levels = ["hello", "skills", "work", "projects", "honors", "contact"];
 
-function overlap(a, b) {
+function overlapArea(a, b) {
   if (!a || !b) return 0;
-  const x = Math.max(0, Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x));
-  const y = Math.max(0, Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y));
+  const x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+  const y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
   return Math.round(x * y);
 }
 
@@ -22,8 +22,9 @@ async function probe(width, height) {
     if (message.type() === "error") errors.push(message.text());
   });
   await page.goto(`${base}/?mode=game`, { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: /enter the studio/i }).click();
-  await page.waitForTimeout(900);
+  await page.getByRole("button", { name: /mulai berjalan/i }).click();
+  await page.waitForSelector(".ij-boot", { state: "detached" });
+  await page.waitForTimeout(700);
   const mobile = width <= 767;
   for (const level of levels) {
     const button = page
@@ -34,73 +35,87 @@ async function probe(width, height) {
       )
       .first();
     await button.click();
-    await page.waitForTimeout(1300);
-    const data = await page.evaluate((level) => {
-      const rect = (selector) => {
+    await page.waitForTimeout(2800);
+    const data = await page.evaluate(() => {
+      const box = (selector) => {
         const el = document.querySelector(selector);
         if (!el) return null;
         const r = el.getBoundingClientRect();
         return {
-          x: Math.round(r.x),
-          y: Math.round(r.y),
+          left: Math.round(r.left),
+          top: Math.round(r.top),
+          right: Math.round(r.right),
+          bottom: Math.round(r.bottom),
           width: Math.round(r.width),
           height: Math.round(r.height),
-          bottom: Math.round(r.bottom),
-          right: Math.round(r.right),
         };
       };
-      const vis = (selector) => {
+      const visible = (selector) => {
         const el = document.querySelector(selector);
-        if (!el) return null;
-        return getComputedStyle(el).display !== "none" && getComputedStyle(el).visibility !== "hidden";
+        if (!el) return false;
+        const style = getComputedStyle(el);
+        return style.display !== "none" && style.visibility !== "hidden";
       };
       const content = document.querySelector(".ij-content");
       const chapter = document.querySelector(".ij-chapter");
-      const texts = [...document.querySelectorAll(".ij-chapter h1, .ij-chapter h2, .ij-chapter h3, .ij-chapter p, .ij-chapter li")].map((el) => {
-        const r = el.getBoundingClientRect();
-        return { tag: el.tagName, text: (el.textContent ?? "").trim().slice(0, 40), x: r.x, y: r.y, width: r.width, height: r.height };
-      }).filter((item) => item.width > 0 && item.height > 0);
+      const tabs = document.querySelector(".ij-tabs");
+      const tabsBox = tabs?.getBoundingClientRect();
+      const clippedTabs = tabs
+        ? [...tabs.querySelectorAll("button")].filter((button) => {
+            const r = button.getBoundingClientRect();
+            return tabsBox
+              ? r.right > tabsBox.right + 1 || r.left < tabsBox.left - 1
+              : false;
+          }).length
+        : 0;
       return {
-        level,
         chapter: document.querySelector(".ij-root")?.dataset.chapter,
-        content: rect(".ij-content"),
-        chapterBox: rect(".ij-chapter"),
-        character: rect(".ij-character"),
-        bubble: rect(".ij-character__bubble"),
-        rail: rect(".ij-rail"),
-        mobileBar: rect(".ij-mobile-bar"),
-        header: rect(".ij-header"),
-        headerVisible: vis(".ij-header"),
-        railVisible: vis(".ij-rail"),
-        mobileBarVisible: vis(".ij-mobile-bar"),
-        contentScroll: content ? { client: content.clientHeight, scroll: content.scrollHeight, top: content.scrollTop } : null,
-        chapterScroll: chapter ? { client: chapter.clientHeight, scroll: chapter.scrollHeight } : null,
-        panel: rect(".ij-skills-panel, .ij-work-panel, .ij-projects-panel, .ij-honors-panel, .ij-contact-panel, .ij-hello-board"),
-        guide: rect(".ij-hello-guide"),
-        fish: rect(".ij-fish-field"),
-        texts,
+        theme: document.querySelector(".ij-root")?.dataset.theme,
+        progress: getComputedStyle(document.querySelector(".ij-root"))
+          .getPropertyValue("--journey")
+          .trim(),
+        content: box(".ij-content"),
+        chapterBox: box(".ij-chapter"),
+        character: box(".ij-character"),
+        landmark: box('.ij-landmark[data-active="true"]'),
+        world: box(".ij-world"),
+        rail: box(".ij-rail"),
+        mobileBar: box(".ij-mobile-bar"),
+        railVisible: visible(".ij-rail"),
+        mobileBarVisible: visible(".ij-mobile-bar"),
+        contentScroll: content
+          ? {
+              client: content.clientHeight,
+              scroll: content.scrollHeight,
+              top: content.scrollTop,
+            }
+          : null,
+        chapterScroll: chapter
+          ? { client: chapter.clientHeight, scroll: chapter.scrollHeight }
+          : null,
+        clippedTabs,
         viewport: { width: window.innerWidth, height: window.innerHeight },
         scrollWidth: document.documentElement.scrollWidth,
-        sceneCount: document.querySelectorAll(".ij-scene").length,
-        stageTransition: getComputedStyle(document.querySelector(".ij-root")).getPropertyValue("--transition-mix"),
       };
-    }, level);
-    const char = data.character;
-    const textOverlap = data.texts.filter((text) => {
-      const box = { x: text.x, y: text.y, width: text.width, height: text.height };
-      return overlap(char, box) > 120;
     });
-    const panelOverlap = overlap(char, data.panel);
+    const chapter = data.chapterBox;
+    const char = data.character;
+    const landmark = data.landmark;
     out.push({
+      ...data,
       width,
       height,
-      ...data,
-      textOverlap,
-      panelOverlap,
-      charRight: char ? char.x + char.width : null,
+      characterOverlap: overlapArea(chapter, char),
+      landmarkOverlap: overlapArea(chapter, landmark),
+      baselineDelta:
+        char && landmark ? Math.round(char.bottom - landmark.bottom) : null,
+      chapterFits:
+        data.chapterScroll !== null
+          ? data.chapterScroll.scroll <= data.chapterScroll.client + 2
+          : true,
     });
     console.log(
-      `${width}x${height} ${level}: panel=${data.panel?.width}x${data.panel?.height} char=(${char?.x},${char?.y}) overlap=${panelOverlap} textOverlaps=${textOverlap.length} content=${data.contentScroll?.client}/${data.contentScroll?.scroll} scrollW=${data.scrollWidth}`,
+      `${width}x${height} ${level}: chapter=${chapter?.width}x${chapter?.height} content=${data.contentScroll?.client}/${data.contentScroll?.scroll} charOverlap=${out.at(-1).characterOverlap} landmarkOverlap=${out.at(-1).landmarkOverlap} baseline=${out.at(-1).baselineDelta} tabs=${data.clippedTabs} scrollW=${data.scrollWidth}`,
     );
   }
   if (errors.length) console.log("ERRORS", errors);
@@ -119,6 +134,7 @@ for (const [w, h] of [
   await probe(w, h);
 }
 
+fs.mkdirSync("docs/audit", { recursive: true });
 fs.writeFileSync(
   "docs/audit/layout-probe.json",
   JSON.stringify(out, null, 2),

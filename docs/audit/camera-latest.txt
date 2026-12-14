@@ -1,0 +1,2 @@
+camera: 13 samples ┬╖ world travel 83.23% ┬╖ walker drift 0px ┬╖ baseline 0px
+coverage gaps: none ┬╖ overflow: 0 ┬╖ sun@hello true ┬╖ moon@end true ┬╖ end chapter contact

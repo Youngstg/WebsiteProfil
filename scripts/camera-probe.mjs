@@ -6,8 +6,9 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
 await page.goto(`${base}/?mode=game`, { waitUntil: "networkidle" });
-await page.getByRole("button", { name: /enter the studio/i }).click();
-await page.waitForTimeout(900);
+await page.getByRole("button", { name: /mulai berjalan/i }).click();
+await page.waitForSelector(".ij-boot", { state: "detached" });
+await page.waitForTimeout(700);
 
 const levels = ["hello", "skills", "work", "projects", "honors", "contact"];
 const rows = [];
@@ -15,39 +16,46 @@ const rows = [];
 async function sample(label) {
   return page.evaluate((label) => {
     const root = document.querySelector(".ij-root");
-    const art = document.querySelector('.ij-scene[data-role="current"] .ij-scene__art');
-    const layer = (id) => {
-      const el = document.querySelector(`.ij-scene[data-role="current"] .ij-scene__art svg > g#${id}`);
+    const rect = (selector) => {
+      const el = document.querySelector(selector);
       if (!el) return null;
       const r = el.getBoundingClientRect();
       return {
-        x: Math.round(r.x),
-        y: Math.round(r.y),
-        transform: getComputedStyle(el).transform,
+        left: Math.round(r.left),
+        top: Math.round(r.top),
+        right: Math.round(r.right),
+        bottom: Math.round(r.bottom),
+        width: Math.round(r.width),
+        height: Math.round(r.height),
       };
     };
-    const rect = art?.getBoundingClientRect();
+    const inView = (box) =>
+      Boolean(box) && box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight;
+    const sun = rect(".ij-sky__sun");
+    const moon = rect(".ij-sky__moon");
+    const character = rect(".ij-character");
+    const landmark = rect('.ij-landmark[data-active="true"]');
     return {
       label,
       chapter: root?.dataset.chapter,
-      scrollY: window.scrollY,
+      theme: root?.dataset.theme,
+      pose: root?.dataset.pose,
+      scrollY: Math.round(window.scrollY),
       maxScroll: document.documentElement.scrollHeight - window.innerHeight,
-      camX: getComputedStyle(root).getPropertyValue("--cam-x").trim(),
-      camY: getComputedStyle(root).getPropertyValue("--cam-y").trim(),
-      art: rect
-        ? {
-            x: Math.round(rect.x),
-            y: Math.round(rect.y),
-            width: Math.round(rect.width),
-            height: Math.round(rect.height),
-            right: Math.round(rect.right),
-            bottom: Math.round(rect.bottom),
-          }
-        : null,
-      sky: layer("sky"),
-      far: layer("far"),
-      mid: layer("mid"),
-      fg: layer("fg"),
+      progress: Number(getComputedStyle(root).getPropertyValue("--journey")),
+      worldXPercent: Number(
+        getComputedStyle(root).getPropertyValue("--world-x").replace("%", ""),
+      ),
+      world: rect(".ij-world"),
+      sun,
+      moon,
+      sunVisible: inView(sun),
+      moonVisible: inView(moon),
+      stars: rect(".ij-sky__stars"),
+      character,
+      landmark,
+      baselineDelta:
+        character && landmark ? Math.round(character.bottom - landmark.bottom) : null,
       viewport: { width: window.innerWidth, height: window.innerHeight },
       horizontalScroll: document.documentElement.scrollWidth,
     };
@@ -56,39 +64,65 @@ async function sample(label) {
 
 for (const level of levels) {
   await page.locator(`.ij-rail__item[data-ij-level="${level}"]`).click();
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(2800);
   rows.push(await sample(`${level}:start`));
-  await page.mouse.wheel(0, 420);
-  await page.waitForTimeout(1200);
+  await page.mouse.move(720, 450);
+  await page.mouse.wheel(0, 520);
+  await page.waitForTimeout(1100);
   rows.push(await sample(`${level}:mid`));
 }
 
-/* Jump to the top and confirm the first scene travels horizontally across
-   repeated scroll steps; also measure coverage gaps at chapter extremes. */
-const gaps = rows
-  .filter((row) => row.art)
-  .map((row) => ({
-    label: row.label,
-    left: row.art.x,
-    right: row.art.right - row.viewport.width,
-    top: row.art.y,
-    bottom: row.art.bottom - row.viewport.height,
-  }))
-  .filter((gap) => gap.left > 0 || gap.right < 0 || gap.top > 0 || gap.bottom < 0);
+await page.evaluate(() =>
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }),
+);
+await page.waitForTimeout(1200);
+rows.push(await sample("end"));
 
-const horizontalTravel = Math.max(...rows.map((row) => Number(row.camX) || 0)) - Math.min(...rows.map((row) => Number(row.camX) || 0));
+const withWorld = rows.filter((row) => row.world);
+const leftGaps = withWorld.filter((row) => row.world.left > 0);
+const rightGaps = withWorld.filter(
+  (row) => row.world.right < row.viewport.width,
+);
+const verticalGaps = withWorld.filter(
+  (row) =>
+    row.world.top > 0 || row.world.bottom < row.viewport.height,
+);
+const worldTravel =
+  Math.max(...rows.map((row) => row.worldXPercent)) -
+  Math.min(...rows.map((row) => row.worldXPercent));
+const walkerDrift =
+  Math.max(...rows.map((row) => row.character?.left ?? 0)) -
+  Math.min(...rows.map((row) => row.character?.left ?? 0));
+const baselineDeltas = [
+  ...new Set(rows.map((row) => row.baselineDelta).filter((value) => value !== null)),
+];
+const starts = rows.filter((row) => row.label.endsWith(":start"));
+const early = starts.find((row) => row.chapter === "hello");
+const late = rows[rows.length - 1];
 
+const report = {
+  rows,
+  worldTravel: Number(worldTravel.toFixed(2)),
+  walkerDrift: Number(walkerDrift.toFixed(2)),
+  baselineDeltas,
+  coverageGaps: [...leftGaps, ...rightGaps, ...verticalGaps].map((row) => row.label),
+  horizontalOverflow: withWorld.filter(
+    (row) => row.horizontalScroll > row.viewport.width + 1,
+  ).length,
+  sunVisibleAtHello: Boolean(early?.sunVisible),
+  moonVisibleAtEnd: Boolean(late?.moonVisible),
+  endChapter: late?.chapter,
+};
+
+fs.mkdirSync("docs/audit", { recursive: true });
 fs.writeFileSync(
   "docs/audit/camera-probe.json",
-  JSON.stringify({ rows, gaps, horizontalTravel }, null, 2),
+  JSON.stringify(report, null, 2),
 );
 console.log(
-  `camera: ${rows.length} samples · ${gaps.length} coverage gaps · horizontal travel ${horizontalTravel.toFixed(2)} units`,
+  `camera: ${rows.length} samples · world travel ${report.worldTravel}% · walker drift ${report.walkerDrift}px · baseline ${baselineDeltas.join("/") || "n/a"}px`,
 );
 console.log(
-  rows
-    .filter((row) => !row.art)
-    .map((row) => `missing art at ${row.label}`)
-    .join("\n") || "all sampled scenes had mounted artwork",
+  `coverage gaps: ${report.coverageGaps.length ? report.coverageGaps.join(", ") : "none"} · overflow: ${report.horizontalOverflow} · sun@hello ${report.sunVisibleAtHello} · moon@end ${report.moonVisibleAtEnd} · end chapter ${report.endChapter}`,
 );
 await browser.close();
