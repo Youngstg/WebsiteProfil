@@ -1,5 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_2, Caveat, Fraunces, Inter } from "next/font/google";
+import {
+  Baloo_2,
+  Bungee,
+  Caveat,
+  Fraunces,
+  Inter,
+  Lobster,
+} from "next/font/google";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
 import "./interactive.css";
@@ -27,6 +34,20 @@ const baloo = Baloo_2({
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-display",
+  display: "swap",
+});
+
+const bungee = Bungee({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-title",
+  display: "swap",
+});
+
+const lobster = Lobster({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-script",
   display: "swap",
 });
 
@@ -134,7 +155,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${fraunces.variable} ${caveat.variable} ${baloo.variable}`}
+        className={`${inter.variable} ${fraunces.variable} ${caveat.variable} ${baloo.variable} ${bungee.variable} ${lobster.variable}`}
       >
         <script dangerouslySetInnerHTML={{ __html: modeScript }} />
         {children}

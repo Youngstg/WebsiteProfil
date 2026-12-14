@@ -11,11 +11,13 @@ The site was built for Lucky Immanuel Sitanggang with Next.js and the open-sourc
 All fonts are served through `next/font/google` and are licensed under the **SIL Open Font License 1.1**:
 
 - **Baloo 2** — Ek Type. <https://fonts.google.com/specimen/Baloo+2>
+- **Bungee** — David Jonathan Ross. <https://fonts.google.com/specimen/Bungee>
 - **Inter** — Rasmus Andersson. <https://fonts.google.com/specimen/Inter>
 - **Fraunces** — Undercase Type. <https://fonts.google.com/specimen/Fraunces>
 - **Caveat** — Impallari Type. <https://fonts.google.com/specimen/Caveat>
+- **Lobster** — Pablo Impallari. <https://fonts.google.com/specimen/Lobster>
 
-Interactive Mode uses only Baloo 2 (rounded display) and Inter (body/UI). Fraunces and Caveat serve Classic Mode and editorial accents. The OFL permits embedding and self-hosting; the font files are not redistributed as standalone files.
+Interactive Mode uses Bungee and Lobster for the opening splash, Baloo 2 (rounded display) for the journey, and Inter for body/UI. Fraunces and Caveat serve Classic Mode and editorial accents. The OFL permits embedding and self-hosting; the font files are not redistributed as standalone files.
 
 ## Libraries and tools
 
@@ -38,7 +40,8 @@ GSAP is used under its standard no-charge license for sites that do not sell the
 
 All Interactive Mode artwork is original flat-vector work created for this portfolio. The current stage draws the sky in CSS and keeps every other illustration as hand-authored inline SVG.
 
-- `src/app/interactive.css` — the continuous morning-to-night gradient, sun, moon, star field, and interface styling.
+- `src/app/interactive.css` — the opening splash, continuous morning-to-night gradient, sun, moon, star field, and interface styling.
+- `src/components/game/BootScreen.tsx` — original splash markup: clouds, trees, mountain, chevron ground, and a one-off front-facing Lucky drawing.
 - `src/components/game/Lucky.tsx` — original layered SVG mascot (head, body, arms, legs, laptop, props). Interactive Mode uses its idle and walk poses.
 - `src/components/game/Landmark.tsx` — six original chapter landmarks: Jam Gadang, fish tank, desk, tower, telescope, and mailbox.
 - `public/sprites/hero-*.svg` — original character poses used by Classic Mode.

@@ -51,7 +51,46 @@ function gameContext(width, height) {
   await context.close();
 }
 
-// 3. Boot screen hands over to the world, and the keyboard walks right.
+// 3. The opening splash introduces Lucky Immanuel above the shared ground.
+{
+  const context = await gameContext(1440, 900);
+  const page = await context.newPage();
+  await page.goto(`${baseUrl}/?mode=game`, { waitUntil: "networkidle" });
+  const intro = await page.evaluate(() => {
+    const text = (selector) =>
+      document.querySelector(selector)?.textContent?.replace(/\s+/g, " ").trim() ??
+      "";
+    const box = (selector) =>
+      document.querySelector(selector)?.getBoundingClientRect() ?? null;
+    const walker = box(".ij-intro__lucky");
+    const ground = box(".ij-intro__ground");
+    const prompt = box(".ij-intro__prompt");
+    return {
+      name: `${text(".ij-intro__line--lucky")} ${text(".ij-intro__line--immanuel")}`,
+      ribbon: text(".ij-intro__ribbon span"),
+      prompt: text(".ij-intro__prompt"),
+      promptVisible: Boolean(prompt && prompt.width > 0 && prompt.height > 0),
+      baseline:
+        walker && ground ? Math.round(ground.top - walker.bottom) : null,
+      sky: getComputedStyle(document.querySelector(".ij-intro")).backgroundColor,
+      overflow: document.documentElement.scrollWidth > window.innerWidth + 1,
+    };
+  });
+  check(
+    "the opening splash introduces Lucky Immanuel and invites the walk",
+    /lucky immanuel/i.test(intro.name) &&
+      /interactive resume/i.test(intro.ribbon) &&
+      /scroll|tap/i.test(intro.prompt) &&
+      intro.promptVisible &&
+      intro.baseline !== null &&
+      Math.abs(intro.baseline) <= 2 &&
+      !intro.overflow,
+    `${intro.name} · baseline ${intro.baseline}px · ${intro.sky}`,
+  );
+  await context.close();
+}
+
+// 4. Boot screen hands over to the world, and the keyboard walks right.
 {
   const context = await gameContext(1440, 900);
   const page = await context.newPage();

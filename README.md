@@ -2,6 +2,7 @@
 
 An original interactive resume for **Lucky Immanuel Sitanggang**, a software engineer working on AI, full-stack, and accessible products. The site turns the portfolio into a six-chapter walk across one continuous sky — from a pale morning in Bukittinggi to Jam Gadang at night — while keeping a fully server-rendered **Classic Mode** for search engines, reduced-motion visitors, low-end devices, and anyone who prefers a conventional page.
 
+- **Opening splash:** a flat cyan sky, a red "Interactive Resume of" ribbon, a chunky LUCKY IMMANUEL title, original trees and chevron ground, and Lucky waiting at the centre until the visitor scrolls, presses the down arrow, or taps.
 - **Interactive mode:** one blue sky painted across six viewport widths, a walker who stays on screen while the world slides right, one illustrated landmark per chapter, and plain text/controls directly on the background.
 - **No panels or galleries:** content is text, lists, tabs, and a form. The Projects chapter shows short summaries only, and project detail pages are a single cream column without screenshots.
 - **Chapters:** Hello (morning at Jam Gadang), Skills (five tabs), Work (chronology), Projects (seven categories), Honors (six achievements), Contact (mailbox at night).
@@ -29,6 +30,8 @@ npm run dev
 Open <http://localhost:3000>. Use `?mode=classic` to force Classic Mode and `?mode=game` to force the interactive world. The choice is remembered in `localStorage`; reduced-motion and weak-device checks default to Classic.
 
 ## The journey
+
+A short opening splash sets the scene before the journey: Lucky stands on the same ground line as the trees, beneath a two-line title and ribbon, with a mouse/arrow prompt over the soil. Scroll, the down arrow, or a tap hands over to the world. The splash is drawn with CSS and inline SVG only.
 
 Scroll position is the camera. The stage is a single `600vw` sky whose horizontal gradient runs from morning blue to deep night without a seam. The camera travels five viewport widths (`--world-x`, from `0%` to `-83.3333%`) while the walker, the content column, and the HUD stay fixed. Sun, moon, and stars are painted into the same sky, so they appear and leave as the walk progresses.
 
@@ -59,7 +62,7 @@ Project pages use the Classic Mode cream `#FBF0DD`, ink, yellow, and coral palet
 | `npm run thumbs` | Capture live screenshots for online projects into `public/thumbs/{id}.webp`; generate branded placeholders for projects without a public demo or when capture fails. Existing files are kept unless `--force` is passed. |
 | `npm run thumbs -- --only karla-aac --placeholders-only` | Regenerate selected thumbnails without opening a browser. |
 | `npm run qa` | With the production server running, capture Playwright screenshots of desktop/mobile Classic Mode, the six chapter states, the archive, and a project detail page into the OS temp folder. |
-| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, boot handover, keyboard navigation, the continuous world, text-only content, mobile fit, project search, offline badges, detail sections, and the journey return flow. |
+| `npm run smoke` | With the server running, verify no-JS Classic Mode, reduced-motion default, the opening splash and its ground baseline, handover, keyboard navigation, the continuous world, text-only content, mobile fit, project search, offline badges, detail sections, and the journey return flow. |
 | `npm run assets` | Regenerate the original character sprites, Classic Mode world layers, icon, and OG image. |
 
 Two maintenance probes sit alongside the smoke suite. `node scripts/layout-probe.mjs` checks chapter fit, tab wrapping, horizontal overflow, character/landmark overlap, and shared baselines at seven desktop and mobile viewports, writing `docs/audit/layout-probe.json`. `node scripts/camera-probe.mjs` samples `--world-x`, sky coverage, sun/moon visibility, walker drift, and baselines across the journey, writing `docs/audit/camera-probe.json`.
@@ -122,7 +125,7 @@ The route handler validates with Zod, silently accepts honeypot submissions, app
 
 ## Accessibility and performance
 
-- Classic Mode is the server-rendered HTML source. The game is a client-only enhancement and only loads after the visitor presses **Mulai berjalan**.
+- Classic Mode is the server-rendered HTML source. The game is a client-only enhancement and only loads after the visitor starts the walk from the opening splash.
 - The pre-paint script selects Classic Mode for `prefers-reduced-motion: reduce` and low-memory / low-core devices. A visible toggle switches modes at any time.
 - Keyboard: arrow keys move one chapter; number keys jump to a chapter; the HUD rail, mobile bar, and menu jump between levels; all links, tabs, and form fields are reachable by Tab. Chapter changes are announced through a polite live region.
 - The interactive stage never loads portfolio photos: content is text, and all artwork is inline SVG. Project thumbnails are used only by the archive and social metadata.

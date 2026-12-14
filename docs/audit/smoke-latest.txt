@@ -1,5 +1,6 @@
 PASS  no-JS visit renders Classic Mode ΓÇö LuckyImmanuelSitanggang
 PASS  reduced motion defaults to classic ΓÇö classic
+PASS  the opening splash introduces Lucky Immanuel and invites the walk ΓÇö Lucky Immanuel ┬╖ baseline -2px ┬╖ rgb(0, 191, 243)
 PASS  boot screen hands over to the walk ΓÇö skills ┬╖ Skills
 PASS  the character only walks or idles ΓÇö pose=idle moving=false
 PASS  scroll end lands on Contact ΓÇö contact
@@ -20,4 +21,4 @@ PASS  world row opens the matching project page ΓÇö Karla AAC ΓåÆ http://l
 PASS  return link restores the exact journey position ΓÇö progress 0.509 ΓåÆ 0.509
 PASS  skills tabs open the five plain-language levels ΓÇö 5 tabs ┬╖ Backend & Data ┬╖ 6 skills
 
-21/21 smoke checks passed.
+22/22 smoke checks passed.
